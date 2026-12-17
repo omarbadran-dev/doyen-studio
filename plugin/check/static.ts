@@ -204,7 +204,7 @@ export function assetFindings(dir: string, approved: string[]): Finding[] {
     for (const name of names) {
       if (SKIP_DIRS_ASSETS.has(name) || name.startsWith('.')) continue;
       const full = path.join(d, name);
-      let isDir = false;
+      let isDir: boolean;
       try {
         isDir = statSync(full).isDirectory();
       } catch {
@@ -239,7 +239,9 @@ export function assetFindings(dir: string, approved: string[]): Finding[] {
           }
         } else if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
           if (!hosts.has(parsed.host)) {
-            unapproved.add(`${parsed.host}${parsed.pathname.length > 1 ? parsed.pathname.slice(0, 40) : ''}`);
+            unapproved.add(
+              `${parsed.host}${parsed.pathname.length > 1 ? parsed.pathname.slice(0, 40) : ''}`,
+            );
           }
         }
       }

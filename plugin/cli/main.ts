@@ -31,13 +31,7 @@ import {
   type Target as ReleaseTarget,
 } from '../check/release.ts';
 import { install, installState, type Target } from './install.ts';
-import {
-  advise,
-  parseStackArgs,
-  renderAdvice,
-  writeStackAdr,
-  type StackInputs,
-} from './stack.ts';
+import { advise, parseStackArgs, renderAdvice, writeStackAdr, type StackInputs } from './stack.ts';
 import { PRESENCE_HINT, underAgent } from '../hooks/presence.ts';
 import {
   acceptLesson,
@@ -414,29 +408,47 @@ async function stackCommand(argv: string[]): Promise<number> {
     return 2;
   }
   let { inputs } = parsed;
-  const missing =
-    !inputs.type || !inputs.description ? ['--type', 'a description'] : [];
+  const missing = !inputs.type || !inputs.description ? ['--type', 'a description'] : [];
   if (missing.length && process.stdin.isTTY && process.stdout.isTTY && !underAgent()) {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
     try {
       if (!inputs.type) {
         const answer = (
-          await rl.question(`Product type (${['marketing', 'dashboard', 'commerce', 'bookings', 'realtime', 'b2b', 'pwa', 'api'].join(', ')})? `)
-        ).trim().toLowerCase();
+          await rl.question(
+            `Product type (${['marketing', 'dashboard', 'commerce', 'bookings', 'realtime', 'b2b', 'pwa', 'api'].join(', ')})? `,
+          )
+        )
+          .trim()
+          .toLowerCase();
         if (!answer) {
-          console.error('doyen stack: give --type and a description, e.g. doyen stack "booking site for a clinic" --type=bookings');
+          console.error(
+            'doyen stack: give --type and a description, e.g. doyen stack "booking site for a clinic" --type=bookings',
+          );
           return 2;
         }
         inputs = { ...inputs, type: answer };
       }
       if (!inputs.description) {
-        inputs = { ...inputs, description: (await rl.question('One line about the product? ')).trim() };
+        inputs = {
+          ...inputs,
+          description: (await rl.question('One line about the product? ')).trim(),
+        };
       }
-      const ask = async (key: 'seo' | 'languages' | 'hosting' | 'budget' | 'team', label: string) => {
+      const ask = async (
+        key: 'seo' | 'languages' | 'hosting' | 'budget' | 'team',
+        label: string,
+      ) => {
         const answer = (await rl.question(`${label}? (blank = not stated) `)).trim();
         if (!answer) return;
         if (key === 'seo') inputs = { ...inputs, seo: /^y/i.test(answer) };
-        else if (key === 'languages') inputs = { ...inputs, languages: answer.split(',').map((l) => l.trim().toLowerCase()).filter(Boolean) };
+        else if (key === 'languages')
+          inputs = {
+            ...inputs,
+            languages: answer
+              .split(',')
+              .map((l) => l.trim().toLowerCase())
+              .filter(Boolean),
+          };
         else inputs = { ...inputs, [key]: answer.slice(0, 120) } as StackInputs;
       };
       await ask('seo', 'Public pages need SEO');
@@ -487,7 +499,9 @@ async function release(argv: string[]): Promise<number> {
     console.log(`Rollback plan on file: ${releaseCommand(root, 'rollback')!.join(' ')}`);
     if (!(await confirm('Deploy to production now?'))) return 1;
   } else if (!hasReleaseConsent(root, argvOf)) {
-    console.log(`${target === 'rollback' ? 'Rollback' : 'Staging deploy'} with: ${argvOf.join(' ')}`);
+    console.log(
+      `${target === 'rollback' ? 'Rollback' : 'Staging deploy'} with: ${argvOf.join(' ')}`,
+    );
     if (
       !(await confirm(
         target === 'rollback'

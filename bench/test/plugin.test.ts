@@ -422,9 +422,7 @@ describe('hooks as Claude Code runs them', () => {
 
   it('guard hook blocks the action when the hook itself fails (onFailure: block)', () => {
     for (const file of ['hooks.json', 'codex.json']) {
-      const { hooks } = JSON.parse(
-        readFileSync(path.join(PLUGIN, 'hooks', file), 'utf8'),
-      ) as {
+      const { hooks } = JSON.parse(readFileSync(path.join(PLUGIN, 'hooks', file), 'utf8')) as {
         hooks: Record<string, { hooks: { command: string; onFailure?: string }[] }[]>;
       };
       const guard = hooks['PreToolUse']?.[0]?.hooks.find((h) => h.command.includes('guard.ts'));
@@ -1030,11 +1028,17 @@ describe('approved-assets manifest check', () => {
 <img src="/img/gone.png"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
 </body></html>`,
     );
-    put('site/style.css', 'body { background: url("https://tracker.test/bg.png") } @font-face { src: url(/fonts/ok.woff2) }');
+    put(
+      'site/style.css',
+      'body { background: url("https://tracker.test/bg.png") } @font-face { src: url(/fonts/ok.woff2) }',
+    );
     put('site/img/hero.png', 'x');
     put('site/img/a.png', 'x');
     put('site/fonts/ok.woff2', 'x');
-    const findings = assetFindings(path.join(root, 'site'), ['cdn.example.com', 'fonts.gstatic.com']);
+    const findings = assetFindings(path.join(root, 'site'), [
+      'cdn.example.com',
+      'fonts.gstatic.com',
+    ]);
     const text = findings.map((f) => f.text).join('\n');
     expect(text).toContain('evil-cdn.test');
     expect(text).toContain('tracker.test');
@@ -1082,7 +1086,9 @@ describe('approved-assets manifest check', () => {
     const { loadConfig } = await import('../../plugin/check/config.ts');
     put(
       '.doyen/project.json',
-      JSON.stringify({ approvedAssets: ['cdn.example.com', 'https://fonts.gstatic.com', 'media.example.org:8443'] }),
+      JSON.stringify({
+        approvedAssets: ['cdn.example.com', 'https://fonts.gstatic.com', 'media.example.org:8443'],
+      }),
     );
     const { config, problems } = loadConfig(root);
     expect(problems).toEqual([]);
@@ -1228,7 +1234,13 @@ describe('DESIGN.md lint (google-labs-code/design.md)', () => {
     const { parseDesignMd } = await import('../../plugin/check/designmd.ts');
     const raw = JSON.stringify({
       findings: [
-        { rule: 'contrast-ratio', severity: 'error', message: 'text/background is 2.1:1', path: 'DESIGN.md', line: 12 },
+        {
+          rule: 'contrast-ratio',
+          severity: 'error',
+          message: 'text/background is 2.1:1',
+          path: 'DESIGN.md',
+          line: 12,
+        },
         { rule: 'section-order', severity: 'warning', message: 'Colors appears after Typography' },
         { rule: 'token-summary', severity: 'info', message: '12 color tokens defined' },
       ],
@@ -1251,14 +1263,10 @@ describe('DESIGN.md lint (google-labs-code/design.md)', () => {
   });
 
   it('pins the linter version and never auto-installs: it runs the project-local binary', async () => {
-    const { DESIGN_MD_VERSION, resolveDesignMdBin } = await import(
-      '../../plugin/check/designmd.ts'
-    );
+    const { DESIGN_MD_VERSION, resolveDesignMdBin } =
+      await import('../../plugin/check/designmd.ts');
     expect(DESIGN_MD_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
-    const src = readFileSync(
-      path.join(__dirname, '../../plugin/check/designmd.ts'),
-      'utf8',
-    );
+    const src = readFileSync(path.join(__dirname, '../../plugin/check/designmd.ts'), 'utf8');
     // No npx / --yes spawn: downloading and running code at check time is a supply-chain step.
     expect(src).not.toMatch(/['"]npx['"]/);
     expect(src).not.toMatch(/'--yes'/);
@@ -1285,7 +1293,12 @@ describe('impeccable detect integration', () => {
     const { parseImpeccable } = await import('../../plugin/check/impeccable.ts');
     const raw = JSON.stringify({
       findings: [
-        { rule: 'generic-font', message: 'The page uses a system font stack', file: 'src/app.css', line: 3 },
+        {
+          rule: 'generic-font',
+          message: 'The page uses a system font stack',
+          file: 'src/app.css',
+          line: 3,
+        },
         { id: 'tiny-target', description: 'Tap target is 24px', path: 'src/Button.tsx' },
       ],
     });
@@ -1313,18 +1326,16 @@ describe('impeccable detect integration', () => {
   });
 
   it('never auto-installs the detector: runs only the project-local binary, null otherwise', async () => {
-    const { resolveImpeccableBin, runImpeccable } = await import(
-      '../../plugin/check/impeccable.ts'
-    );
-    const src = readFileSync(
-      path.join(__dirname, '../../plugin/check/impeccable.ts'),
-      'utf8',
-    );
+    const { resolveImpeccableBin, runImpeccable } =
+      await import('../../plugin/check/impeccable.ts');
+    const src = readFileSync(path.join(__dirname, '../../plugin/check/impeccable.ts'), 'utf8');
     // No npx / --yes spawn: downloading and running code at check time is a supply-chain step.
     expect(src).not.toMatch(/spawn\(\s*['"]npx/);
     expect(src).not.toMatch(/'--yes'/);
     expect(resolveImpeccableBin(root, { ...process.env, DOYEN_IMPECCABLE_BIN: '' })).toBeNull();
-    expect(await runImpeccable(root, root, { ...process.env, DOYEN_IMPECCABLE_BIN: '' })).toBeNull();
+    expect(
+      await runImpeccable(root, root, { ...process.env, DOYEN_IMPECCABLE_BIN: '' }),
+    ).toBeNull();
     put('node_modules/.bin/impeccable', '#!/bin/sh\n');
     expect(resolveImpeccableBin(root, { ...process.env, DOYEN_IMPECCABLE_BIN: '' })).toBe(
       path.join(root, 'node_modules', '.bin', 'impeccable'),
@@ -1344,11 +1355,24 @@ describe('cumulative impact: shared files', () => {
     const { sharedFiles } = await import('../../plugin/check/project.ts');
     put('src/ui/Button.tsx', 'export const Button = () => null');
     put('src/lib/money.ts', 'export const money = (n: number) => n');
-    put('src/screens/Home.tsx', 'import { Button } from "../ui/Button"; import { money } from "../lib/money"');
-    put('src/screens/About.tsx', 'import { Button } from "../ui/Button"; import { money } from "../lib/money"');
-    put('src/screens/Book.tsx', 'import { Button } from "../ui/Button"; import { money } from "../lib/money"');
+    put(
+      'src/screens/Home.tsx',
+      'import { Button } from "../ui/Button"; import { money } from "../lib/money"',
+    );
+    put(
+      'src/screens/About.tsx',
+      'import { Button } from "../ui/Button"; import { money } from "../lib/money"',
+    );
+    put(
+      'src/screens/Book.tsx',
+      'import { Button } from "../ui/Button"; import { money } from "../lib/money"',
+    );
     put('src/screens/One.tsx', 'export const One = 1');
-    const shared = sharedFiles(root, ['src/ui/Button.tsx', 'src/lib/money.ts', 'src/screens/One.tsx']);
+    const shared = sharedFiles(root, [
+      'src/ui/Button.tsx',
+      'src/lib/money.ts',
+      'src/screens/One.tsx',
+    ]);
     expect(shared).toContain('src/ui/Button.tsx');
     expect(shared).toContain('src/lib/money.ts');
     expect(shared).not.toContain('src/screens/One.tsx');

@@ -139,7 +139,10 @@ describe('mid-motion clash sampling', () => {
     // Duplicates inside one sample count once: a single sample never reports.
     expect(midMotionClashes([['a', 'a']])).toEqual([]);
     // The list is capped at eight.
-    const repeated = Array.from({ length: 12 }, () => ['c0', ...Array.from({ length: 10 }, (_, i) => `c${i + 1}`)]);
+    const repeated = Array.from({ length: 12 }, () => [
+      'c0',
+      ...Array.from({ length: 10 }, (_, i) => `c${i + 1}`),
+    ]);
     expect(midMotionClashes(repeated).length).toBeLessThanOrEqual(8);
   });
 });
@@ -214,9 +217,7 @@ describe.skipIf(!findBrowser())('design audit on a real browser', () => {
   it('flags a page with no Open Graph tags, and not the page that has them', () => {
     expect(find(/link preview is incomplete/)?.text).toContain('og:title');
     const about = result.pages.find((p) => p.path === '/about/');
-    expect(
-      about?.findings.some((f) => /link preview is incomplete/.test(f.text)),
-    ).toBe(false);
+    expect(about?.findings.some((f) => /link preview is incomplete/.test(f.text))).toBe(false);
   });
 
   it('leaves the clean page clean and writes a short summary', () => {

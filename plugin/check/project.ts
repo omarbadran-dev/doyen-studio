@@ -234,7 +234,7 @@ export function sharedFiles(root: string, changed: string[]): string[] {
     for (const name of names) {
       if (SKIP_DIRS.has(name) || name.startsWith('.')) continue;
       const full = path.join(dir, name);
-      let isDir = false;
+      let isDir: boolean;
       try {
         const st = statSync(full);
         isDir = st.isDirectory();

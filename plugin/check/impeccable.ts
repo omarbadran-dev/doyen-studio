@@ -116,10 +116,19 @@ export function parseImpeccable(raw: string, root: string, stderr: string): Find
       []);
   const findings: Finding[] = [];
   for (const f of list.slice(0, 30)) {
-    const rule = String(f.rule ?? f.id ?? 'anti-pattern').replace(/[^\w.-]/g, '').slice(0, 40);
+    const rule = String(f.rule ?? f.id ?? 'anti-pattern')
+      .replace(/[^\w.-]/g, '')
+      .slice(0, 40);
     const where = f.file ?? f.path ?? '';
-    const rel = where ? relativePath(root, path.resolve(root, where)).replace(/[^\w./-]/g, '').slice(0, 80) : '';
-    const message = String(f.message ?? f.description ?? rule).replace(/\s+/g, ' ').trim().slice(0, 140);
+    const rel = where
+      ? relativePath(root, path.resolve(root, where))
+          .replace(/[^\w./-]/g, '')
+          .slice(0, 80)
+      : '';
+    const message = String(f.message ?? f.description ?? rule)
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 140);
     findings.push({
       area: 'DESIGN',
       weight: 55,

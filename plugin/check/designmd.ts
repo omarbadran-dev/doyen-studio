@@ -124,14 +124,20 @@ export function parseDesignMd(raw: string): Finding[] {
       []);
   const findings: Finding[] = [];
   for (const f of list.slice(0, 30)) {
-    const rule = String(f.rule ?? f.id ?? 'lint').replace(/[^\w.-]/g, '').slice(0, 40);
+    const rule = String(f.rule ?? f.id ?? 'lint')
+      .replace(/[^\w.-]/g, '')
+      .slice(0, 40);
     const severity = String(f.severity ?? f.level ?? 'warning').toLowerCase();
     const message = String(f.message ?? f.description ?? rule)
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 140);
     const where =
-      f.path && f.line ? `${String(f.path).replace(/[^\w./-]/g, '').slice(0, 60)}:${f.line}` : '';
+      f.path && f.line
+        ? `${String(f.path)
+            .replace(/[^\w./-]/g, '')
+            .slice(0, 60)}:${f.line}`
+        : '';
     findings.push({
       area: 'DESIGN',
       weight: severity === 'error' ? 90 : 60,

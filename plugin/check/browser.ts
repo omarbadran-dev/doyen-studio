@@ -540,9 +540,7 @@ export async function checkPage(
     findings.push(...formFindings(label, await evaluate<FormFacts>(browser, session, FORMS)));
     const facts = await evaluate<DesignFacts>(browser, session, DESIGN);
     findings.push(...designFindings(label, facts, await drawnFonts(browser, session, facts)));
-    findings.push(
-      ...metaFindings(label, await evaluate<MetaFacts>(browser, session, META)),
-    );
+    findings.push(...metaFindings(label, await evaluate<MetaFacts>(browser, session, META)));
     findings.push(...errorFinding(label, stopWatching()));
     await load(browser, session, url, 1280);
     screenshots.push(

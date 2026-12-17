@@ -7,7 +7,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     // Plain Node scripts: no type information, so the runtime globals are declared here.
-    files: ['scripts/**/*.mjs', 'plugin/scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'plugin/scripts/**/*.mjs', 'plugin/test/**/*.mjs'],
     languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } },
   },
 );

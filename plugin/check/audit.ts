@@ -19,7 +19,7 @@ import {
   type MetaFacts,
 } from './browser.ts';
 import { Browser, findBrowser } from './cdp.ts';
-import { loadConfig, type ProjectConfig } from './config.ts';
+import { type ProjectConfig } from './config.ts';
 import { MEASURE as MEASURE_SCRIPT } from './browser.ts';
 import { DESIGN, designFindings, type DesignFacts } from './design.ts';
 import { buildProject, outputDir } from './main.ts';

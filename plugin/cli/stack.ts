@@ -76,7 +76,12 @@ export function parseStackArgs(argv: string[]): { inputs: StackInputs; adr: bool
     return `doyen stack: --type must be one of ${TYPES.join(', ')}`;
   }
   const seoRaw = (flags.get('seo') ?? '').toLowerCase();
-  const seo = seoRaw === 'yes' || seoRaw === 'true' ? true : seoRaw === 'no' || seoRaw === 'false' ? false : null;
+  const seo =
+    seoRaw === 'yes' || seoRaw === 'true'
+      ? true
+      : seoRaw === 'no' || seoRaw === 'false'
+        ? false
+        : null;
   const budget = (flags.get('budget') ?? '').toLowerCase();
   if (budget && !['low', 'medium', 'high'].includes(budget)) {
     return 'doyen stack: --budget must be low, medium or high';
@@ -88,7 +93,10 @@ export function parseStackArgs(argv: string[]): { inputs: StackInputs; adr: bool
     .slice(0, 6);
   const clean = (key: string) =>
     // Keep "+" so "Vite + React" and "C++" survive the sanitize.
-    (flags.get(key) ?? '').replace(/[^\p{L}\p{N} ,.'’()/+-]/gu, '').trim().slice(0, 120);
+    (flags.get(key) ?? '')
+      .replace(/[^\p{L}\p{N} ,.'’()/+-]/gu, '')
+      .trim()
+      .slice(0, 120);
   return {
     adr: flags.get('adr') === 'yes',
     inputs: {
@@ -119,7 +127,8 @@ export function advise(inputs: StackInputs): StackAdvice {
 
   // §6.3: never migrate an existing framework merely because another is newer. Only a
   // framework-shaped blocker in the description counts — "does not exist yet" is not one.
-  const BLOCKER = /blocker|broken build|build is broken|won'?t build|doesn'?t build|cannot build|can'?t build|cannot ship|can'?t ship/i;
+  const BLOCKER =
+    /blocker|broken build|build is broken|won'?t build|doesn'?t build|cannot build|can'?t build|cannot ship|can'?t ship/i;
   const keepExisting = !!inputs.existing && !BLOCKER.test(inputs.description);
 
   const options: StackOption[] = [];
@@ -135,11 +144,15 @@ export function advise(inputs: StackInputs): StackAdvice {
         family: 'content-heavy / marketing (§6.2)',
         fits: [
           ...(inputs.seo ? ['static or server-rendered pages, so public pages are crawlable'] : []),
-          ...(multiLang ? [`${inputs.languages.join(' + ')} content fits its file-based i18n routing`] : []),
+          ...(multiLang
+            ? [`${inputs.languages.join(' + ')} content fits its file-based i18n routing`]
+            : []),
           'ships almost no JavaScript by default, so phone weight budgets are easy',
         ],
         limits: ['interactive islands need a second framework (React and friends) inside the page'],
-        cost: lowBudget ? 'static output deploys free or near-free on most hosts' : 'managed hosting still cheap for a content site',
+        cost: lowBudget
+          ? 'static output deploys free or near-free on most hosts'
+          : 'managed hosting still cheap for a content site',
         reuse: 'no framework code in the repo yet, so nothing is reused; content lives in Markdown',
       });
       push({
@@ -150,14 +163,23 @@ export function advise(inputs: StackInputs): StackAdvice {
           ...(multiLang ? ['built-in locale routing'] : []),
           'one framework for pages, API routes and later app features',
         ],
-        limits: ['heavier bundles than a static site; needs discipline to keep pages server-rendered'],
-        cost: lowBudget ? 'free tier on Vercel/Netlify covers a small marketing site' : 'scales with traffic; budget for it',
-        reuse: inputs.existing.toLowerCase().includes('next') ? 'the repo already has Next.js — this is the reuse path' : 'new if the repo is not Next.js',
+        limits: [
+          'heavier bundles than a static site; needs discipline to keep pages server-rendered',
+        ],
+        cost: lowBudget
+          ? 'free tier on Vercel/Netlify covers a small marketing site'
+          : 'scales with traffic; budget for it',
+        reuse: inputs.existing.toLowerCase().includes('next')
+          ? 'the repo already has Next.js — this is the reuse path'
+          : 'new if the repo is not Next.js',
       });
       push({
         name: 'CMS-backed static site',
         family: 'content-heavy with an editor (§6.2)',
-        fits: ['content edited by non-developers', ...(inputs.seo ? ['renders to crawlable pages'] : [])],
+        fits: [
+          'content edited by non-developers',
+          ...(inputs.seo ? ['renders to crawlable pages'] : []),
+        ],
         limits: ['a vendor subscription and a build step; export or lock-in depends on the CMS'],
         cost: 'CMS subscription on top of hosting',
         reuse: 'none unless a CMS is already in place',
@@ -169,18 +191,33 @@ export function advise(inputs: StackInputs): StackAdvice {
         name: 'React + Vite (SPA)',
         family: 'app-first SPA / admin (§6.2)',
         fits: [
-          ...(inputs.seo === false ? ['no public rendering needed, so an SPA is the lightest fit'] : []),
+          ...(inputs.seo === false
+            ? ['no public rendering needed, so an SPA is the lightest fit']
+            : []),
           'fast dev server and build; the smallest toolchain that does the job',
           ...(nodeTeam ? ['matches a Node/React team'] : []),
         ],
-        limits: [...(inputs.seo ? ['client-rendered pages are poor for SEO — add prerendering or move to a full-stack option'] : [])],
-        cost: lowBudget ? 'static hosting is free for an internal tool' : 'scales with the API it talks to',
-        reuse: inputs.existing.toLowerCase().includes('vite') ? 'the repo already builds with Vite' : 'new if the repo is not Vite',
+        limits: [
+          ...(inputs.seo
+            ? [
+                'client-rendered pages are poor for SEO — add prerendering or move to a full-stack option',
+              ]
+            : []),
+        ],
+        cost: lowBudget
+          ? 'static hosting is free for an internal tool'
+          : 'scales with the API it talks to',
+        reuse: inputs.existing.toLowerCase().includes('vite')
+          ? 'the repo already builds with Vite'
+          : 'new if the repo is not Vite',
       });
       push({
         name: 'TanStack Start or React Router framework mode',
         family: 'full-stack React when the dashboard needs a server (§6.2)',
-        fits: ['server routes beside the app when data must stay on the server', ...(inputs.data ? [`data layer fits: ${inputs.data}`] : [])],
+        fits: [
+          'server routes beside the app when data must stay on the server',
+          ...(inputs.data ? [`data layer fits: ${inputs.data}`] : []),
+        ],
         limits: ['more machinery than a plain SPA; only justified if the server part is real'],
         cost: 'same hosting class as the SPA plus server costs if used',
         reuse: 'none unless already present',
@@ -200,18 +237,28 @@ export function advise(inputs: StackInputs): StackAdvice {
       push({
         name: 'Headless commerce platform + storefront',
         family: 'commerce (§6.2, backend platforms first)',
-        fits: ['products, cart, checkout and payments are solved problems — do not rebuild them', ...(inputs.seo ? ['storefront can be server-rendered for SEO'] : [])],
+        fits: [
+          'products, cart, checkout and payments are solved problems — do not rebuild them',
+          ...(inputs.seo ? ['storefront can be server-rendered for SEO'] : []),
+        ],
         limits: ['subscription cost; storefront work remains'],
-        cost: lowBudget ? 'platform free tier exists but orders usually take a cut' : 'scales with revenue',
+        cost: lowBudget
+          ? 'platform free tier exists but orders usually take a cut'
+          : 'scales with revenue',
         reuse: 'none unless already integrated',
       });
       push({
         name: 'Next.js storefront with the commerce module set',
         family: 'full-stack React',
-        fits: ['one codebase for storefront and admin', ...(multiLang ? ['locale routing for translated storefronts'] : [])],
+        fits: [
+          'one codebase for storefront and admin',
+          ...(multiLang ? ['locale routing for translated storefronts'] : []),
+        ],
         limits: ['more to operate than a hosted checkout'],
         cost: 'hosting only, but you operate it',
-        reuse: inputs.existing.toLowerCase().includes('next') ? 'reuses the existing Next.js app' : 'new',
+        reuse: inputs.existing.toLowerCase().includes('next')
+          ? 'reuses the existing Next.js app'
+          : 'new',
       });
       break;
     case 'bookings':
@@ -226,7 +273,10 @@ export function advise(inputs: StackInputs): StackAdvice {
       push({
         name: 'Custom booking flow in the existing stack',
         family: 'full-stack app',
-        fits: ['full control of the flow and branding', ...(inputs.ui ? [`UI ambitions: ${inputs.ui}`] : [])],
+        fits: [
+          'full control of the flow and branding',
+          ...(inputs.ui ? [`UI ambitions: ${inputs.ui}`] : []),
+        ],
         limits: ['you build and maintain slots, reminders, payments and edge cases'],
         cost: 'development time plus hosting',
         reuse: keepExisting ? `builds on the existing ${inputs.existing}` : 'new codebase',
@@ -236,7 +286,10 @@ export function advise(inputs: StackInputs): StackAdvice {
       push({
         name: 'Full-stack framework with a realtime channel',
         family: 'realtime (§6.2)',
-        fits: ['WebSocket or SSE routes beside the app', ...(inputs.seo ? ['public pages can still be server-rendered'] : [])],
+        fits: [
+          'WebSocket or SSE routes beside the app',
+          ...(inputs.seo ? ['public pages can still be server-rendered'] : []),
+        ],
         limits: ['persistent connections need hosting that keeps them (not plain static)'],
         cost: 'always-on server or a realtime service subscription',
         reuse: keepExisting ? `keeps ${inputs.existing}` : 'new',
@@ -254,18 +307,31 @@ export function advise(inputs: StackInputs): StackAdvice {
       push({
         name: 'React + Vite with a PWA plugin',
         family: 'app-first SPA (§6.2)',
-        fits: ['service worker, offline shell and install prompt from one plugin', ...(inputs.seo === false ? ['no public SEO need assumed for an app shell'] : [])],
-        limits: [...(inputs.seo ? ['discoverability still needs some server-rendered landing pages'] : [])],
+        fits: [
+          'service worker, offline shell and install prompt from one plugin',
+          ...(inputs.seo === false ? ['no public SEO need assumed for an app shell'] : []),
+        ],
+        limits: [
+          ...(inputs.seo ? ['discoverability still needs some server-rendered landing pages'] : []),
+        ],
         cost: lowBudget ? 'static hosting is free' : 'static hosting plus CDN',
-        reuse: inputs.existing.toLowerCase().includes('vite') ? 'the repo already builds with Vite' : 'new if not',
+        reuse: inputs.existing.toLowerCase().includes('vite')
+          ? 'the repo already builds with Vite'
+          : 'new if not',
       });
       push({
         name: 'Full-stack framework (framework mode)',
         family: 'full-stack React (§6.2)',
-        fits: ['PWA plus server routes, auth and data in one codebase', ...(inputs.seo ? ['server-rendered marketing pages too'] : [])],
+        fits: [
+          'PWA plus server routes, auth and data in one codebase',
+          ...(inputs.seo ? ['server-rendered marketing pages too'] : []),
+        ],
         limits: ['heavier than needed if there is no server side'],
         cost: 'server hosting from the start',
-        reuse: keepExisting && !inputs.existing.toLowerCase().includes('vite') ? `builds on ${inputs.existing}` : 'new',
+        reuse:
+          keepExisting && !inputs.existing.toLowerCase().includes('vite')
+            ? `builds on ${inputs.existing}`
+            : 'new',
       });
       break;
     default:
@@ -273,15 +339,29 @@ export function advise(inputs: StackInputs): StackAdvice {
       push({
         name: 'React + Vite (SPA)',
         family: 'app-first SPA (§6.2)',
-        fits: ['fast dev server and build; the smallest toolchain that does the job', ...(nodeTeam ? ['matches a Node/React team'] : [])],
-        limits: [...(inputs.seo ? ['client-rendered pages are poor for SEO — prerender or go full-stack'] : [])],
-        cost: lowBudget ? 'static hosting is free for a small app' : 'scales with the API it talks to',
-        reuse: inputs.existing.toLowerCase().includes('vite') ? 'the repo already builds with Vite' : 'new if the repo is not Vite',
+        fits: [
+          'fast dev server and build; the smallest toolchain that does the job',
+          ...(nodeTeam ? ['matches a Node/React team'] : []),
+        ],
+        limits: [
+          ...(inputs.seo
+            ? ['client-rendered pages are poor for SEO — prerender or go full-stack']
+            : []),
+        ],
+        cost: lowBudget
+          ? 'static hosting is free for a small app'
+          : 'scales with the API it talks to',
+        reuse: inputs.existing.toLowerCase().includes('vite')
+          ? 'the repo already builds with Vite'
+          : 'new if the repo is not Vite',
       });
       push({
         name: 'Full-stack framework (framework mode)',
         family: 'full-stack React (§6.2)',
-        fits: ['pages, API routes, auth and data in one codebase', ...(inputs.seo ? ['server-rendered public pages'] : [])],
+        fits: [
+          'pages, API routes, auth and data in one codebase',
+          ...(inputs.seo ? ['server-rendered public pages'] : []),
+        ],
         limits: ['more machinery than a plain SPA'],
         cost: 'server hosting from the start',
         reuse: keepExisting ? `builds on the existing ${inputs.existing}` : 'new',

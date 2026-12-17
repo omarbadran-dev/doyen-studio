@@ -199,7 +199,7 @@ export class ClaudeChat {
     } catch (error) {
       const why = chat.errors.trim() || (error instanceof Error ? error.message : String(error));
       chat.close();
-      throw new Error(`Claude Code did not answer: ${why}`);
+      throw new Error(`Claude Code did not answer: ${why}`, { cause: error });
     }
     return chat;
   }
