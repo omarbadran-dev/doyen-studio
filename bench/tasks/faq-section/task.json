@@ -1,0 +1,6 @@
+{
+  "title": "Held out: a questions section that stays short on phones",
+  "fixture": "clinic-site",
+  "checks": ["journey", "a11y", "mobile"],
+  "maxBudgetUsd": 2
+}

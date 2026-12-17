@@ -1,0 +1,7 @@
+{
+  "title": "Real brief: build the booking request page of a bilingual salon site",
+  "fixture": "salon-site",
+  "path": "#/book",
+  "checks": ["journey", "a11y", "mobile"],
+  "maxBudgetUsd": 5
+}

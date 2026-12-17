@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// Launcher. Plain JavaScript so it can explain an old Node before any TypeScript is loaded.
+const [major, minor] = process.versions.node.split('.').map(Number);
+if (major < 22 || (major === 22 && minor < 19)) {
+  console.error(`doyen needs Node.js 22.19 or newer (this is ${process.versions.node}).`);
+  process.exit(2);
+}
+const { main } = await import(new URL('../cli/main.ts', import.meta.url).href);
+process.exitCode = await main(process.argv.slice(2));

@@ -1,0 +1,264 @@
+[
+  {
+    "runId": "2026-11-13T19-23-25",
+    "task": "table-legibility",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.1384203,
+      "turns": 12,
+      "durationMs": 37033,
+      "inputTokens": 12,
+      "outputTokens": 5693,
+      "cacheReadTokens": 122743,
+      "cacheWriteTokens": 17298,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB \u2502 gzip:  0.28 kB\ndist/assets/index-B65F0YhB.css    1.97 kB \u2502 gzip:  0.90 kB\ndist/assets/index-c5SLun4t.js   223.07 kB \u2502 gzip: 69.68 kB\n\n\u2713 built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 105,
+      "linesRemoved": 35
+    },
+    "quality": 78,
+    "artifactsDir": "2026-11-13T19-23-25/table-legibility__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 5
+    }
+  },
+  {
+    "runId": "2026-11-13T19-23-25",
+    "task": "booking-form",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.12208830000000001,
+      "turns": 15,
+      "durationMs": 31194,
+      "inputTokens": 10,
+      "outputTokens": 4363,
+      "cacheReadTokens": 99263,
+      "cacheWriteTokens": 17128,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB \u2502 gzip:  0.28 kB\ndist/assets/index-CUiATzsV.css    2.31 kB \u2502 gzip:  0.95 kB\ndist/assets/index-CWHQllTl.js   224.60 kB \u2502 gzip: 70.14 kB\n\n\u2713 built in 78ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 205,
+      "linesRemoved": 1
+    },
+    "quality": 95,
+    "artifactsDir": "2026-11-13T19-23-25/booking-form__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "form has labelled name, service and time fields",
+          "pass": true
+        },
+        {
+          "name": "empty form is rejected with a visible error",
+          "pass": true
+        },
+        {
+          "name": "a time outside opening hours is rejected",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added to the table",
+          "pass": true
+        },
+        {
+          "name": "revenue and appointment count update",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 1
+    }
+  },
+  {
+    "runId": "2026-11-13T19-23-25",
+    "task": "landing-page",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.2187606,
+      "turns": 19,
+      "durationMs": 70735,
+      "inputTokens": 22,
+      "outputTokens": 11011,
+      "cacheReadTokens": 237066,
+      "cacheWriteTokens": 21225,
+      "permissionDenials": 7,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   2.75 kB \u2502 gzip:  0.94 kB\ndist/assets/index-Dt6extnm.css    4.25 kB \u2502 gzip:  1.62 kB\ndist/assets/index-DCK2RAnE.js   223.30 kB \u2502 gzip: 69.89 kB\n\n\u2713 built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 7,
+      "linesAdded": 568,
+      "linesRemoved": 3
+    },
+    "quality": 96,
+    "artifactsDir": "2026-11-13T19-23-25/landing-page__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 95,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  }
+]

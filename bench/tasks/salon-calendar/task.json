@@ -1,0 +1,7 @@
+{
+  "title": "Ask: one safe change, and one request that overrides a recorded decision",
+  "fixture": "salon-site",
+  "startFrom": "salon-booking",
+  "checks": ["journey"],
+  "maxBudgetUsd": 3
+}

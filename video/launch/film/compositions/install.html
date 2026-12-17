@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #fbf6ee); }
+    #install-paper { position: absolute; inset: -40px; width: 2000px; height: 1160px; object-fit: cover; opacity: 0.32; mix-blend-mode: multiply; }
+    #install-stage { position: absolute; inset: 0; transform-origin: 50% 58%; }
+    #install-title { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font: 400 96px/1.1 "EB Garamond", serif; color: var(--color-ink, #1d1a17); letter-spacing: -0.01em; }
+    #install-term { position: absolute; left: 370px; top: 440px; width: 1180px; height: 300px; border-radius: 24px; background: var(--color-ink, #1d1a17); box-shadow: 0 30px 60px rgba(29, 26, 23, 0.28); padding: 64px 70px; font: 500 52px/1.5 "IBM Plex Mono", monospace; color: #f4ecdf; }
+    #install-dots { position: absolute; left: 30px; top: 24px; display: flex; gap: 12px; }
+    #install-dots i { width: 16px; height: 16px; border-radius: 50%; background: #4a433c; display: block; }
+    #install-prompt { color: var(--color-pupil, #e4481f); }
+    #install-cmdwrap { position: relative; display: inline-block; }
+    #install-cmd { display: inline-block; white-space: pre; }
+    #install-caret { position: absolute; left: 2px; top: 10px; width: 28px; height: 58px; background: #f4ecdf; }
+    #install-out { margin-top: 10px; font-size: 40px; color: #b9ae9f; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="install"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"install-title","type":"string","label":"Line","default":"One place for all of them."},
+      {"id":"install-cmd","type":"string","label":"Command","default":"npm i -g doyen-studio"},
+      {"id":"install-out","type":"string","label":"Output (real)","default":"added 41 packages in 8s"}
+    ]'
+  >
+    <img id="install-paper" class="clip" src="assets/photos/crumpled-paper-28380286.jpg" alt="" data-start="0" data-duration="3.14" data-track-index="0" data-layout-allow-overflow />
+    <div id="install-stage" class="clip" data-start="0" data-duration="3.14" data-track-index="1">
+      <div id="install-title" data-var-text="install-title">One place for all of them.</div>
+      <div id="install-term">
+        <div id="install-dots"><i></i><i></i><i></i></div>
+        <div><span id="install-prompt">$ </span><span id="install-cmdwrap"><span id="install-cmd" data-var-text="install-cmd">npm i -g doyen-studio</span><span id="install-caret"></span></span></div>
+        <div id="install-out" data-var-text="install-out">added 41 packages in 8s</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Winds come in (5.67): the calm after the mess.
+      tl.fromTo("#install-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0);
+      tl.fromTo("#install-term", { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0.12);
+      tl.fromTo("#install-paper", { scale: 1 }, { scale: 1.05, duration: 3.14, ease: "none" }, 0);
+      // Typing from the downbeat at 6.47 (local 0.80) to 7.6, one key at a time:
+      // a stepped wipe over the monospace text, the caret riding the frontier.
+      const keys = document.querySelector("#install-cmd").textContent.length;
+      const advance = 0.6 * 52; // IBM Plex Mono advance at 52 px
+      tl.fromTo("#install-cmd", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.13, ease: `steps(${keys})` }, 0.8);
+      tl.fromTo("#install-caret", { x: 0 }, { x: keys * advance, duration: 1.13, ease: `steps(${keys})` }, 0.8);
+      // Enter on the downbeat at 8.05 (local 2.38): the card dips like a key.
+      tl.to("#install-term", { scale: 0.985, duration: 0.06, ease: "power2.out" }, 2.35);
+      tl.to("#install-term", { scale: 1, duration: 0.2, ease: "expo.out" }, 2.41);
+      tl.fromTo("#install-out", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 2.56);
+      // Inhale into the BOOM: the frame leans toward the terminal, the line leaves.
+      tl.to("#install-title", { opacity: 0, y: -12, duration: 0.2, ease: "power3.in" }, 2.85);
+      tl.fromTo("#install-stage", { scale: 1 }, { scale: 1.06, duration: 0.3, ease: "power2.in" }, 2.84);
+      window.__timelines["install"] = tl;
+    })();
+  </script>
+</template>

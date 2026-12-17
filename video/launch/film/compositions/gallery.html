@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-wall, #efe5d6); }
+    /* The world: one long gallery wall the camera travels along. Camera = transform on #gallery-world. */
+    #gallery-world { position: absolute; left: 0; top: 0; width: 7000px; height: 1080px; transform-origin: 0 0; background: var(--color-wall, #efe5d6); }
+    #gallery-floor { position: absolute; left: 0; top: 960px; width: 7000px; height: 400px; background: #cdb89a; border-top: 8px solid #a88f6e; }
+    .gallery-spot { position: absolute; width: 1000px; height: 900px; margin-left: -500px; top: -160px; background: radial-gradient(ellipse 50% 48% at 50% 42%, rgba(255, 252, 244, 0.85), rgba(255, 252, 244, 0) 100%); }
+    .gallery-frame { position: absolute; overflow: hidden; }
+    .gallery-frame img, .gallery-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .gallery-gold { border: 20px solid #a9823f; box-shadow: inset 0 0 0 5px #7a5a26, 0 26px 44px rgba(52, 38, 22, 0.32); background: #3b2a1e; }
+    .gallery-modern { border: 12px solid var(--color-ink, #1d1a17); padding: 30px; background: #fbf8f2; box-shadow: 0 26px 44px rgba(52, 38, 22, 0.26); }
+    .gallery-modern .gallery-inner { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fbf6ee; }
+    .gallery-label { position: absolute; width: 560px; font: 400 28px/1.35 "Inter", sans-serif; color: #5a4f44; }
+    .gallery-label b { display: block; font: 600 32px/1.3 "Inter", sans-serif; color: var(--color-ink, #1d1a17); }
+    #gallery-knot-dim { position: absolute; inset: 0; background: var(--color-wall, #efe5d6); }
+    #gallery-title { position: absolute; left: 288px; top: -248px; width: 1344px; height: 756px; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 30% at 50% 50%, #000 82%, transparent 100%); mask-image: radial-gradient(ellipse 50% 30% at 50% 50%, #000 82%, transparent 100%); }
+    #gallery-title video { width: 100%; height: 100%; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="gallery"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"gallery-knot-name","type":"string","label":"Label 1","default":"A 3D hero for a web page"},
+      {"id":"gallery-orb-name","type":"string","label":"Label 2","default":"A 3D piece for any page"},
+      {"id":"gallery-wave-name","type":"string","label":"Label 3","default":"A moving page background"},
+      {"id":"gallery-credit","type":"string","label":"Credit line","default":"Made in Doyen Studio"}
+    ]'
+  >
+    <div id="gallery-world" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="gallery-floor"></div>
+
+      <!-- Room A: Van Gogh · the knot · Hokusai -->
+      <div id="gallery-spot-starry" class="gallery-spot" style="left: 330px"></div>
+      <div id="gallery-spot-knot" class="gallery-spot" style="left: 960px"></div>
+      <div id="gallery-spot-hokusai" class="gallery-spot" style="left: 1590px"></div>
+      <div id="gallery-f-starry" class="gallery-frame gallery-gold" style="left: 90px; top: 280px; width: 480px; height: 380px">
+        <img src="assets/art/Vincent-van-Gogh-Starry-Night-Google-Art-Project.jpg" alt="Vincent van Gogh, 1888" />
+      </div>
+      <div class="gallery-label" style="left: 90px; top: 690px"><b>Vincent van Gogh</b>1888</div>
+      <div id="gallery-f-knot" class="gallery-frame gallery-modern" style="left: 658px; top: 233px; width: 604px; height: 474px">
+        <div class="gallery-inner">
+          <video id="gallery-knot" class="clip" src="assets/kit/knot.mp4" muted playsinline data-start="0" data-duration="3.6" data-track-index="1"></video>
+          <div id="gallery-knot-dim"></div>
+        </div>
+      </div>
+      <div id="gallery-label-knot" class="gallery-label" style="left: 658px; top: 737px"><b data-var-text="gallery-knot-name">A 3D hero for a web page</b><span data-var-text="gallery-credit">Made in Doyen Studio</span></div>
+      <div id="gallery-f-hokusai" class="gallery-frame gallery-gold" style="left: 1350px; top: 298px; width: 480px; height: 344px">
+        <img src="assets/art/The-Great-Wave-off-Kanagawa.jpg" alt="Katsushika Hokusai, about 1831" />
+      </div>
+      <div class="gallery-label" style="left: 1350px; top: 672px"><b>Katsushika Hokusai</b>about 1831</div>
+
+      <!-- Room B: Seurat · the orb -->
+      <div class="gallery-spot" style="left: 2560px"></div>
+      <div class="gallery-spot" style="left: 3330px"></div>
+      <div id="gallery-f-seurat" class="gallery-frame gallery-gold" style="left: 2230px; top: 243px; width: 660px; height: 453px">
+        <img src="assets/art/Georges-Seurat-A-Sunday-on-La-Grande-Jatte-1884-Google.jpg" alt="Georges Seurat, 1884" />
+      </div>
+      <div class="gallery-label" style="left: 2230px; top: 726px"><b>Georges Seurat</b>1884</div>
+      <div id="gallery-f-orb" class="gallery-frame gallery-modern" style="left: 3028px; top: 233px; width: 604px; height: 474px">
+        <div class="gallery-inner">
+          <video id="gallery-orb" class="clip" src="assets/kit/orb.mp4" muted playsinline data-start="2.8" data-duration="5.05" data-playback-rate="0.68" data-track-index="2"></video>
+        </div>
+      </div>
+      <div id="gallery-label-orb" class="gallery-label" style="left: 3028px; top: 737px"><b data-var-text="gallery-orb-name">A 3D piece for any page</b><span data-var-text="gallery-credit">Made in Doyen Studio</span></div>
+
+      <!-- Corridor C: Caillebotte · the ring · Monet · the wave grid -->
+      <div class="gallery-spot" style="left: 4150px"></div>
+      <div class="gallery-spot" style="left: 4750px"></div>
+      <div class="gallery-spot" style="left: 5350px"></div>
+      <div class="gallery-spot" style="left: 6150px"></div>
+      <div class="gallery-frame gallery-gold" style="left: 3890px; top: 278px; width: 520px; height: 404px">
+        <img src="assets/art/Gustave-Caillebotte-Paris-Street-Rainy-Day-Google-Art-P.jpg" alt="Gustave Caillebotte, 1877" />
+      </div>
+      <div class="gallery-frame gallery-modern" style="left: 4468px; top: 248px; width: 564px; height: 444px">
+        <div class="gallery-inner">
+          <video id="gallery-ring" class="clip" src="assets/kit/ring.mp4" muted playsinline data-start="5.0" data-duration="2.85" data-track-index="3"></video>
+        </div>
+      </div>
+      <div class="gallery-frame gallery-gold" style="left: 5090px; top: 274px; width: 520px; height: 412px">
+        <img src="assets/art/Monet-Impression-Sunrise.jpg" alt="Claude Monet, 1872" />
+      </div>
+      <div id="gallery-f-wave" class="gallery-frame gallery-modern" style="left: 5748px; top: 158px; width: 804px; height: 624px">
+        <div class="gallery-inner">
+          <video id="gallery-wave" class="clip" src="assets/kit/wave.mp4" muted playsinline data-start="5.0" data-duration="2.85" data-playback-rate="0.6" data-track-index="4"></video>
+        </div>
+      </div>
+      <div class="gallery-label" style="left: 5748px; top: 812px"><b data-var-text="gallery-wave-name">A moving page background</b><span data-var-text="gallery-credit">Made in Doyen Studio</span></div>
+    </div>
+
+    <!-- "Make anything." assembled by Doyen's own ParticleText effect, recorded from the app's kit. -->
+    <div id="gallery-title" data-layout-allow-overflow>
+      <video id="gallery-title-video" class="clip" src="assets/kit/text.mp4" muted playsinline data-start="0" data-duration="2.85" data-playback-rate="1.3" data-track-index="6"></video>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const cam = (cx, cy, z) => ({ x: 960 - cx * z, y: 540 - cy * z, scale: z });
+      // Room A (14.30): slow push toward the knot.
+      tl.fromTo("#gallery-world", cam(960, 480, 1.0), { ...cam(960, 480, 1.08), duration: 2.9, ease: "power1.inOut" }, 0);
+      // Accent (15.84): the knot's light comes up and its label is written.
+      tl.fromTo("#gallery-spot-knot", { opacity: 0.35 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.5);
+      tl.fromTo("#gallery-knot-dim", { opacity: 0.55 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, 1.5);
+      tl.fromTo("#gallery-label-knot", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 1.56);
+      tl.to("#gallery-title", { opacity: 0, duration: 0.18, ease: "power3.in" }, 2.65);
+      // Whip to room B (17.25 -> 17.55).
+      tl.to("#gallery-world", { ...cam(2945, 480, 1.0), duration: 0.3, ease: "power3.inOut" }, 2.95);
+      tl.to("#gallery-world", { ...cam(3000, 480, 1.04), duration: 2.25, ease: "none" }, 3.25);
+      // Lowest point (18.5): the orb's label, written quietly.
+      tl.fromTo("#gallery-label-orb", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power2.out" }, 4.18);
+      // The build (19.8 -> 21.75): the camera trucks down the corridor, faster and faster.
+      tl.to("#gallery-world", { ...cam(6150, 470, 1.05), duration: 1.95, ease: "power2.in" }, 5.5);
+      // Burst (22.15): straight through the wave grid's frame.
+      tl.to("#gallery-world", { ...cam(6150, 470, 2.7), duration: 0.4, ease: "power3.in" }, 7.45);
+      window.__timelines["gallery"] = tl;
+    })();
+  </script>
+</template>

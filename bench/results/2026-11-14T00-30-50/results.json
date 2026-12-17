@@ -1,0 +1,116 @@
+[
+  {
+    "runId": "2026-11-14T00-30-50",
+    "task": "day-schedule",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.2040622,
+      "turns": 8,
+      "durationMs": 57811,
+      "inputTokens": 14,
+      "outputTokens": 10547,
+      "cacheReadTokens": 143882,
+      "cacheWriteTokens": 21044,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 21 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-ZBv2f3hL.css    2.51 kB │ gzip:  0.92 kB\ndist/assets/index-Dn4CQiuu.js   226.86 kB │ gzip: 71.03 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 289,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T00-30-50/day-schedule__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": true
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 0
+    }
+  }
+]

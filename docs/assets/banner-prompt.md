@@ -1,0 +1,5 @@
+# Knowing Eye README banner
+
+Created with built-in image_gen using the approved identity concept sheet as an edit reference.
+
+Edit the reference sheet into a finished wide GitHub README banner featuring ONLY concept 01, 'The knowing eye'. Faithfully preserve the FIRST ROW's original bold organic black lowercase 'doyen' wordmark, the white eye opening inside its o with small vermilion pupil, and its beautifully curved y descender. Preserve recognizable letter shapes. Delete all other concepts, numbers, labels, app tiles and lines. Main wordmark large at center-left; matching standalone knowing-eye emblem at right, black organic two-part eye with vermilion pupil. Clean warm ivory background, ample margins, restrained editorial composition, roughly 3:1 landscape aspect ratio. Beneath wordmark exact smaller subtitle 'Thoughtful engineering. Measurable outcomes.' Tiny bottom line 'Made in Egypt'. No green ligature or infinity symbol; only approved first-row eye identity. Flat crisp graphic artwork, no texture, gradients, shadows or mockup objects. No Palestine symbols in the logo itself; solidarity is separately expressed in README text.

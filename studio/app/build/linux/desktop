@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Doyen Studio
+Comment=From the first client meeting to a launched website
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/doyen-studio %u
+Terminal=false
+Type=Application
+Icon=doyen-studio
+Categories=Utility;
+StartupWMClass=doyen-studio
+
+ 

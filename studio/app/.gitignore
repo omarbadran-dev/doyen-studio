@@ -1,0 +1,9 @@
+.task
+.wails
+bin
+frontend/dist
+frontend/node_modules
+
+# generated from the Go code on every build
+frontend/bindings
+*.syso

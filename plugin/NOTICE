@@ -1,0 +1,22 @@
+Doyen
+Copyright 2026 Omar Badran
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party material under its own licences:
+
+- plugin/vendor/axe.min.js: axe-core 4.14.0 by Deque Systems, under the Mozilla Public
+  License 2.0 (plugin/vendor/AXE-LICENSE). Copied unmodified; its source is available at
+  https://github.com/dequelabs/axe-core.
+
+- plugin/vendor/css-baseline.json: derived from web-features 3.46.0 by the W3C WebDX
+  Community Group, under the Apache License 2.0
+  (https://github.com/web-platform-dx/web-features).
+
+- plugin/skills/modern-css/SKILL.md and plugin/skills/modern-css/references/: from the
+  modern-css skill in ccheney/robust-skills (commit 0eea7b0), under the MIT License
+  (plugin/skills/modern-css/LICENSE). Doyen added one section to SKILL.md
+  (see plugin/skills/modern-css/NOTICE.md).
+
+The Doyen name and the Knowing Eye artwork in docs/assets/ identify this project. The Apache
+License does not grant permission to use them to identify other products (section 6).

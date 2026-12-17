@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #fbf6ee); }
+    #end-lattice { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #end-lattice path { fill: none; stroke: rgba(29, 26, 23, 0.1); stroke-width: 1.5; }
+    #end-eye { position: absolute; left: 750px; top: 330px; width: 420px; height: 420px; overflow: visible; }
+    #end-eye .end-half { fill: var(--color-ink, #1d1a17); }
+    #end-eye #end-pupil { fill: var(--color-pupil, #e4481f); }
+    #end-lids { transform-origin: 50px 50px; transform-box: view-box; }
+    #end-name { position: absolute; left: 0; right: 0; top: 520px; display: flex; justify-content: center; align-items: flex-end; gap: 34px; }
+    #end-wordmark { position: relative; width: 520px; height: 201px; }
+    #end-wordmark-ink { position: absolute; inset: 0; background: var(--color-ink, #1d1a17); -webkit-mask: url(assets/brand/wordmark.png) center / 100% 100% no-repeat; mask: url(assets/brand/wordmark.png) center / 100% 100% no-repeat; }
+    #end-wordmark-pupil { position: absolute; left: 35.59%; top: 45.45%; width: 3.37%; aspect-ratio: 1; border-radius: 50%; background: var(--color-pupil, #e4481f); }
+    #end-studio { font: 400 120px/1 "EB Garamond", serif; color: var(--color-ink, #1d1a17); padding-bottom: 30px; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="endcard"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"end-studio","type":"string","label":"After the wordmark","default":"Studio"}
+    ]'
+  >
+    <!-- A quiet mashrabiya lattice under the mark. -->
+    <svg id="end-lattice" class="clip" data-start="0" data-duration="3.89" data-track-index="0" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <pattern id="end-star" width="120" height="120" patternUnits="userSpaceOnUse">
+          <path d="M60 8 L74 46 L112 60 L74 74 L60 112 L46 74 L8 60 L46 46 Z M0 0 L22 22 M120 0 L98 22 M0 120 L22 98 M120 120 L98 98" />
+        </pattern>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#end-star)" />
+    </svg>
+    <!-- Doyen's Knowing Eye (paths from studio/app/frontend/src/ui/Brand.tsx). -->
+    <svg id="end-eye" class="clip" data-start="0" data-duration="3.89" data-track-index="1" viewBox="0 0 100 100" role="img" aria-label="Doyen">
+      <g id="end-lids">
+        <path class="end-half" d="M6 62C4 36 26 8 62 8c20 0 32 8 30 19-2 10-14 12-26 11C46 36 22 42 6 62Z" />
+        <path class="end-half" d="M94 38c2 26-20 54-56 54C18 92 6 84 8 73c2-10 14-12 26-11 20 2 44-4 60-24Z" />
+        <circle id="end-pupil" cx="56" cy="48" r="7" />
+      </g>
+    </svg>
+    <div id="end-name" class="clip" data-start="0.9" data-duration="2.99" data-track-index="2">
+      <div id="end-wordmark" role="img" aria-label="Doyen"><div id="end-wordmark-ink"></div><div id="end-wordmark-pupil"></div></div>
+      <div id="end-studio" data-var-text="end-studio">Studio</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // "taa" (25.90): out of the Fayum eye, into Doyen's. The pupil starts exactly where her iris ended
+      // (centre 985.2, 531.6, radius 240 = 8.163 x 29.4) and stays put while the eye settles round it:
+      // scale and offset share one ease, so the offset -(s - 1) x (pupil - centre) keeps the pupil fixed.
+      tl.fromTo("#end-eye", { scale: 8.163, x: -180.5, y: 60.17 }, { scale: 1, x: 0, y: 0, duration: 0.62, ease: "expo.out" }, 0);
+      tl.fromTo("#end-lattice", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.1);
+      // Final chord (26.83): one slow, clear blink, then the eye rises and the name lands.
+      tl.fromTo("#end-lids", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.06, duration: 0.1, ease: "power2.in" }, 0.9);
+      tl.to("#end-lids", { scaleY: 1, duration: 0.24, ease: "back.out(2)" }, 1.08);
+      tl.to("#end-eye", { scale: 0.62, y: -250, duration: 0.7, ease: "expo.inOut" }, 1.4);
+      tl.fromTo("#end-name", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.75);
+      // In the silence, it looks at you once more.
+      tl.to("#end-lids", { scaleY: 0.06, duration: 0.09, ease: "power2.in" }, 3.0);
+      tl.to("#end-lids", { scaleY: 1, duration: 0.22, ease: "back.out(2)" }, 3.15);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

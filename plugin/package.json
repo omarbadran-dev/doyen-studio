@@ -1,0 +1,58 @@
+{
+  "name": "doyen-studio",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Senior web-engineering habits for coding agents: discover before building, ask before consequential changes, verify real outcomes on a phone.",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "coding-agent",
+    "plugin",
+    "web",
+    "accessibility",
+    "cli"
+  ],
+  "homepage": "https://github.com/omarbadran-dev/doyen-studio#readme",
+  "bugs": "https://github.com/omarbadran-dev/doyen-studio/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omarbadran-dev/doyen-studio.git",
+    "directory": "plugin"
+  },
+  "author": "Omar Badran",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "doyen": "bin/doyen",
+    "doyen-check": "bin/doyen-check"
+  },
+  "files": [
+    ".agents",
+    ".claude-plugin",
+    ".codex-plugin",
+    "bin",
+    "catalog",
+    "chat",
+    "check",
+    "cli",
+    "console",
+    "hooks",
+    "skills",
+    "vendor",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "pack:npm": "node scripts/pack-npm.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "ink": "8.0.0",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}

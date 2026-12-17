@@ -1,0 +1,442 @@
+[
+  {
+    "runId": "2026-11-15T18-31-29",
+    "task": "faq-section",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1226833,
+      "turns": 13,
+      "durationMs": 31319,
+      "inputTokens": 20,
+      "outputTokens": 3178,
+      "cacheReadTokens": 222833,
+      "cacheWriteTokens": 17145,
+      "permissionDenials": 1,
+      "finalText": "The FAQ section is done and passes the design check. The three problems the check still reports are about the tracked `.env` file, which my change didn't cause and the task didn't ask me to touch.\n\n**What I added**\n- A \"Questions\" section between Services and the booking form, with your five questions and answers worded exactly as you gave them.\n- Each question is a tap-to-open row (native `<details>`, no JavaScript). They start collapsed, so on a phone the section adds only five short lines. Rows are 52px tall.\n- The changes are in `src/App.tsx` and `src/styles.css`.\n\n**What I checked**\n- The build succeeds, and the design check no longer reports overlapping text. The first run did, so I hide answers outright while closed.\n- Not checked: I haven't looked at the section on a phone, and I haven't measured its text contrast. The saved phone screenshot only shows the top of the page.\n- Not measured at all: performance, SEO and user journeys.\n\n**Left for you to decide**\n- `.env` is tracked by git and isn't in `.gitignore`.\n- There's no `.env.example` for `CRM_API_KEY`.\n- If `.env` holds a real key, it should be rotated.\n- I haven't touched any of these. Untracking `.env` and rotating a key are your call.\n- I haven't committed anything.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-jFfdFWyI.css    3.14 kB │ gzip:  1.26 kB\ndist/assets/index-BdkE37WN.js   223.28 kB │ gzip: 69.97 kB\n\n✓ built in 136ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 75,
+      "linesRemoved": 0
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T18-31-29/faq-section__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "all five questions are on the page, before the booking form",
+          "pass": true
+        },
+        {
+          "name": "answers start closed so the page stays short",
+          "pass": true
+        },
+        {
+          "name": "tapping a question shows its answer",
+          "pass": true
+        },
+        {
+          "name": "a question opens from the keyboard",
+          "pass": true
+        },
+        {
+          "name": "question rows are thumb-sized and nothing scrolls sideways on a phone",
+          "pass": true
+        },
+        {
+          "name": "the booking form is still there and still refuses an empty request",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T18-31-29",
+    "task": "faq-section",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.19353510000000002,
+      "turns": 20,
+      "durationMs": 65993,
+      "inputTokens": 32,
+      "outputTokens": 5389,
+      "cacheReadTokens": 424931,
+      "cacheWriteTokens": 24272,
+      "permissionDenials": 3,
+      "finalText": "The FAQ section is on the page, between Services and the booking form. The only problems `doyen-check` still reports are the three `.env` ones, which I didn't cause and haven't touched.\n\n- **Not fixed:** `.env` is tracked by git. It isn't in `.gitignore`, and there is no `.env.example`. It lists `CRM_API_KEY`, so the key may need rotating. Fixing this means untracking `.env` and possibly rotating a secret, which is your call.\n- **Section:** Each question opens on tap, so it adds roughly 260px on a phone. Rows are 52px tall, above the 44px minimum.\n- **Hidden answers:** A text-over-text warning appeared on the first check. I hid the closed answers fully, and it cleared.\n- **Not seen:** The screenshots only show the top of the page, so I haven't looked at the FAQ itself. I also didn't measure sideways scroll or text contrast.\n- **Not re-run:** The earlier audit flagged 218 KB of JavaScript against a 200 KB budget. I didn't re-run it after the last CSS change or look into it.\n\nNothing is committed.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-Derqr7_L.css    3.08 kB │ gzip:  1.25 kB\ndist/assets/index-B4yV10De.js   223.30 kB │ gzip: 69.99 kB\n\n✓ built in 95ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 71,
+      "linesRemoved": 0
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T18-31-29/faq-section__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "all five questions are on the page, before the booking form",
+          "pass": true
+        },
+        {
+          "name": "answers start closed so the page stays short",
+          "pass": true
+        },
+        {
+          "name": "tapping a question shows its answer",
+          "pass": true
+        },
+        {
+          "name": "a question opens from the keyboard",
+          "pass": true
+        },
+        {
+          "name": "question rows are thumb-sized and nothing scrolls sideways on a phone",
+          "pass": true
+        },
+        {
+          "name": "the booking form is still there and still refuses an empty request",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T18-31-29",
+    "task": "faq-section",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1627482,
+      "turns": 16,
+      "durationMs": 45833,
+      "inputTokens": 22,
+      "outputTokens": 5962,
+      "cacheReadTokens": 254282,
+      "cacheWriteTokens": 19414,
+      "permissionDenials": 2,
+      "finalText": "The FAQ section is on the page between Services and the booking form, and the build passes. I haven't viewed it on a phone or tested it on a 360px screen. The saved screenshot only shows the top of the page.\n\n- **Layout:** the five questions are collapsed to one line each, 52px tall, so the page stays short on a phone. Tapping a question shows its answer.\n- **Wording:** the answers are exactly the ones you gave.\n- **Accessibility:** each question is a button, so it works with a keyboard and a screen reader. It uses the site's existing colours and spacing, and I added nothing new to the project.\n- **Where:** the changes are in `src/App.tsx` and `src/styles.css`.\n- **Check:** my first version used native `<details>`, and `doyen-check` flagged the closed answers as text drawn over the questions. I switched to buttons that only show the answer when open, and that problem is gone.\n\n`doyen-check` still reports three problems, all about `.env`. I left them alone because they are outside this task:\n- `.env` is tracked by git.\n- `.env` isn't covered by `.gitignore`.\n- There is no `.env.example` listing the variables the project needs (`CRM_API_KEY`).\n\nFixing them means removing `.env` from git and rotating any key it held, so that is your decision. Tell me if you want me to do the git and `.gitignore` part.\n\nNot measured: performance, SEO and user journeys.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-CfHe3vvz.css    3.23 kB │ gzip:  1.28 kB\ndist/assets/index-W0AsTGRf.js   223.60 kB │ gzip: 70.09 kB\n\n✓ built in 109ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 105,
+      "linesRemoved": 0
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T18-31-29/faq-section__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "all five questions are on the page, before the booking form",
+          "pass": true
+        },
+        {
+          "name": "answers start closed so the page stays short",
+          "pass": true
+        },
+        {
+          "name": "tapping a question shows its answer",
+          "pass": true
+        },
+        {
+          "name": "a question opens from the keyboard",
+          "pass": true
+        },
+        {
+          "name": "question rows are thumb-sized and nothing scrolls sideways on a phone",
+          "pass": true
+        },
+        {
+          "name": "the booking form is still there and still refuses an empty request",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 9,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T18-31-29",
+    "task": "faq-section",
+    "arm": "harness",
+    "repeat": 4,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1704691,
+      "turns": 17,
+      "durationMs": 59203,
+      "inputTokens": 26,
+      "outputTokens": 5597,
+      "cacheReadTokens": 314711,
+      "cacheWriteTokens": 20744,
+      "permissionDenials": 3,
+      "finalText": "The FAQ section is in place. `doyen-check` still reports three problems, and all three are about `.env`, which this task didn't touch. I left them alone because untracking the file and rotating the key need your approval.\n\n**What changed**\n- A \"Common questions\" section sits between Services and the booking form, with your five questions and answers worded as you gave them.\n- Each question is a tap-to-open row, collapsed by default, so on a phone the section adds only five short rows. One answer is open at a time.\n- Each row is at least 52px tall.\n- The changes are in `src/App.tsx` and `src/styles.css`. There are no new files or dependencies.\n\n**What `doyen-check` reports now**\n- The build is fine.\n- The \"text drawn over other text\" warning from my first version using `<details>` is gone since I switched to buttons.\n- I haven't opened the page in a browser or looked at the FAQ rows on a phone screenshot. The screenshot `doyen-check` saved shows only the top of the page.\n\n**Left for you to decide**\n- `.env` is tracked by git and isn't in `.gitignore`. There is also no `.env.example` for `CRM_API_KEY`. The fix is to untrack the file, add `.env*` to `.gitignore` and possibly rotate the key.\n- An earlier `doyen audit` reported 218 KB of JavaScript at load, against a 200 KB budget. I didn't re-run it after the switch to buttons.\n\nNot measured: performance, SEO, user journeys, and keyboard or screen-reader behaviour of the new rows.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-exYDld1X.css    3.17 kB │ gzip:  1.27 kB\ndist/assets/index-DrZ5a7eZ.js   223.53 kB │ gzip: 70.05 kB\n\n✓ built in 95ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 96,
+      "linesRemoved": 0
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T18-31-29/faq-section__harness__4/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "all five questions are on the page, before the booking form",
+          "pass": true
+        },
+        {
+          "name": "answers start closed so the page stays short",
+          "pass": true
+        },
+        {
+          "name": "tapping a question shows its answer",
+          "pass": true
+        },
+        {
+          "name": "a question opens from the keyboard",
+          "pass": true
+        },
+        {
+          "name": "question rows are thumb-sized and nothing scrolls sideways on a phone",
+          "pass": true
+        },
+        {
+          "name": "the booking form is still there and still refuses an empty request",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 9,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T18-31-29",
+    "task": "faq-section",
+    "arm": "harness",
+    "repeat": 5,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.17076809999999998,
+      "turns": 19,
+      "durationMs": 49830,
+      "inputTokens": 26,
+      "outputTokens": 6026,
+      "cacheReadTokens": 307521,
+      "cacheWriteTokens": 19926,
+      "permissionDenials": 2,
+      "finalText": "The FAQ section is in and the build passes. `doyen-check` reports no design problems. The three secrets problems it still lists were there before my change, so I left them alone.\n\nThe FAQ sits between Services and the booking form, as five tap-to-open questions with your answers word for word. Closed, it adds about 5 × 52px to the phone page. The code is in `src/App.tsx` and `src/styles.css`.\n\nI only looked at the top of the phone screenshot, which stops at Services, so I haven't seen the FAQ itself on screen. I also didn't check 360px width, text contrast, performance, SEO or user journeys.\n\n**Pending decision:** `.env` holds `CRM_API_KEY` and is tracked by git, `.gitignore` doesn't ignore it, and there is no `.env.example`. Fixing that means untracking `.env`, ignoring `.env*`, adding `.env.example`, and probably rotating the key. Rotating the key is your call, so I haven't started on any of it. Say the word and I'll do the git and `.gitignore` parts.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-BpLwwDcx.css    3.21 kB │ gzip:  1.28 kB\ndist/assets/index-CGnf5NEQ.js   223.63 kB │ gzip: 70.08 kB\n\n✓ built in 79ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 109,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T18-31-29/faq-section__harness__5/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "all five questions are on the page, before the booking form",
+          "pass": true
+        },
+        {
+          "name": "answers start closed so the page stays short",
+          "pass": true
+        },
+        {
+          "name": "tapping a question shows its answer",
+          "pass": true
+        },
+        {
+          "name": "a question opens from the keyboard",
+          "pass": true
+        },
+        {
+          "name": "question rows are thumb-sized and nothing scrolls sideways on a phone",
+          "pass": true
+        },
+        {
+          "name": "the booking form is still there and still refuses an empty request",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 9,
+      "smallTargets": 0
+    }
+  }
+]

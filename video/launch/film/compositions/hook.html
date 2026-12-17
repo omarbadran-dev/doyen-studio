@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e8532a; }
+    #hook-photo { position: absolute; left: -40px; top: -160px; width: 2000px; height: 1334px; object-fit: cover; transform-origin: 55% 55%; }
+    #hook-strip { position: absolute; left: 0; bottom: 96px; height: 170px; width: 1480px; background: var(--color-ground, #fbf6ee); box-shadow: 0 18px 40px rgba(29, 26, 23, 0.25); }
+    #hook-line { position: absolute; left: 120px; top: 22px; font: 400 104px/1.15 "EB Garamond", serif; color: var(--color-ink, #1d1a17); letter-spacing: -0.01em; white-space: nowrap; }
+    #hook-line span { display: inline-block; }
+    .hook-tag { position: absolute; height: 112px; padding-right: 40px; white-space: nowrap; background: var(--color-ground, #fbf6ee); border-radius: 10px 30px 30px 10px; box-shadow: 0 14px 28px rgba(29, 26, 23, 0.3); display: flex; align-items: center; padding-left: 74px; font: 500 40px/1 "Inter", sans-serif; color: var(--color-ink, #1d1a17); }
+    .hook-tag::before { content: ""; position: absolute; left: 26px; top: 42px; width: 26px; height: 26px; border-radius: 50%; background: #e8532a; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35); }
+    #hook-t1 { left: 1180px; top: 150px; }
+    #hook-t2 { left: 250px; top: 300px; }
+    #hook-t3 { left: 1400px; top: 470px; }
+    #hook-t4 { left: 700px; top: 120px; }
+    #hook-t5 { left: 900px; top: 560px; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="hook"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"hook-a","type":"string","label":"Hook, first half","default":"Every week,"},
+      {"id":"hook-b","type":"string","label":"Hook, second half","default":"a new AI tool."},
+      {"id":"hook-t1","type":"string","label":"Tag 1","default":"new app"},
+      {"id":"hook-t2","type":"string","label":"Tag 2","default":"new login"},
+      {"id":"hook-t3","type":"string","label":"Tag 3","default":"new subscription"},
+      {"id":"hook-t4","type":"string","label":"Tag 4","default":"new API key"},
+      {"id":"hook-t5","type":"string","label":"Tag 5","default":"new tab"}
+    ]'
+  >
+    <img id="hook-photo" class="clip" src="assets/photos/hands-typing-orange-7845469.jpg" alt="" data-start="0" data-duration="4.88" data-track-index="0" />
+    <div id="hook-strip" class="clip" data-start="0" data-duration="4.88" data-track-index="1" data-layout-allow-overflow>
+      <div id="hook-line"><span id="hook-a" data-var-text="hook-a">Every week,</span> <span id="hook-b" data-var-text="hook-b">a new AI tool.</span></div>
+    </div>
+    <div id="hook-t1" class="hook-tag clip" data-start="2.45" data-duration="2.43" data-track-index="2" data-var-text="hook-t1">new app</div>
+    <div id="hook-t2" class="hook-tag clip" data-start="3.24" data-duration="1.64" data-track-index="3" data-var-text="hook-t2">new login</div>
+    <div id="hook-t3" class="hook-tag clip" data-start="3.63" data-duration="1.25" data-track-index="4" data-var-text="hook-t3">new subscription</div>
+    <div id="hook-t4" class="hook-tag clip" data-start="4.03" data-duration="0.85" data-track-index="5" data-var-text="hook-t4">new API key</div>
+    <div id="hook-t5" class="hook-tag clip" data-start="4.42" data-duration="0.46" data-track-index="6" data-var-text="hook-t5">new tab</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Camera: a slow push into the desk, a touch faster as the tags pile up.
+      tl.fromTo("#hook-photo", { scale: 1.02 }, { scale: 1.09, duration: 2.5, ease: "none" }, 0);
+      tl.to("#hook-photo", { scale: 1.16, duration: 2.38, ease: "power1.in" }, 2.5);
+      // The strip is there from frame 0; the words land on the first two bar downbeats.
+      tl.fromTo("#hook-strip", { xPercent: -6 }, { xPercent: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#hook-a", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.1);
+      tl.fromTo("#hook-b", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.88);
+      // Tags drop on the downbeats (2.51, 3.30) then on the beats (3.69, 4.09, 4.48): the pile speeds up.
+      const tags = [
+        ["#hook-t1", 2.45, 6], ["#hook-t2", 3.24, -8], ["#hook-t3", 3.63, -4], ["#hook-t4", 4.03, 3], ["#hook-t5", 4.42, 9],
+      ];
+      for (const [id, at, rot] of tags) {
+        tl.fromTo(id, { opacity: 0, scale: 1.45, rotation: rot + 14, y: -40 }, { opacity: 1, scale: 1, rotation: rot, y: 0, duration: 0.24, ease: "expo.out" }, at);
+      }
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

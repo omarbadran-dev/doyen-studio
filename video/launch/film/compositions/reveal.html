@@ -1,0 +1,230 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #rv-ground { position: absolute; inset: 0; background: var(--color-accent, #c8391a); }
+    #rv-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #reveal-title { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font: 400 160px/1.1 "EB Garamond", serif; color: var(--color-ground, #fbf6ee); letter-spacing: -0.015em; }
+  </style>
+  <!--
+    The click to the reveal. Mounted over the end of `noise`, from 8.00 (local 0 = root 8.00).
+    0.05  the Download button springs back out and accent particles burst out of it; the calm line stays put.
+    0.26  paint spreads under the particles, accelerating, until the whole frame is accent on the BOOM (0.81).
+    0.81  paper sparkles that flew out with the burst rush into the letters of the reveal line, left to right;
+    1.10  the crisp line takes over as they land.
+    Every frame is a pure function of timeline time (one painter on one tween), seeded randomness, no clock.
+  -->
+  <div
+    id="root"
+    data-composition-id="reveal"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"reveal-title","type":"string","label":"Reveal line","default":"Meet Doyen Studio."}]'
+  >
+    <div id="rv-ground" class="clip" data-layout-allow-occlusion data-start="0.8" data-duration="1.96" data-track-index="0"></div>
+    <canvas id="rv-canvas" class="clip" data-layout-allow-occlusion data-start="0" data-duration="2.76" data-track-index="1" width="1920" height="1080"></canvas>
+    <div id="reveal-title" class="clip" data-start="0" data-duration="2.76" data-track-index="2" data-var-text="reveal-title">Meet Doyen Studio.</div>
+  </div>
+  <script>
+    (function () {
+      const W = 1920, H = 1080, D = 2.76;
+      const CLICK = 0.05, BOOM = 0.81;
+      const BX = 960, BY = 652; // the Download button's centre
+      const css = getComputedStyle(document.documentElement);
+      const ACC = (css.getPropertyValue("--color-accent") || "").trim() || "#c8391a";
+      const PAPER = (css.getPropertyValue("--color-ground") || "").trim() || "#fbf6ee";
+      const REDS = [ACC, ACC, ACC, "#cf3f1f", "#bb3317", "#d84a27", "#e4481f"];
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+      function build() {
+        const cv = document.getElementById("rv-canvas");
+        const ctx = cv.getContext("2d");
+        const titleEl = document.getElementById("reveal-title");
+        const text = (titleEl.textContent || "").trim();
+
+        // Targets: the reveal line rastered exactly where the DOM line sits (same font, size, spacing, line box).
+        const off = document.createElement("canvas");
+        off.width = W; off.height = H;
+        const o = off.getContext("2d", { willReadFrequently: true });
+        o.font = '400 160px "EB Garamond", serif';
+        try { o.letterSpacing = "-2.4px"; } catch (e) {}
+        o.textAlign = "center";
+        o.textBaseline = "alphabetic";
+        const m = o.measureText(text);
+        const asc = m.fontBoundingBoxAscent || 140, desc = m.fontBoundingBoxDescent || 40;
+        const baseline = 420 + (176 - (asc + desc)) / 2 + asc;
+        o.fillStyle = "#fff";
+        o.fillText(text, W / 2, baseline);
+        const img = o.getImageData(0, 0, W, H).data;
+        let targets = [];
+        for (let y = 300; y < 760; y += 4) {
+          for (let x = 0; x < W; x += 4) {
+            if (img[(y * W + x) * 4 + 3] > 140) targets.push([x, y]);
+          }
+        }
+        const CAP = 1700;
+        if (targets.length > CAP) {
+          const k = targets.length / CAP, kept = [];
+          for (let i = 0; i < CAP; i++) kept.push(targets[Math.floor(i * k)]);
+          targets = kept;
+        }
+        let minX = W, maxX = 0;
+        targets.forEach(([x]) => { if (x < minX) minX = x; if (x > maxX) maxX = x; });
+
+        const rnd = mulberry32(0xd0e1e5);
+        const BW = 640, BH = 124; // the button pill
+        // Distance from the pill's outline (0 inside it).
+        const pillDist = (x, y) => {
+          const qx = Math.max(Math.abs(x - BX) - (BW / 2 - BH / 2), 0), qy = Math.abs(y - BY);
+          return Math.max(0, Math.hypot(qx, qy) - BH / 2);
+        };
+        // A slow camera push about the button, for depth.
+        const push = (t) => { const u = clamp01((t - CLICK) / (BOOM - CLICK)); return 1 + 0.12 * u * u * u; };
+
+        // Halftone ink: a hex grid of dots; a wave leaves the button's outline, dots grow behind it until they merge.
+        const SP = 26, RMAX = SP * 0.63, BAND = 320;
+        const dots = [];
+        for (let row = 0, y = -SP; y < H + SP; row++, y += SP * 0.866) {
+          for (let x = (row % 2 ? SP / 2 : 0) - SP; x < W + SP; x += SP) {
+            const ang = Math.atan2(y - BY, x - BX);
+            let d = pillDist(x, y);
+            d += (46 * Math.sin(3 * ang + 0.7) + 28 * Math.sin(7 * ang - 1.3)) * Math.min(1, d / 160) + 18 * (rnd() - 0.5);
+            dots.push(x, y, Math.max(0, d));
+          }
+        }
+        const front = (t) => { const u = clamp01((t - 0.06) / 0.74); return 1350 * Math.pow(u, 2.1); };
+
+        // Sparks: accent points and stars thrown out of the button ahead of the ink; a few big soft discs pass near the lens.
+        const NS = 300, S_ = [];
+        for (let i = 0; i < NS; i++) {
+          const th = rnd() * Math.PI * 2, near = false;
+          const v = near ? 2500 + 1100 * rnd() : 500 + 2300 * Math.pow(rnd(), 0.8);
+          S_.push({
+            b: near ? CLICK + 0.01 + 0.09 * rnd() : CLICK + 0.3 * Math.pow(rnd(), 2),
+            x0: BX + Math.cos(th) * (BW / 2) * 0.9, y0: BY + Math.sin(th) * (BH / 2) * 1.1,
+            vx: Math.cos(th) * v, vy: Math.sin(th) * v * 0.8,
+            k: near ? 0.3 : 1.5 + 1.8 * rnd(),
+            r: near ? 90 + 70 * rnd() : 1 + 6.5 * Math.pow(rnd(), 3),
+            near, star: !near && rnd() < 0.3, ph: rnd() * 6.283, tw: 8 + 12 * rnd(),
+            col: REDS[Math.floor(rnd() * REDS.length)],
+          });
+        }
+        // B: paper sparkles thrown out with the ink; they show over the red and become the line.
+        const B_ = targets.map(([tx, ty]) => {
+          const th = rnd() * Math.PI * 2, v = 500 + 2600 * Math.pow(rnd(), 0.7);
+          return {
+            b: CLICK + 0.1 + 0.4 * rnd(),
+            x0: BX + (rnd() - 0.5) * 560, y0: BY + (rnd() - 0.5) * 90,
+            vx: Math.cos(th) * v, vy: Math.sin(th) * v * 0.8,
+            k: 1.4 + 1.6 * rnd(),
+            tx, ty,
+            dl: (0.13 * (tx - minX)) / Math.max(1, maxX - minX) + 0.05 * rnd(),
+            sz: 1.5 + 2.6 * rnd(),
+            ph: rnd() * 6.283, tw: 9 + 14 * rnd(),
+          };
+        });
+        function fly(p, t) {
+          const tau = Math.max(0, t - p.b), f = (1 - Math.exp(-p.k * tau)) / p.k;
+          return [p.x0 + p.vx * f, p.y0 + p.vy * f];
+        }
+        function star(x, y, r) {
+          ctx.beginPath();
+          ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y);
+          ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill();
+        }
+
+        function paint(t) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          if (t < CLICK) return;
+          if (t >= BOOM - 0.01) {
+            ctx.fillStyle = ACC;
+            ctx.fillRect(0, 0, W, H);
+          } else {
+            const S = push(t);
+            ctx.setTransform(S, 0, 0, S, BX * (1 - S), BY * (1 - S));
+            // ink
+            const D = front(t);
+            ctx.fillStyle = ACC;
+            ctx.beginPath();
+            for (let i = 0; i < dots.length; i += 3) {
+              const g = (D - dots[i + 2]) / BAND;
+              if (g <= 0) continue;
+              const r = RMAX * (g >= 1 ? 1 : Math.pow(g, 0.8));
+              ctx.moveTo(dots[i] + r, dots[i + 1]);
+              ctx.arc(dots[i], dots[i + 1], r, 0, 6.2832);
+            }
+            ctx.fill();
+            // sparks, far ones first; the near discs last and soft
+            for (let i = NS - 1; i >= 0; i--) {
+              const p = S_[i];
+              if (t < p.b) continue;
+              const [x, y] = fly(p, t);
+              const life = clamp01((t - p.b) / 0.1);
+              if (p.near) {
+                // a disc flying past the lens: flat, out of focus, gone in a blink
+                const r = p.r * (0.6 + 0.8 * clamp01((t - p.b) / 0.3));
+                const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+                gr.addColorStop(0, "rgba(200,57,26,0.32)"); gr.addColorStop(0.72, "rgba(200,57,26,0.3)"); gr.addColorStop(1, "rgba(200,57,26,0)");
+                ctx.fillStyle = gr;
+                ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+                continue;
+              }
+              ctx.fillStyle = p.col;
+              const w = Math.sin(p.ph + t * p.tw);
+              if (p.star) star(x, y, (2 + p.r * 1.6) * life * (0.65 + 0.35 * w * w));
+              else { ctx.beginPath(); ctx.arc(x, y, p.r * life, 0, 6.2832); ctx.fill(); }
+            }
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+          }
+          const fade = 1 - clamp01((t - 1.16) / 0.3);
+          if (fade <= 0) return;
+          ctx.fillStyle = PAPER;
+          const S = push(Math.min(t, BOOM));
+          for (let i = 0; i < B_.length; i++) {
+            const p = B_[i];
+            if (t < p.b) continue;
+            const tc = BOOM + p.dl;
+            if (t < tc) {
+              let [x, y] = fly(p, t);
+              x = BX + (x - BX) * S; y = BY + (y - BY) * S;
+              const flare = 1 + 0.8 * Math.exp(-Math.pow((t - BOOM) / 0.05, 2));
+              const w = Math.sin(p.ph + t * p.tw);
+              ctx.globalAlpha = 0.9;
+              star(x, y, p.sz * flare * (0.6 + 0.4 * w * w) * 1.7);
+            } else {
+              let [sx, sy] = fly(p, tc);
+              sx = BX + (sx - BX) * S; sy = BY + (sy - BY) * S;
+              const e = expoOut((t - tc) / 0.42);
+              ctx.globalAlpha = fade;
+              ctx.beginPath(); ctx.arc(sx + (p.tx - sx) * e, sy + (p.ty - sy) * e, Math.max(1.1, 1.1 + (p.sz - 1.1) * (1 - e)), 0, 6.2832); ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        const clock = { t: 0 };
+        tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => paint(clock.t) }, 0);
+        // The crisp line takes over as the sparkles land.
+        tl.fromTo("#reveal-title", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.1);
+        tl.fromTo("#reveal-title", { scale: 1.02 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 1.1);
+        paint(0);
+        window.__timelines["reveal"] = tl;
+      }
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('400 160px "EB Garamond"').then(build, build);
+      } else build();
+    })();
+  </script>
+</template>

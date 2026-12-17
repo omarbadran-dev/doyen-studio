@@ -1,0 +1,169 @@
+[
+  {
+    "runId": "2026-11-13T19-47-40",
+    "task": "bilingual-site",
+    "arm": "reference",
+    "repeat": 1,
+    "model": null,
+    "agent": {
+      "ran": false,
+      "ok": true,
+      "costUsd": null,
+      "turns": null,
+      "durationMs": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "cacheReadTokens": null,
+      "cacheWriteTokens": null,
+      "permissionDenials": null,
+      "init": null
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.51 kB\ndist/assets/index-BrqeuzTb.css    3.08 kB │ gzip:  1.25 kB\ndist/assets/index-BGNtAmis.js   224.47 kB │ gzip: 70.74 kB\n\n✓ built in 81ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 156,
+      "linesRemoved": 42
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-13T19-47-40/bilingual-site__reference__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "switching to Arabic sets the language and right-to-left direction",
+          "pass": true
+        },
+        {
+          "name": "everything except the clinic name is translated",
+          "pass": true
+        },
+        {
+          "name": "prices are still shown in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the booking form works in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the choice of Arabic survives a reload",
+          "pass": true
+        },
+        {
+          "name": "switching back to English restores left-to-right",
+          "pass": true
+        },
+        {
+          "name": "the Arabic page fits a phone without scrolling sideways",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-13T19-47-40",
+    "task": "bilingual-site",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.20326519999999998,
+      "turns": 13,
+      "durationMs": 62203,
+      "inputTokens": 14,
+      "outputTokens": 9502,
+      "cacheReadTokens": 163172,
+      "cacheWriteTokens": 22975,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.39 kB │ gzip:  0.61 kB\ndist/assets/index-BkuclJ4_.css    3.17 kB │ gzip:  1.25 kB\ndist/assets/index-DbP1JQIS.js   225.49 kB │ gzip: 71.05 kB\n\n✓ built in 84ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 197,
+      "linesRemoved": 41
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-13T19-47-40/bilingual-site__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "switching to Arabic sets the language and right-to-left direction",
+          "pass": true
+        },
+        {
+          "name": "everything except the clinic name is translated",
+          "pass": true
+        },
+        {
+          "name": "prices are still shown in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the booking form works in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the choice of Arabic survives a reload",
+          "pass": true
+        },
+        {
+          "name": "switching back to English restores left-to-right",
+          "pass": true
+        },
+        {
+          "name": "the Arabic page fits a phone without scrolling sideways",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  }
+]

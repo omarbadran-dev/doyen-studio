@@ -1,0 +1,150 @@
+name: Studio installers
+
+# Builds Doyen Studio's installers when a Studio release is published (tag studio-v1.2.3) and
+# attaches them to the release, where Studio's update check finds them (updateservice.go):
+#   Windows  doyen-studio-<version>-windows-x64-setup.exe   (NSIS, installs for the user: no admin)
+#   macOS    doyen-studio-<version>-macos.dmg                (universal: Apple silicon and Intel)
+#   Linux    doyen-studio-<version>-linux-x86_64.AppImage and .deb
+#
+# Signing happens only when its secrets are set; without them the installers are built unsigned,
+# and Windows SmartScreen and macOS Gatekeeper warn on first open.
+#   Windows: WINDOWS_CERTIFICATE (base64 .pfx) and WINDOWS_CERTIFICATE_PASSWORD
+#   macOS:   MACOS_CERTIFICATE (base64 .p12), MACOS_CERTIFICATE_PASSWORD, MACOS_SIGN_IDENTITY,
+#            and for notarizing APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD
+# Run it by hand (workflow_dispatch) to build the installers without a release, as artifacts.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write # attach the installers to the release
+
+concurrency:
+  group: studio-release-${{ github.event.release.tag_name || github.run_id }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: studio/app
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'studio-v')
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest }
+          - { name: macOS, os: macos-latest }
+          - { name: Linux, os: ubuntu-24.04 }
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: studio/app/go.mod
+          cache-dependency-path: studio/app/go.sum
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/app/frontend/package-lock.json
+
+      - name: The version, and the release tag matches it
+        run: |
+          version="$(sed -n 's/^const version = "\(.*\)"/\1/p' appservice.go)"
+          if [ "$GITHUB_EVENT_NAME" = release ] && [ "${TAG#studio-v}" != "$version" ]; then
+            echo "::error::Release $TAG does not match the version in appservice.go ($version)."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Wails, and the system's build tools
+        run: |
+          go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update && sudo apt-get install -y build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev file ;;
+            Windows) choco install nsis -y --no-progress && echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH" ;;
+          esac
+
+      - name: Frontend
+        working-directory: studio/app/frontend
+        run: npm ci
+
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        env:
+          CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          wails3 task windows:package INSTALL_SCOPE=user
+          out="bin/doyen-studio-amd64-installer.exe"
+          if [ -n "$CERT" ]; then
+            echo "$CERT" | base64 -d > "$RUNNER_TEMP/cert.pfx"
+            signtool=$(ls "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/signtool.exe | tail -1)
+            "$signtool" sign /f "$RUNNER_TEMP/cert.pfx" /p "$CERT_PASSWORD" /fd sha256 /tr http://timestamp.digicert.com /td sha256 "$out"
+            rm "$RUNNER_TEMP/cert.pfx"
+          fi
+          mkdir -p dist && cp "$out" "dist/doyen-studio-${VERSION}-windows-x64-setup.exe"
+
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        env:
+          CERT: ${{ secrets.MACOS_CERTIFICATE }}
+          CERT_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          wails3 task darwin:package:universal
+          app="bin/doyen-studio.app"
+          if [ -n "$CERT" ]; then
+            keychain="$RUNNER_TEMP/sign.keychain-db"
+            security create-keychain -p ci "$keychain"
+            security set-keychain-settings -lut 21600 "$keychain"
+            security unlock-keychain -p ci "$keychain"
+            echo "$CERT" | base64 -d > "$RUNNER_TEMP/cert.p12"
+            security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$CERT_PASSWORD" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain"
+            security list-keychains -d user -s "$keychain"
+            codesign --force --deep --options runtime --timestamp --sign "$IDENTITY" "$app"
+          fi
+          dmg="dist/doyen-studio-${VERSION}-macos.dmg"
+          mkdir -p dist
+          hdiutil create -volname "Doyen Studio" -srcfolder "$app" -ov -format UDZO "$dmg"
+          if [ -n "$CERT" ] && [ -n "$APPLE_ID" ]; then
+            xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+            xcrun stapler staple "$dmg"
+          fi
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          wails3 package
+          mkdir -p dist
+          cp bin/*.AppImage "dist/doyen-studio-${VERSION}-linux-x86_64.AppImage"
+          cp bin/*.deb "dist/doyen-studio-${VERSION}-linux-amd64.deb"
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
+      - name: Keep as a build artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: doyen-studio-${{ matrix.name }}
+          path: studio/app/dist/*

@@ -1,0 +1,6 @@
+{
+  "title": "Small bug fix: revenue counts cancelled appointments",
+  "fixture": "clinic-admin",
+  "checks": ["journey"],
+  "maxBudgetUsd": 1
+}

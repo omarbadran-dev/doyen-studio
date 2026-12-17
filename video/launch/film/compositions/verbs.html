@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #fbf6ee); }
+    .verbs-card { position: absolute; inset: 0; overflow: hidden; }
+    .verbs-photo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .verbs-word { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 400 330px/1 "EB Garamond", serif; letter-spacing: -0.02em; }
+    #verbs-ask .verbs-word { color: var(--color-ink, #1d1a17); }
+    #verbs-build .verbs-word { color: #fbf6ee; }
+    #verbs-check { background: var(--color-ground, #fbf6ee); }
+    #verbs-check .verbs-word { color: var(--color-ink, #1d1a17); left: 300px; right: auto; }
+    #verbs-mark { position: absolute; left: 1300px; top: 345px; width: 300px; height: 300px; overflow: visible; }
+    #verbs-mark path { fill: none; stroke: var(--color-accent, #c8391a); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="verbs"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"verbs-ask","type":"string","label":"Verb 1","default":"Ask."},
+      {"id":"verbs-build","type":"string","label":"Verb 2","default":"Build."},
+      {"id":"verbs-check","type":"string","label":"Verb 3","default":"Check."}
+    ]'
+  >
+    <!-- Three stabs, three hard cuts: 12.31, 12.71, 13.09. -->
+    <div id="verbs-ask" class="verbs-card clip" data-start="0" data-duration="0.4" data-track-index="0">
+      <img id="verbs-ask-photo" class="verbs-photo" src="assets/photos/sticky-notes-desk-8386687.jpg" alt="" />
+      <div class="verbs-word" data-var-text="verbs-ask">Ask.</div>
+    </div>
+    <div id="verbs-build" class="verbs-card clip" data-start="0.4" data-duration="0.38" data-track-index="0">
+      <img id="verbs-build-photo" class="verbs-photo" src="assets/photos/mech-keyboard-closeup-9020272.jpg" alt="" />
+      <div class="verbs-word" data-var-text="verbs-build">Build.</div>
+    </div>
+    <div id="verbs-check" class="verbs-card clip" data-start="0.78" data-duration="1.21" data-track-index="0">
+      <div class="verbs-word" data-var-text="verbs-check">Check.</div>
+      <svg id="verbs-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 54 L40 78 L88 22" pathLength="100" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#verbs-ask-photo", { scale: 1.12 }, { scale: 1.02, duration: 0.4, ease: "expo.out" }, 0);
+      tl.fromTo("#verbs-build-photo", { scale: 1.14 }, { scale: 1.03, duration: 0.38, ease: "expo.out" }, 0.4);
+      tl.fromTo("#verbs-check .verbs-word", { scale: 1.06 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 0.78);
+      // The check draws itself on the third stab.
+      tl.fromTo("#verbs-mark path", { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.3, ease: "power3.out" }, 0.8);
+      window.__timelines["verbs"] = tl;
+    })();
+  </script>
+</template>

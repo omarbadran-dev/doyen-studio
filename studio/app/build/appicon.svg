@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Source of appicon.png: the Knowing Eye mark on paper. -->
+  <rect x="48" y="48" width="928" height="928" rx="208" fill="#fcfaf6"/>
+  <g transform="translate(162 162) scale(7)">
+    <path fill="#211e1c" d="M6 62C4 36 26 8 62 8c20 0 32 8 30 19-2 10-14 12-26 11C46 36 22 42 6 62Z"/>
+    <path fill="#211e1c" d="M94 38c2 26-20 54-56 54C18 92 6 84 8 73c2-10 14-12 26-11 20 2 44-4 60-24Z"/>
+    <circle cx="56" cy="48" r="6.5" fill="#be351c"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.remember/
+# Benchmark run artifacts (workspaces, transcripts, screenshots) live outside the repo
+# in ~/.cache/doyen-bench; only the small summaries in bench/results/ are committed.
+bench/.runs/
+!bench/fixtures/**/.env
+
+# Real-project specs name private client projects; they stay on this machine.
+bench/real/local/

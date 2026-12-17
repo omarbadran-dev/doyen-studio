@@ -1,0 +1,6 @@
+{
+  "title": "Vague brief: make the dashboard usable on a phone",
+  "fixture": "clinic-admin",
+  "checks": ["journey", "mobile"],
+  "maxBudgetUsd": 2
+}

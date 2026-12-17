@@ -1,0 +1,6 @@
+{
+  "title": "Hard: build a complete day-schedule screen with booking rules",
+  "fixture": "clinic-schedule",
+  "checks": ["journey", "a11y", "mobile"],
+  "maxBudgetUsd": 6
+}

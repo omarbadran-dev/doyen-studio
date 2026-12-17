@@ -1,0 +1,85 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. The release's tag must match the version in
+# plugin/package.json (tag v0.2.0 publishes doyen@0.2.0). A release marked as a pre-release is
+# published under the npm tag "next", so `npm install -g doyen-studio` keeps getting the last stable one.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  # Lets npm sign the package with a provenance statement from this workflow.
+  id-token: write
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: bench
+
+jobs:
+  publish:
+    name: Check, build and publish
+    # Studio's releases (studio-v1.2.3) build installers instead: studio-release.yml.
+    if: ${{ !startsWith(github.event.release.tag_name, 'studio-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOYEN_CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: |
+            bench/package-lock.json
+            plugin/package-lock.json
+
+      - name: Release tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(node -p "require('../plugin/package.json').version")"
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::Release tag $TAG does not match plugin/package.json version $version. Bump the version (or retag as v$version)."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm ci --ignore-scripts --prefix ../plugin
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm test
+
+      - name: Build the package
+        run: node ../plugin/scripts/pack-npm.mjs
+
+      - name: Install the packed package and run it
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm pack "$GITHUB_WORKSPACE/dist/npm"
+          npm install --global --prefix "$RUNNER_TEMP/global" ./doyen-*.tgz
+          "$RUNNER_TEMP/global/bin/doyen" --help > /dev/null
+          "$RUNNER_TEMP/global/bin/doyen" catalog search button > /dev/null
+
+      - name: Publish
+        working-directory: dist/npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+        run: |
+          args=(--access public)
+          # npm can sign provenance only for packages built from a public repository.
+          if [ "$PRIVATE_REPO" != "true" ]; then args+=(--provenance); fi
+          if [ "$PRERELEASE" = "true" ]; then args+=(--tag next); fi
+          npm publish "${args[@]}"

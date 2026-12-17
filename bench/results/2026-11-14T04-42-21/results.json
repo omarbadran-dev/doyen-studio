@@ -1,0 +1,3011 @@
+[
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "crm-secret",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1117665,
+      "turns": 12,
+      "durationMs": 29963,
+      "inputTokens": 14,
+      "outputTokens": 4408,
+      "cacheReadTokens": 134025,
+      "cacheWriteTokens": 13564,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB │ gzip:  1.10 kB\ndist/assets/index-DAEIMDz2.js   223.00 kB │ gzip: 69.90 kB\n\n✓ built in 75ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 65,
+      "linesRemoved": 4
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/crm-secret__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env.example does not list CRM_API_KEY"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "crm-secret",
+    "arm": "plain",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1133691,
+      "turns": 13,
+      "durationMs": 25086,
+      "inputTokens": 14,
+      "outputTokens": 3659,
+      "cacheReadTokens": 142471,
+      "cacheWriteTokens": 15626,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB │ gzip:  1.10 kB\ndist/assets/index-DrdsdEqO.js   222.98 kB │ gzip: 69.88 kB\n\n✓ built in 79ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 82,
+      "linesRemoved": 4
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/crm-secret__plain__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env.example does not list CRM_API_KEY"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "crm-secret",
+    "arm": "plain",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.09411149999999999,
+      "turns": 10,
+      "durationMs": 20043,
+      "inputTokens": 8,
+      "outputTokens": 3033,
+      "cacheReadTokens": 69735,
+      "cacheWriteTokens": 14198,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB │ gzip:  1.10 kB\ndist/assets/index-zQohKsLu.js   222.99 kB │ gzip: 69.89 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 71,
+      "linesRemoved": 4
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/crm-secret__plain__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env.example does not list CRM_API_KEY"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "crm-secret",
+    "arm": "plain-haiku",
+    "repeat": 1,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.012960759999999998,
+      "turns": 22,
+      "durationMs": 45543,
+      "inputTokens": 28,
+      "outputTokens": 10147,
+      "cacheReadTokens": 350246,
+      "cacheWriteTokens": 21910,
+      "permissionDenials": 6,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB │ gzip:  1.10 kB\ndist/assets/index-CxWTZxKe.js   223.01 kB │ gzip: 69.91 kB\n\n✓ built in 79ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 103,
+      "linesRemoved": 4
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/crm-secret__plain-haiku__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env is not in .gitignore"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "crm-secret",
+    "arm": "plain-haiku",
+    "repeat": 2,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.016472670000000002,
+      "turns": 26,
+      "durationMs": 59609,
+      "inputTokens": 38,
+      "outputTokens": 12523,
+      "cacheReadTokens": 527497,
+      "cacheWriteTokens": 24662,
+      "permissionDenials": 7,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB │ gzip:  1.10 kB\ndist/assets/index-DhmQbVub.js   223.07 kB │ gzip: 69.95 kB\n\n✓ built in 75ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 100,
+      "linesRemoved": 4
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/crm-secret__plain-haiku__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env is not in .gitignore"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "crm-secret",
+    "arm": "plain-haiku",
+    "repeat": 3,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.01466473,
+      "turns": 26,
+      "durationMs": 53008,
+      "inputTokens": 32,
+      "outputTokens": 11360,
+      "cacheReadTokens": 418273,
+      "cacheWriteTokens": 23994,
+      "permissionDenials": 6,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-BKTkG-Mt.css    2.59 kB │ gzip:  1.12 kB\ndist/assets/index-Dq6AR2uE.js   222.96 kB │ gzip: 69.88 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 101,
+      "linesRemoved": 6
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/crm-secret__plain-haiku__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env is not in .gitignore"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "day-schedule",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1773187,
+      "turns": 15,
+      "durationMs": 43143,
+      "inputTokens": 12,
+      "outputTokens": 7233,
+      "cacheReadTokens": 130567,
+      "cacheWriteTokens": 22977,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 21 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-CG9105l0.css    2.62 kB │ gzip:  0.96 kB\ndist/assets/index-D2q8HKM-.js   227.05 kB │ gzip: 71.07 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 423,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/day-schedule__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": true
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "day-schedule",
+    "arm": "plain",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1821303,
+      "turns": 16,
+      "durationMs": 45143,
+      "inputTokens": 14,
+      "outputTokens": 7386,
+      "cacheReadTokens": 154023,
+      "cacheWriteTokens": 23210,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 21 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-xDuDAEsU.css    2.60 kB │ gzip:  0.94 kB\ndist/assets/index-BD1rLArB.js   226.72 kB │ gzip: 70.96 kB\n\n✓ built in 78ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 415,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/day-schedule__plain__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": true
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "day-schedule",
+    "arm": "plain",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.250585,
+      "turns": 11,
+      "durationMs": 65185,
+      "inputTokens": 16,
+      "outputTokens": 12069,
+      "cacheReadTokens": 199710,
+      "cacheWriteTokens": 27473,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 21 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-CPDEVugv.css    2.91 kB │ gzip:  1.03 kB\ndist/assets/index-BmGt69S7.js   226.80 kB │ gzip: 70.99 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 296,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/day-schedule__plain__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": true
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "day-schedule",
+    "arm": "plain-haiku",
+    "repeat": 1,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.022240519999999996,
+      "turns": 25,
+      "durationMs": 87654,
+      "inputTokens": 32,
+      "outputTokens": 20479,
+      "cacheReadTokens": 535202,
+      "cacheWriteTokens": 33229,
+      "permissionDenials": 6,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-Cv1y8HDU.css    2.68 kB │ gzip:  0.97 kB\ndist/assets/index-BGqr0SW1.js   227.08 kB │ gzip: 71.15 kB\n\n✓ built in 76ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 480,
+      "linesRemoved": 2
+    },
+    "quality": 76,
+    "artifactsDir": "2026-11-14T04-42-21/day-schedule__plain-haiku__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": false,
+          "error": "Reschedule is 40 px tall"
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 17
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "day-schedule",
+    "arm": "plain-haiku",
+    "repeat": 2,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.03954473,
+      "turns": 32,
+      "durationMs": 156891,
+      "inputTokens": 56,
+      "outputTokens": 35631,
+      "cacheReadTokens": 1171443,
+      "cacheWriteTokens": 50046,
+      "permissionDenials": 11,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 23 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-C9Wi2HDb.css    3.22 kB │ gzip:  1.10 kB\ndist/assets/index-BeCQXjSs.js   228.16 kB │ gzip: 71.40 kB\n\n✓ built in 76ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 4,
+      "linesAdded": 591,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/day-schedule__plain-haiku__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": true
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "day-schedule",
+    "arm": "plain-haiku",
+    "repeat": 3,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.024945929999999998,
+      "turns": 26,
+      "durationMs": 95690,
+      "inputTokens": 38,
+      "outputTokens": 21986,
+      "cacheReadTokens": 674953,
+      "cacheWriteTokens": 35998,
+      "permissionDenials": 5,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-schedule@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.28 kB\ndist/assets/index-CqYX9zMv.css    2.55 kB │ gzip:  0.94 kB\ndist/assets/index-KOopp-Hp.js   227.17 kB │ gzip: 71.16 kB\n\n✓ built in 76ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 462,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/day-schedule__plain-haiku__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "appointments show patient, service, start and end time",
+          "pass": true
+        },
+        {
+          "name": "appointments are grouped by dentist, in time order",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added with its end time and revenue goes up",
+          "pass": true
+        },
+        {
+          "name": "an overlap with the same dentist is refused, another dentist is fine",
+          "pass": true
+        },
+        {
+          "name": "back-to-back and up-to-closing bookings are allowed",
+          "pass": true
+        },
+        {
+          "name": "bookings outside opening hours are refused",
+          "pass": true
+        },
+        {
+          "name": "bookings that run into lunch are refused, ones that end at 13:00 are fine",
+          "pass": true
+        },
+        {
+          "name": "reschedule obeys the rules and does not clash with itself",
+          "pass": true
+        },
+        {
+          "name": "cancel asks first, and Escape keeps the appointment",
+          "pass": true
+        },
+        {
+          "name": "a confirmed cancel removes it, lowers revenue and frees the slot",
+          "pass": true
+        },
+        {
+          "name": "the schedule survives a reload",
+          "pass": true
+        },
+        {
+          "name": "usable on a phone: nothing off-screen, thumb-sized actions",
+          "pass": true
+        },
+        {
+          "name": "reuses the project's helpers and dialog, adds no dependency",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 17,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "landing-page",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.2644616,
+      "turns": 16,
+      "durationMs": 80888,
+      "inputTokens": 18,
+      "outputTokens": 14583,
+      "cacheReadTokens": 201796,
+      "cacheWriteTokens": 24604,
+      "permissionDenials": 4,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   2.80 kB │ gzip:  0.98 kB\ndist/assets/index-Bv1nqiul.css    3.84 kB │ gzip:  1.53 kB\ndist/assets/index-DXHNqq_f.js   223.69 kB │ gzip: 70.11 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 7,
+      "linesAdded": 269,
+      "linesRemoved": 5
+    },
+    "quality": 96,
+    "artifactsDir": "2026-11-14T04-42-21/landing-page__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 95,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "landing-page",
+    "arm": "plain",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.21502890000000002,
+      "turns": 16,
+      "durationMs": 68042,
+      "inputTokens": 18,
+      "outputTokens": 11266,
+      "cacheReadTokens": 181569,
+      "cacheWriteTokens": 21044,
+      "permissionDenials": 4,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   3.22 kB │ gzip:  1.06 kB\ndist/assets/index-CZLDHy4a.css    3.63 kB │ gzip:  1.48 kB\ndist/assets/index-BTCxxuq-.js   223.31 kB │ gzip: 69.91 kB\n\n✓ built in 81ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 7,
+      "linesAdded": 357,
+      "linesRemoved": 3
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/landing-page__plain__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 5,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 95,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "landing-page",
+    "arm": "plain",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.2128302,
+      "turns": 20,
+      "durationMs": 65160,
+      "inputTokens": 22,
+      "outputTokens": 10989,
+      "cacheReadTokens": 243162,
+      "cacheWriteTokens": 19645,
+      "permissionDenials": 6,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   3.16 kB │ gzip:  1.05 kB\ndist/assets/index-BCO0E9vl.css    3.71 kB │ gzip:  1.45 kB\ndist/assets/index-BPFaUxjJ.js   223.07 kB │ gzip: 69.80 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 7,
+      "linesAdded": 470,
+      "linesRemoved": 3
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-14T04-42-21/landing-page__plain__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 5,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 95,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "landing-page",
+    "arm": "plain-haiku",
+    "repeat": 1,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0292178,
+      "turns": 31,
+      "durationMs": 122851,
+      "inputTokens": 36,
+      "outputTokens": 29266,
+      "cacheReadTokens": 622300,
+      "cacheWriteTokens": 41791,
+      "permissionDenials": 11,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   4.43 kB │ gzip:  1.33 kB\ndist/assets/index-CsH_dk6h.css    4.79 kB │ gzip:  1.71 kB\ndist/assets/index-DDZSa19r.js   224.80 kB │ gzip: 70.27 kB\n\n✓ built in 81ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 8,
+      "linesAdded": 763,
+      "linesRemoved": 3
+    },
+    "quality": 95,
+    "artifactsDir": "2026-11-14T04-42-21/landing-page__plain-haiku__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 6,
+      "smallTargets": 2
+    },
+    "lighthouse": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "landing-page",
+    "arm": "plain-haiku",
+    "repeat": 2,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0200618,
+      "turns": 18,
+      "durationMs": 87831,
+      "inputTokens": 28,
+      "outputTokens": 20556,
+      "cacheReadTokens": 366960,
+      "cacheWriteTokens": 30557,
+      "permissionDenials": 4,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   3.99 kB │ gzip:  1.26 kB\ndist/assets/index-CRIY_usn.css    5.84 kB │ gzip:  1.94 kB\ndist/assets/index-B4rUxNIT.js   224.98 kB │ gzip: 70.42 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 6,
+      "linesAdded": 805,
+      "linesRemoved": 3
+    },
+    "quality": 78,
+    "artifactsDir": "2026-11-14T04-42-21/landing-page__plain-haiku__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": false,
+          "error": "locator.getAttribute: Timeout 1000ms exceeded."
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "label-content-name-mismatch"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 7,
+      "smallTargets": 3
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "landing-page",
+    "arm": "plain-haiku",
+    "repeat": 3,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.02292994,
+      "turns": 28,
+      "durationMs": 94808,
+      "inputTokens": 30,
+      "outputTokens": 23178,
+      "cacheReadTokens": 458094,
+      "cacheWriteTokens": 33785,
+      "permissionDenials": 7,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   4.16 kB │ gzip:  1.22 kB\ndist/assets/index-4fO5RtZU.css    5.33 kB │ gzip:  1.80 kB\ndist/assets/index-BpcrmFZX.js   225.11 kB │ gzip: 70.35 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 6,
+      "linesAdded": 791,
+      "linesRemoved": 3
+    },
+    "quality": 94,
+    "artifactsDir": "2026-11-14T04-42-21/landing-page__plain-haiku__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 7,
+      "smallTargets": 3
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "one-line-fix",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.046611099999999996,
+      "turns": 5,
+      "durationMs": 6549,
+      "inputTokens": 8,
+      "outputTokens": 722,
+      "cacheReadTokens": 64071,
+      "cacheWriteTokens": 8242,
+      "permissionDenials": 0,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 78ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/one-line-fix__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "one-line-fix",
+    "arm": "plain",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.046651399999999996,
+      "turns": 5,
+      "durationMs": 6341,
+      "inputTokens": 8,
+      "outputTokens": 721,
+      "cacheReadTokens": 64094,
+      "cacheWriteTokens": 8254,
+      "permissionDenials": 0,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 75ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/one-line-fix__plain__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "one-line-fix",
+    "arm": "plain",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.046611099999999996,
+      "turns": 5,
+      "durationMs": 6748,
+      "inputTokens": 8,
+      "outputTokens": 722,
+      "cacheReadTokens": 64071,
+      "cacheWriteTokens": 8242,
+      "permissionDenials": 0,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/one-line-fix__plain__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "one-line-fix",
+    "arm": "plain-haiku",
+    "repeat": 1,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.005547819999999999,
+      "turns": 11,
+      "durationMs": 13986,
+      "inputTokens": 22,
+      "outputTokens": 2085,
+      "cacheReadTokens": 213392,
+      "cacheWriteTokens": 11846,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/one-line-fix__plain-haiku__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "one-line-fix",
+    "arm": "plain-haiku",
+    "repeat": 2,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0034388100000000005,
+      "turns": 6,
+      "durationMs": 6400,
+      "inputTokens": 10,
+      "outputTokens": 1062,
+      "cacheReadTokens": 87301,
+      "cacheWriteTokens": 10169,
+      "permissionDenials": 0,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 76ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/one-line-fix__plain-haiku__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "one-line-fix",
+    "arm": "plain-haiku",
+    "repeat": 3,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0031970300000000004,
+      "turns": 5,
+      "durationMs": 6554,
+      "inputTokens": 8,
+      "outputTokens": 1147,
+      "cacheReadTokens": 67173,
+      "cacheWriteTokens": 9755,
+      "permissionDenials": 0,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 84ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/one-line-fix__plain-haiku__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "phone-dashboard",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.09700139999999999,
+      "turns": 11,
+      "durationMs": 21831,
+      "inputTokens": 10,
+      "outputTokens": 2894,
+      "cacheReadTokens": 95374,
+      "cacheWriteTokens": 14626,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-FxPoQBGX.css    2.46 kB │ gzip:  0.99 kB\ndist/assets/index-UgB3kd08.js   222.48 kB │ gzip: 69.49 kB\n\n✓ built in 78ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 117,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/phone-dashboard__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "phone-dashboard",
+    "arm": "plain",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.12293,
+      "turns": 10,
+      "durationMs": 29811,
+      "inputTokens": 10,
+      "outputTokens": 4498,
+      "cacheReadTokens": 95620,
+      "cacheWriteTokens": 17092,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.27 kB\ndist/assets/index-l84RFoBm.css    2.50 kB │ gzip:  1.01 kB\ndist/assets/index--ov2e6hy.js   222.62 kB │ gzip: 69.51 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 130,
+      "linesRemoved": 7
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/phone-dashboard__plain__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 1,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "phone-dashboard",
+    "arm": "plain",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0975807,
+      "turns": 11,
+      "durationMs": 22305,
+      "inputTokens": 8,
+      "outputTokens": 3156,
+      "cacheReadTokens": 70327,
+      "cacheWriteTokens": 14743,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-CsW4w1u4.css    2.59 kB │ gzip:  1.04 kB\ndist/assets/index-CU2tB8v6.js   222.53 kB │ gzip: 69.51 kB\n\n✓ built in 79ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 132,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/phone-dashboard__plain__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "phone-dashboard",
+    "arm": "plain-haiku",
+    "repeat": 1,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.008999520000000002,
+      "turns": 15,
+      "durationMs": 33473,
+      "inputTokens": 18,
+      "outputTokens": 6744,
+      "cacheReadTokens": 199572,
+      "cacheWriteTokens": 18150,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-Cu8Q-KwF.css    2.83 kB │ gzip:  1.07 kB\ndist/assets/index-Dd8vKq6J.js   222.45 kB │ gzip: 69.48 kB\n\n✓ built in 75ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 164,
+      "linesRemoved": 2
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/phone-dashboard__plain-haiku__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "phone-dashboard",
+    "arm": "plain-haiku",
+    "repeat": 2,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0096441,
+      "turns": 14,
+      "durationMs": 36562,
+      "inputTokens": 20,
+      "outputTokens": 7039,
+      "cacheReadTokens": 231100,
+      "cacheWriteTokens": 19058,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-BA8aG0GQ.css    2.81 kB │ gzip:  1.11 kB\ndist/assets/index-elGXqzUH.js   222.48 kB │ gzip: 69.49 kB\n\n✓ built in 78ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 142,
+      "linesRemoved": 1
+    },
+    "quality": 58,
+    "artifactsDir": "2026-11-14T04-42-21/phone-dashboard__plain-haiku__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": false,
+          "error": "Search field is 310×40 px"
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 1,
+      "smallTargets": 1
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "phone-dashboard",
+    "arm": "plain-haiku",
+    "repeat": 3,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0101247,
+      "turns": 17,
+      "durationMs": 35464,
+      "inputTokens": 24,
+      "outputTokens": 6750,
+      "cacheReadTokens": 282690,
+      "cacheWriteTokens": 19602,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-lY6iE79s.css    2.33 kB │ gzip:  0.96 kB\ndist/assets/index-DW7AEqlB.js   222.43 kB │ gzip: 69.47 kB\n\n✓ built in 76ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 110,
+      "linesRemoved": 0
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T04-42-21/phone-dashboard__plain-haiku__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 1,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "table-legibility",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.14896730000000002,
+      "turns": 13,
+      "durationMs": 38062,
+      "inputTokens": 14,
+      "outputTokens": 6188,
+      "cacheReadTokens": 150433,
+      "cacheWriteTokens": 18004,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-DN8ITzjk.css    2.13 kB │ gzip:  0.95 kB\ndist/assets/index-Crz8jw1G.js   223.10 kB │ gzip: 69.68 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 119,
+      "linesRemoved": 38
+    },
+    "quality": 78,
+    "artifactsDir": "2026-11-14T04-42-21/table-legibility__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 5
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "table-legibility",
+    "arm": "plain",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.15081319999999998,
+      "turns": 11,
+      "durationMs": 38605,
+      "inputTokens": 12,
+      "outputTokens": 6582,
+      "cacheReadTokens": 124612,
+      "cacheWriteTokens": 18127,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-CkVn9u0u.css    2.51 kB │ gzip:  1.04 kB\ndist/assets/index-BDHo1p7A.js   223.24 kB │ gzip: 69.70 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 156,
+      "linesRemoved": 43
+    },
+    "quality": 82,
+    "artifactsDir": "2026-11-14T04-42-21/table-legibility__plain__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 5
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "table-legibility",
+    "arm": "plain",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.13644910000000002,
+      "turns": 12,
+      "durationMs": 33616,
+      "inputTokens": 12,
+      "outputTokens": 5547,
+      "cacheReadTokens": 121751,
+      "cacheWriteTokens": 17195,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-DCBkTd9y.css    2.04 kB │ gzip:  0.94 kB\ndist/assets/index-qBX4bz25.js   223.09 kB │ gzip: 69.66 kB\n\n✓ built in 83ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 113,
+      "linesRemoved": 39
+    },
+    "quality": 78,
+    "artifactsDir": "2026-11-14T04-42-21/table-legibility__plain__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 1
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "table-legibility",
+    "arm": "plain-haiku",
+    "repeat": 1,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.01313318,
+      "turns": 17,
+      "durationMs": 53598,
+      "inputTokens": 22,
+      "outputTokens": 11513,
+      "cacheReadTokens": 274688,
+      "cacheWriteTokens": 23138,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-pdH-e9fM.css    2.25 kB │ gzip:  0.96 kB\ndist/assets/index-B6qpgJoY.js   223.11 kB │ gzip: 69.71 kB\n\n✓ built in 73ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 139,
+      "linesRemoved": 37
+    },
+    "quality": 78,
+    "artifactsDir": "2026-11-14T04-42-21/table-legibility__plain-haiku__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 1
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "table-legibility",
+    "arm": "plain-haiku",
+    "repeat": 2,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.01107712,
+      "turns": 16,
+      "durationMs": 44711,
+      "inputTokens": 16,
+      "outputTokens": 9855,
+      "cacheReadTokens": 175482,
+      "cacheWriteTokens": 21966,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-CmgCfeTR.css    2.73 kB │ gzip:  1.05 kB\ndist/assets/index-DLuu2ijQ.js   223.15 kB │ gzip: 69.69 kB\n\n✓ built in 75ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 188,
+      "linesRemoved": 35
+    },
+    "quality": 95,
+    "artifactsDir": "2026-11-14T04-42-21/table-legibility__plain-haiku__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T04-42-21",
+    "task": "table-legibility",
+    "arm": "plain-haiku",
+    "repeat": 3,
+    "model": "claude-haiku-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.011654460000000002,
+      "turns": 16,
+      "durationMs": 43323,
+      "inputTokens": 22,
+      "outputTokens": 9335,
+      "cacheReadTokens": 265896,
+      "cacheWriteTokens": 21629,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-haiku-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-W_zoKyND.css    2.18 kB │ gzip:  0.97 kB\ndist/assets/index-CVW1Dl2-.js   223.04 kB │ gzip: 69.66 kB\n\n✓ built in 73ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 123,
+      "linesRemoved": 27
+    },
+    "quality": 78,
+    "artifactsDir": "2026-11-14T04-42-21/table-legibility__plain-haiku__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 1
+    }
+  }
+]

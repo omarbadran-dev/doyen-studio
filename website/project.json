@@ -1,0 +1,37 @@
+{
+  "name": "website",
+  "stage": 1,
+  "gates": {
+    "build": "ask",
+    "design": "ask",
+    "direction": "ask",
+    "launch": "ask",
+    "marketing": "ask",
+    "meeting": "ask",
+    "offer": "ask",
+    "quotation": "ask",
+    "report": "ask",
+    "research": "ask"
+  },
+  "budget": {
+    "tokens": null
+  },
+  "approvals": [],
+  "deal": {
+    "status": "",
+    "sentAt": null,
+    "acceptedAt": null,
+    "paidAt": null
+  },
+  "repo": {
+    "choice": "",
+    "url": ""
+  },
+  "launch": {
+    "domain": "",
+    "live": false,
+    "checkedAt": "",
+    "problem": "",
+    "host": ""
+  }
+}

@@ -1,0 +1,278 @@
+:root {
+  --brand: #0f766e;
+  --ink: #1f2933;
+  --line: #e4e7eb;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8fafb;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.topbar-sub {
+  font-size: 13px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.placeholder {
+  padding: 32px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: #52606d;
+  text-align: center;
+}
+
+/* ui/ConfirmDialog */
+.confirm {
+  width: min(92vw, 380px);
+  padding: 20px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+.confirm::backdrop {
+  background: rgb(15 23 42 / 0.45);
+}
+
+.confirm h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.confirm-body {
+  color: #52606d;
+  font-size: 15px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.confirm-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirm-secondary {
+  border: 1px solid #7b8794;
+  background: #fff;
+  color: var(--ink);
+}
+
+.confirm-primary {
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Schedule screen — phone first */
+.revenue {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #52606d;
+}
+
+.revenue output {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.panel {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.new-form,
+.move {
+  display: grid;
+  gap: 12px;
+}
+
+.field label,
+.move label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.move input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #7b8794;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+[aria-invalid='true'] {
+  border-color: #b42318 !important;
+}
+
+.error {
+  margin: 4px 0 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.primary,
+.quiet {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+}
+
+.quiet {
+  border: 1px solid #7b8794;
+  background: #fff;
+  color: var(--ink);
+}
+
+.danger {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.appointments {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appointment {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--brand);
+  border-radius: 8px;
+}
+
+.appointment p {
+  margin: 0;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.who {
+  font-size: 17px;
+}
+
+.what,
+.empty {
+  color: #52606d;
+  font-size: 14px;
+}
+
+.empty {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.move {
+  margin-top: 10px;
+}
+
+@media (min-width: 720px) {
+  .new-form {
+    grid-template-columns: repeat(4, 1fr) auto;
+    align-items: start;
+  }
+
+  .new-form .primary {
+    margin-top: 23px;
+  }
+
+  .dentists {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "New marketing page built from an empty project",
+  "fixture": "blank-site",
+  "checks": ["journey", "a11y", "mobile", "lighthouse"],
+  "maxBudgetUsd": 4
+}

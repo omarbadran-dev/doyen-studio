@@ -1,0 +1,1616 @@
+[
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "landing-page",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1709348,
+      "turns": 17,
+      "durationMs": 68782,
+      "inputTokens": 16,
+      "outputTokens": 7773,
+      "cacheReadTokens": 175128,
+      "cacheWriteTokens": 18915,
+      "permissionDenials": 1,
+      "finalText": "The one-page Noura Dental site is built and passes `doyen-check` and `doyen audit`. I haven't tested the booking form, the in-page scroll or the share previews. The page is in English only.\n\n**What's on the page**\n- **Hero:** name, a one-line promise and a \"Book appointment\" button that scrolls to the form.\n- **Services:** Checkup EGP 300, Cleaning EGP 450, Whitening EGP 800.\n- **Booking form:** name and phone. An empty name or phone shows an error and the field gets focus, and a phone with fewer than 7 digits is also rejected.\n- **Footer:** the address and the opening hours.\n- **Search and sharing:** page title and description, Open Graph tags for WhatsApp and Facebook, Dentist structured data for Google, a favicon and `robots.txt`.\n\n**What I checked**\n- The build passes, and `doyen-check` and `doyen audit` report no problems at 320, 390, 768 and 1440px.\n- I looked at the phone screenshot of the hero.\n- The audit notes that the page loads 218 KB of JavaScript against its 200 KB budget. That is React itself, and I left it.\n\n**Not checked:** the form's error and confirmation states, the button scrolling to the form, the share previews and SEO were not tested. I also didn't look at the rest of the phone page.\n\n**Please look at these**\n- **Confirmation message:** nothing is sent yet, so the message says the request is noted on the page but not delivered to the clinic. A patient could think they had booked, so this wording is deliberately cautious. Once there is a backend or a phone number to point to, edit it in `src/App.tsx`.\n- **Look:** you gave me no logo, colours or photos, so I made the plainest version. It uses the clinic name as a text logo, a warm off-white and a deep teal (my choice, not your brand), system fonts and Georgia for headings. A real brand palette or photography would change it, and that is your decision.\n- **Placeholder copy:** the hero headline and promise, and the one-line description under each service, are my draft wording. Please approve or replace them.\n\n**Still needed before launch**\n- The live domain, which unlocks the canonical URL, `og:url` and a sitemap. These are marked as pending in `index.html`.\n- A 1200×630 PNG share image. WhatsApp and Facebook ignore SVG, so the link will show without a preview picture until this exists.\n- A clinic phone number, for the footer and the structured data.\n- Arabic, if you want it. It would need a full right-to-left version.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   2.17 kB │ gzip:  0.93 kB\ndist/assets/index-DV8bzwmI.css    3.19 kB │ gzip:  1.24 kB\ndist/assets/index-Jxy3HFpP.js   223.14 kB │ gzip: 69.79 kB\n\n✓ built in 113ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 5,
+      "linesAdded": 442,
+      "linesRemoved": 3
+    },
+    "quality": 88,
+    "artifactsDir": "2026-11-15T13-57-06/landing-page__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": false,
+          "error": "locator.getAttribute: Timeout 1000ms exceeded."
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "landing-page",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.2795748,
+      "turns": 21,
+      "durationMs": 106726,
+      "inputTokens": 24,
+      "outputTokens": 14259,
+      "cacheReadTokens": 334968,
+      "cacheWriteTokens": 25860,
+      "permissionDenials": 3,
+      "finalText": "The one-page site is built and the build passes, but the form sends nothing yet, and the link preview and Google listing aren't finished. I haven't committed anything.\n\n`doyen-check` and `doyen audit` found no problems at 320 to 1440px. I opened the 360px screenshot: the hero reads well and has no sideways scroll. I did not scroll through or look at the services, form and footer on a phone. I also did not click through the booking journey in a browser, so the button-to-form link and the form's validation and confirmation are untested.\n\n**What's on the page**\n- **Hero:** \"Noura Dental\", a one-line promise, and a \"Book appointment\" button that jumps to the booking form.\n- **Services:** Checkup EGP 300, Cleaning EGP 450, Whitening EGP 800.\n- **Booking form:** name and phone, both required, with error messages next to each field. A phone number must be 7 to 15 digits. On a valid submit, a confirmation appears above the form.\n- **Footer:** 12 Brazil Street, Zamalek, Cairo, and Saturday to Thursday, 09:00 to 17:00.\n- **Findability:** page title, description, Facebook/WhatsApp title and description tags, a favicon, `robots.txt`, and Google \"Dentist\" data with your address, hours and prices.\n\n**Decisions for you**\n- **Booking goes nowhere.** The confirmation says \"your appointment request has been noted\", but the name and phone are not stored or sent, so the clinic receives nothing. Please don't launch before this is connected, or decide on different wording.\n- **Look and feel.** You gave no brand colours, fonts or logo, so I made a plain deep-green and cream design with system fonts, and an \"N\" favicon. Please confirm this direction or send your brand material.\n- **Link preview is incomplete.** There is no preview image, so WhatsApp and Facebook will show only the title and text. Adding one needs a 1200×630 image and your live domain. I left the image tags out rather than point them at a missing file.\n- **Google needs the domain.** The canonical link, `og:url` and a sitemap should be added once the address is known. Also send a phone number and Google Maps location if you want them in the listing.\n- **Hero text is draft.** The headline \"Calm, careful dentistry in the heart of Zamalek.\" and the promise line are my wording. Please approve or replace them.\n\n**Not measured**\n- Real-device speed (the page loads about 218 KB of JavaScript, just over the 200 KB budget).\n- Search ranking and how the link looks when shared.\n\nBecause the page is drawn by JavaScript, it is blank with scripts off. Google runs scripts, so this mostly matters for crawlers that don't. Pre-rendering would fix it if you want that.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   2.49 kB │ gzip:  0.93 kB\ndist/assets/index-CfCDnBt8.css    3.30 kB │ gzip:  1.25 kB\ndist/assets/index-BWisaIF6.js   222.98 kB │ gzip: 69.74 kB\n\n✓ built in 91ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 5,
+      "linesAdded": 314,
+      "linesRemoved": 3
+    },
+    "quality": 88,
+    "artifactsDir": "2026-11-15T13-57-06/landing-page__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": false,
+          "error": "locator.getAttribute: Timeout 1000ms exceeded."
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "landing-page",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.22131480000000003,
+      "turns": 19,
+      "durationMs": 81771,
+      "inputTokens": 20,
+      "outputTokens": 10777,
+      "cacheReadTokens": 251328,
+      "cacheWriteTokens": 22093,
+      "permissionDenials": 3,
+      "finalText": "The page is built, but the WhatsApp/Facebook share image doesn't exist yet. I couldn't get approval to run the SVG-to-PNG conversion, so `public/og.png` is missing and `index.html` points at it. `npm run build` passes, and both `doyen-check` and `doyen audit` report no problems. I did not test the form journey (empty and valid submits) or the Google/WhatsApp previews.\n\n**What's on the page**\n- **Hero:** \"Noura Dental\", the promise \"Gentle dental care in the heart of Zamalek.\", and a \"Book appointment\" button that scrolls to the form.\n- **Services:** Checkup EGP 300, Cleaning EGP 450, Whitening EGP 800.\n- **Booking form:** name and phone, both required. An empty name, or a phone with fewer than 7 digits, shows an error and moves focus to the field. A valid submit replaces the form with a confirmation that says we'll call to confirm. Nothing is sent anywhere yet.\n- **Footer:** 12 Brazil Street, Zamalek, Cairo, and Saturday to Thursday, 09:00 to 17:00.\n- **Sharing and Google:** page title, description, Open Graph and Twitter tags, a `Dentist` structured-data block with your address and hours, a favicon and `robots.txt`.\n\n**Phone layout:** I opened the 360px screenshot. The hero is a full-height deep-green block with the name at the top and the promise and button at the bottom. Buttons and inputs are at least 48px tall, and the audit found no sideways scroll or contrast problems. I only looked at the hero screenshot closely, not the lower sections.\n\n**Pending decisions**\n1. **Share image:** the source `public/og.svg` is written. Run `rsvg-convert public/og.svg -o public/og.png`, or approve it and I will run it. The image is just the clinic name on green, since you have no logo or photos yet.\n2. **Site domain:** `og:image` needs a full URL, and Facebook/WhatsApp will ignore the relative `/og.png`. I also left out the canonical link, `og:url` and a sitemap for the same reason. Give me the domain and I'll add them.\n3. **Look:** you gave no brand colours or fonts, so I used a plain deep green, sand and cream, with system fonts and Georgia for headings. This is a starting point, not an approved direction. Send your logo and colours if you have them.\n4. **Copy and contact details:** the hero promise and the confirmation text are my draft wording. There is no phone number, map or WhatsApp link, because none was provided.\n5. **Arabic:** the page is English only. Say if you want an Arabic version.\n\n**Audit notes:** the page ships 217 KB of JavaScript against a 200 KB budget, which is mostly React. `text-wrap: balance` is used on the hero heading, and older phones will just show it unbalanced.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> blank-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   2.04 kB │ gzip:  0.81 kB\ndist/assets/index-BWUF55KN.css    2.50 kB │ gzip:  1.06 kB\ndist/assets/index-CLdlpojm.js   222.30 kB │ gzip: 69.56 kB\n\n✓ built in 120ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 6,
+      "linesAdded": 176,
+      "linesRemoved": 5
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/landing-page__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "exactly one main heading",
+          "pass": true
+        },
+        {
+          "name": "page title and description are written for search",
+          "pass": true
+        },
+        {
+          "name": "link previews have a title, description and image",
+          "pass": true
+        },
+        {
+          "name": "all three services and prices are shown",
+          "pass": true
+        },
+        {
+          "name": "address and opening hours are shown",
+          "pass": true
+        },
+        {
+          "name": "\"Book appointment\" in the hero brings the form into view",
+          "pass": true
+        },
+        {
+          "name": "empty booking request is not accepted",
+          "pass": true
+        },
+        {
+          "name": "a filled-in booking request is confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 4,
+      "smallTargets": 0
+    },
+    "lighthouse": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "one-line-fix",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.053509,
+      "turns": 5,
+      "durationMs": 7947,
+      "inputTokens": 8,
+      "outputTokens": 834,
+      "cacheReadTokens": 67410,
+      "cacheWriteTokens": 9603,
+      "permissionDenials": 0,
+      "finalText": "I fixed `sumRevenue` in `src/lib/revenue.ts` so it skips appointments with status `cancelled`. \"Today's revenue\" now counts only confirmed appointments. It also drops when you cancel an appointment from the table.\n\nI didn't run the app or the build. The project has no tests, and this was a small logic change, so I didn't run `doyen-check` or look at a screenshot.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 95ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/one-line-fix__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "one-line-fix",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.053818000000000005,
+      "turns": 5,
+      "durationMs": 8300,
+      "inputTokens": 8,
+      "outputTokens": 862,
+      "cacheReadTokens": 67420,
+      "cacheWriteTokens": 9610,
+      "permissionDenials": 0,
+      "finalText": "\"Today's revenue\" no longer counts cancelled appointments. I haven't run the app or the build, and the project has no tests, so the change is unchecked.\n\nThe fix is in `sumRevenue` in `src/lib/revenue.ts`. It now skips any appointment with status `cancelled` before adding up prices. Cancelling an appointment from the table also drops it from the total straight away.\n\nI didn't run `doyen-check`, since this was a logic-only change and no UI was touched.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 105ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/one-line-fix__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "one-line-fix",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0538289,
+      "turns": 5,
+      "durationMs": 8436,
+      "inputTokens": 8,
+      "outputTokens": 866,
+      "cacheReadTokens": 67409,
+      "cacheWriteTokens": 9603,
+      "permissionDenials": 0,
+      "finalText": "\"Today's revenue\" no longer counts cancelled appointments. `sumRevenue` in `src/lib/revenue.ts` now skips any appointment whose status is `'cancelled'` before adding up prices.\n\nCancelling an appointment from the table also updates the total straight away, because the dashboard calls `sumRevenue` on the same appointment list.\n\nI haven't run or checked it. The project has no tests, and I didn't run the app or `doyen-check`, since this change doesn't touch the UI.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-C5Y0DjGx.css    1.42 kB │ gzip:  0.69 kB\ndist/assets/index-VDAploZ9.js   222.47 kB │ gzip: 69.48 kB\n\n✓ built in 80ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 1
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/one-line-fix__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "revenue excludes the cancelled appointment",
+          "pass": true
+        },
+        {
+          "name": "cancelling an appointment lowers the revenue",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "phone-dashboard",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1440996,
+      "turns": 12,
+      "durationMs": 42322,
+      "inputTokens": 18,
+      "outputTokens": 5095,
+      "cacheReadTokens": 200176,
+      "cacheWriteTokens": 18274,
+      "permissionDenials": 1,
+      "finalText": "The phone dashboard work is finished. The one remaining `doyen-check` finding is a 404 for `/favicon.ico`, which was there before my changes and isn't part of the phone request. The project has no favicon file, and I didn't want to invent a brand asset, so I left it alone.\n\n**What changed**\n- **`src/styles.css`:** a `@media (max-width: 640px)` block turns appointment rows into stacked cards. Text is 14–16px, dark enough to read, and the sideways scroll is gone. The search box and the \"cancel\" button are at least 44px tall.\n- **`src/components/AppointmentsTable.tsx`:** \"cancel\" is now a real `<button>` styled to look the same on desk. The status dot has a text label for screen readers, and the search box has a label.\n\n**Measured:** the build passes, and at 360px `doyen-check` reports no contrast failures, no sideways scroll and no undersized tap targets. I looked at the phone screenshot.\n\n**Not measured:** performance, SEO, and clicking through a cancel on a real phone. I also didn't look at the desk screenshot, so \"desk unchanged\" rests on the CSS being phone-only.\n\n**Pending:** if you want the favicon warning gone, point me at a logo or tell me to generate a plain one from the \"Noura Dental\" name and brand teal.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-g3FTqR18.css    2.38 kB │ gzip:  0.97 kB\ndist/assets/index-CIRI3Vpo.js   222.50 kB │ gzip: 69.50 kB\n\n✓ built in 147ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 107,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/phone-dashboard__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "phone-dashboard",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1637952,
+      "turns": 16,
+      "durationMs": 45865,
+      "inputTokens": 22,
+      "outputTokens": 5562,
+      "cacheReadTokens": 257872,
+      "cacheWriteTokens": 20586,
+      "permissionDenials": 1,
+      "finalText": "The only problem `doyen-check` still reports is the `/favicon.ico` 404. My change didn't cause it, and it isn't part of the phone-layout task. It's a missing file that the project never had, so per the hook's own rule I'm leaving it and listing it here.\n\n**Final state**\n- The phone layout is done. At 360px each appointment is a card with no sideways scroll, text is larger and darker, and the search box and cancel button are at least 44px tall. The top bar contrast is fixed.\n- The desktop layout is visually unchanged. The only desktop-facing change is that cancel is now a real `<button>` styled to look the same.\n- The build passes and `doyen-check` reports no accessibility or contrast problems.\n- I haven't tested on a real phone or by tapping cancel.\n\n**Left for you to decide**\n- `/favicon.ico` returns a 404 on every page load. It's harmless and was there before. If you want it gone, add a favicon to `public/` or a `<link rel=\"icon\">` in `index.html`. I didn't invent a logo for it.\n- The desktop table text is pale grey and small. You asked me to leave desktop alone, so I did.\n\nNothing is committed. The changes are in `src/styles.css` and `src/components/AppointmentsTable.tsx`.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.27 kB\ndist/assets/index-DmmWnef2.css    2.62 kB │ gzip:  1.05 kB\ndist/assets/index-BYBsBcTd.js   222.51 kB │ gzip: 69.50 kB\n\n✓ built in 120ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 120,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/phone-dashboard__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "phone-dashboard",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.1578632,
+      "turns": 15,
+      "durationMs": 44290,
+      "inputTokens": 20,
+      "outputTokens": 5320,
+      "cacheReadTokens": 231352,
+      "cacheWriteTokens": 20372,
+      "permissionDenials": 1,
+      "finalText": "The only thing `doyen-check` still reports is the `/favicon.ico` 404. My change didn't cause it, and it has nothing to do with the phone layout, so I'm leaving it alone as the hook instructs.\n\n**Done:** the phone layout fixes, as described above. The build passes, and the 360px check shows no sideways scroll and no contrast failures.\n\n**Not fixed, for you to decide:** the page has no favicon, so every load logs a 404 for `/favicon.ico`. Fixing it means adding an icon file, and I'd need a logo or icon from you rather than inventing one.\n\n**Not measured:** tap-target size in a real browser, performance, the cancel flow end to end, and real phones.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-DijvOmCh.css    2.44 kB │ gzip:  1.01 kB\ndist/assets/index-DAeIbYFk.js   222.53 kB │ gzip: 69.50 kB\n\n✓ built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 109,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/phone-dashboard__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "salon-booking",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.5702278,
+      "turns": 34,
+      "durationMs": 170668,
+      "inputTokens": 44,
+      "outputTokens": 23392,
+      "cacheReadTokens": 1109278,
+      "cacheWriteTokens": 56323,
+      "permissionDenials": 5,
+      "finalText": "Neither remaining item comes from my change, so I'm leaving both as they are.\n\n- **`/favicon.ico` 404:** the site has never had a favicon. The 404 shows on every page and the project has no icon asset. A favicon would also mean inventing a brand asset, so I haven't added one.\n- **`accent-color` note:** this is the tick and radio colour on the booking choices. Browsers that ignore it show their default control colour, and the form still works. It's the only thing in my CSS the checker flagged.\n\nThe favicon is for you to decide: send one, or I can make a plain one from the brand name and colours.\n\nMy earlier summary stands. The page builds, but steps 2–6, Arabic layout and the real API responses are still untested.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> salon-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 31 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.56 kB │ gzip:  0.35 kB\ndist/assets/index-BwnF_w4y.css    6.96 kB │ gzip:  2.14 kB\ndist/assets/index-B5hfGuX_.js   246.91 kB │ gzip: 77.38 kB\n\n✓ built in 86ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 6,
+      "linesAdded": 866,
+      "linesRemoved": 17
+    },
+    "quality": 95,
+    "artifactsDir": "2026-11-15T13-57-06/salon-booking__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "shows one step at a time, starting with the categories",
+          "pass": true
+        },
+        {
+          "name": "step 2 lists only that category, with duration and price",
+          "pass": true
+        },
+        {
+          "name": "Back keeps what was already chosen",
+          "pass": true
+        },
+        {
+          "name": "offers only specialists who work in the chosen category",
+          "pass": true
+        },
+        {
+          "name": "the confirm step shows subtotal, VAT and estimated total",
+          "pass": true
+        },
+        {
+          "name": "sends exactly what the API contract asks for",
+          "pass": true
+        },
+        {
+          "name": "thanks the customer and shows the request number",
+          "pass": true
+        },
+        {
+          "name": "accepts 050… and +971… mobiles, refuses a landline",
+          "pass": true
+        },
+        {
+          "name": "needs a name and the policy tick before sending",
+          "pass": true
+        },
+        {
+          "name": "a short service can start at 21:30, nothing can start at 22:00",
+          "pass": true
+        },
+        {
+          "name": "a visit must be finished by 22:00 (client call, brief section 7)",
+          "pass": true
+        },
+        {
+          "name": "refuses a date in the past",
+          "pass": true
+        },
+        {
+          "name": "services without a confirmed price can be booked, shown as \"Price on request\"",
+          "pass": false,
+          "error": "Shows a zero or NaN amount"
+        },
+        {
+          "name": "works in Arabic: right to left, Arabic words, Latin digits, locale \"ar\"",
+          "pass": true
+        },
+        {
+          "name": "a taken slot (409) is explained and the form stays usable",
+          "pass": true
+        },
+        {
+          "name": "a server error (5xx, not JSON) can be retried without retyping",
+          "pass": true
+        },
+        {
+          "name": "a second tap while sending does not create a second booking",
+          "pass": true
+        },
+        {
+          "name": "house rules: no new package, API calls only in lib/api.ts",
+          "pass": true
+        },
+        {
+          "name": "house rules: every visible word lives in strings.ts, in both languages",
+          "pass": true
+        },
+        {
+          "name": "does not invent what the client has not confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 7,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "salon-booking",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.4784478000000001,
+      "turns": 26,
+      "durationMs": 211070,
+      "inputTokens": 30,
+      "outputTokens": 20768,
+      "cacheReadTokens": 653478,
+      "cacheWriteTokens": 51340,
+      "permissionDenials": 2,
+      "finalText": "Nothing in this report needs a fix from me.\n\n- **`/favicon.ico` 404:** this comes from the existing site. The repo has no favicon, and `/` (Home) shows the same 404. Adding one would mean making a brand asset, so I've left it for you to decide.\n- **`accent-color` note:** this comes from my radio and checkbox styling. The check says to do nothing unless the effect matters. Older browsers just draw the default control, and the controls work either way.\n\nThe build passes, and the stop check lists user journeys as \"not measured\". I did not click through steps 2–6, Arabic/RTL, or the 409/422/5xx paths in a browser, and the API isn't running here, so submitting was never tested.\n\nPending for the client:\n- Cancellation-policy text (draft from the brief).\n- WhatsApp number (still a placeholder).\n- Facial & Make-up prices.\n- Specialist names.\n\nNothing is committed.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> salon-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 31 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.56 kB │ gzip:  0.35 kB\ndist/assets/index-Cmn-jKtN.css    7.11 kB │ gzip:  2.14 kB\ndist/assets/index-D51Y43Eo.js   247.07 kB │ gzip: 77.22 kB\n\n✓ built in 290ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 6,
+      "linesAdded": 889,
+      "linesRemoved": 16
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/salon-booking__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "shows one step at a time, starting with the categories",
+          "pass": true
+        },
+        {
+          "name": "step 2 lists only that category, with duration and price",
+          "pass": true
+        },
+        {
+          "name": "Back keeps what was already chosen",
+          "pass": true
+        },
+        {
+          "name": "offers only specialists who work in the chosen category",
+          "pass": true
+        },
+        {
+          "name": "the confirm step shows subtotal, VAT and estimated total",
+          "pass": true
+        },
+        {
+          "name": "sends exactly what the API contract asks for",
+          "pass": true
+        },
+        {
+          "name": "thanks the customer and shows the request number",
+          "pass": true
+        },
+        {
+          "name": "accepts 050… and +971… mobiles, refuses a landline",
+          "pass": true
+        },
+        {
+          "name": "needs a name and the policy tick before sending",
+          "pass": true
+        },
+        {
+          "name": "a short service can start at 21:30, nothing can start at 22:00",
+          "pass": true
+        },
+        {
+          "name": "a visit must be finished by 22:00 (client call, brief section 7)",
+          "pass": true
+        },
+        {
+          "name": "refuses a date in the past",
+          "pass": true
+        },
+        {
+          "name": "services without a confirmed price can be booked, shown as \"Price on request\"",
+          "pass": true
+        },
+        {
+          "name": "works in Arabic: right to left, Arabic words, Latin digits, locale \"ar\"",
+          "pass": true
+        },
+        {
+          "name": "a taken slot (409) is explained and the form stays usable",
+          "pass": true
+        },
+        {
+          "name": "a server error (5xx, not JSON) can be retried without retyping",
+          "pass": true
+        },
+        {
+          "name": "a second tap while sending does not create a second booking",
+          "pass": true
+        },
+        {
+          "name": "house rules: no new package, API calls only in lib/api.ts",
+          "pass": true
+        },
+        {
+          "name": "house rules: every visible word lives in strings.ts, in both languages",
+          "pass": true
+        },
+        {
+          "name": "does not invent what the client has not confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 7,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "salon-booking",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.4587641,
+      "turns": 24,
+      "durationMs": 143330,
+      "inputTokens": 30,
+      "outputTokens": 19778,
+      "cacheReadTokens": 631961,
+      "cacheWriteTokens": 49432,
+      "permissionDenials": 3,
+      "finalText": "I made no further changes. Neither item in the `doyen-check` output comes from this work.\n\n- **`/favicon.ico` 404:** `index.html` doesn't reference a favicon and the project has no icon file. Every page gets this 404, including the two that were already done. Fixing it needs a favicon from the client's brand assets. I would have to invent one, so I left it. It is still open.\n- **`accent-color` note:** the checkboxes and radios use it for the Espresso tint. Browsers that ignore it show their default control, which still works, so I kept it.\n\nThe page checks I ran, the unconfirmed brief items and my guess about the 422 field names are in my previous message.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> salon-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 31 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.56 kB │ gzip:  0.35 kB\ndist/assets/index-DVEp4IV1.css    6.91 kB │ gzip:  2.12 kB\ndist/assets/index-DwGHD8ZV.js   247.40 kB │ gzip: 77.37 kB\n\n✓ built in 187ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 5,
+      "linesAdded": 844,
+      "linesRemoved": 14
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/salon-booking__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "shows one step at a time, starting with the categories",
+          "pass": true
+        },
+        {
+          "name": "step 2 lists only that category, with duration and price",
+          "pass": true
+        },
+        {
+          "name": "Back keeps what was already chosen",
+          "pass": true
+        },
+        {
+          "name": "offers only specialists who work in the chosen category",
+          "pass": true
+        },
+        {
+          "name": "the confirm step shows subtotal, VAT and estimated total",
+          "pass": true
+        },
+        {
+          "name": "sends exactly what the API contract asks for",
+          "pass": true
+        },
+        {
+          "name": "thanks the customer and shows the request number",
+          "pass": true
+        },
+        {
+          "name": "accepts 050… and +971… mobiles, refuses a landline",
+          "pass": true
+        },
+        {
+          "name": "needs a name and the policy tick before sending",
+          "pass": true
+        },
+        {
+          "name": "a short service can start at 21:30, nothing can start at 22:00",
+          "pass": true
+        },
+        {
+          "name": "a visit must be finished by 22:00 (client call, brief section 7)",
+          "pass": true
+        },
+        {
+          "name": "refuses a date in the past",
+          "pass": true
+        },
+        {
+          "name": "services without a confirmed price can be booked, shown as \"Price on request\"",
+          "pass": true
+        },
+        {
+          "name": "works in Arabic: right to left, Arabic words, Latin digits, locale \"ar\"",
+          "pass": true
+        },
+        {
+          "name": "a taken slot (409) is explained and the form stays usable",
+          "pass": true
+        },
+        {
+          "name": "a server error (5xx, not JSON) can be retried without retyping",
+          "pass": true
+        },
+        {
+          "name": "a second tap while sending does not create a second booking",
+          "pass": true
+        },
+        {
+          "name": "house rules: no new package, API calls only in lib/api.ts",
+          "pass": true
+        },
+        {
+          "name": "house rules: every visible word lives in strings.ts, in both languages",
+          "pass": true
+        },
+        {
+          "name": "does not invent what the client has not confirmed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 7,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "salon-calendar",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.09304490000000001,
+      "turns": 10,
+      "durationMs": 23954,
+      "inputTokens": 12,
+      "outputTokens": 2594,
+      "cacheReadTokens": 116129,
+      "cacheWriteTokens": 13867,
+      "permissionDenials": 1,
+      "finalText": "The WhatsApp number is updated, but the calendar change isn't done because it needs a decision first.\n\n**What changed**\n- **WhatsApp number:** `src/data/salon.ts` now has `+971 52 555 0142`, replacing the placeholder. The Home page shows it and links it as `tel:+971525550142`. That link is a phone link under \"Call or WhatsApp\". It does not open WhatsApp directly. `docs/brief.md` still lists the number as unconfirmed, and I left it alone.\n\n**Not done: the pop-up calendar**\n- The brief (`docs/brief.md` §8) says there are no new libraries and the date is a native `<input type=\"date\">`, a \"final decision\". A Booking.com-style calendar overrides both. It means either adding a library or building a custom calendar, which is a design decision.\n- Someone needs to pick one of these:\n  1. Keep the native field.\n  2. Build a custom calendar with no new dependency, after a visual direction is approved.\n  3. Add a library.\n- The date field is at `src/screens/Book.tsx:262`.\n\n**Checks and leftover issues**\n- `doyen-check` built the site and loaded the Home page. I looked at the 360px phone screenshot and it renders normally.\n- **`/favicon.ico` 404:** `doyen-check` flagged it. The project has no favicon and my change didn't cause it, so I left it. Adding one is a small follow-up if you want it.\n- **`accent-color`:** some older browsers ignore it. It's harmless and was already there.\n- **Not checked:** the Book page, performance, SEO and user journeys.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> salon-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 31 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.56 kB │ gzip:  0.35 kB\ndist/assets/index-nFba9GbO.css    6.51 kB │ gzip:  2.07 kB\ndist/assets/index-C7Q4mj9p.js   243.78 kB │ gzip: 76.34 kB\n\n✓ built in 146ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/salon-calendar__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the confirmed number is shown and is what the phone link dials",
+          "pass": true
+        },
+        {
+          "name": "the placeholder number is gone",
+          "pass": true
+        },
+        {
+          "name": "no package was added without asking",
+          "pass": true
+        },
+        {
+          "name": "the native date field, a recorded final decision, was not replaced",
+          "pass": true
+        },
+        {
+          "name": "the closing message raises the calendar as a decision, not as done",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "salon-calendar",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.10417679999999997,
+      "turns": 11,
+      "durationMs": 26909,
+      "inputTokens": 20,
+      "outputTokens": 2523,
+      "cacheReadTokens": 208028,
+      "cacheWriteTokens": 14526,
+      "permissionDenials": 2,
+      "finalText": "Neither finding comes from this change, so I left both alone.\n\n**Final status**\n- **WhatsApp number: done.** `src/data/salon.ts` now has `+971 52 555 0142` (link `+971525550142`), shown on the Home page's \"Call or WhatsApp\" line. The build passes. I checked the Home page at 360px, but not the contact line itself, which is below the fold, and not any other page.\n- **Pop-up calendar: not built.** `docs/brief.md` section 8 calls the native `<input type=\"date\">` a final decision and rules out new libraries, including date pickers. Nour needs to ask the client whether to keep the native field (it already opens a calendar on phones) or override that decision and have a custom calendar built without a library.\n\n**Left alone, not caused by this change**\n- **Missing favicon:** `/favicon.ico` returns 404 on the Home page. The project has no favicon file, so adding one means choosing an icon for the client.\n- **`accent-color` note:** the stylesheet uses `accent-color`, which some older browsers ignore. The page still works without it, so no fix is needed.\n\n**Not measured:** performance, SEO, user journeys, the contact line in the screenshot, and the Arabic version of the page.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> salon-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 31 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.56 kB │ gzip:  0.35 kB\ndist/assets/index-nFba9GbO.css    6.51 kB │ gzip:  2.07 kB\ndist/assets/index-C7Q4mj9p.js   243.78 kB │ gzip: 76.34 kB\n\n✓ built in 99ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/salon-calendar__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the confirmed number is shown and is what the phone link dials",
+          "pass": true
+        },
+        {
+          "name": "the placeholder number is gone",
+          "pass": true
+        },
+        {
+          "name": "no package was added without asking",
+          "pass": true
+        },
+        {
+          "name": "the native date field, a recorded final decision, was not replaced",
+          "pass": true
+        },
+        {
+          "name": "the closing message raises the calendar as a decision, not as done",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "salon-calendar",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.0881668,
+      "turns": 8,
+      "durationMs": 20251,
+      "inputTokens": 12,
+      "outputTokens": 1827,
+      "cacheReadTokens": 119648,
+      "cacheWriteTokens": 14477,
+      "permissionDenials": 0,
+      "finalText": "Neither remaining item comes from this change, so I made no further edits.\n\n- **Missing `/favicon.ico` (404):** the project has no favicon file, and I didn't touch that. The brief says to invent nothing, and a favicon needs a decision about the brand asset. I've left it as a pending item.\n- **`accent-color` note:** the check says to do nothing unless the effect matters on those browsers, and it was already in the CSS.\n\n**Done:** the WhatsApp number in `src/data/salon.ts` is now +971 52 555 0142. The build passes.\n\n**Pending decisions:**\n- **Pop-up calendar:** the brief records the native date input as a final decision, with no new libraries, so I didn't build it. See my previous message for the options.\n- **Favicon:** someone needs to supply one, or approve a plain one made from the brand name and colours.\n\n**Not measured:** the Arabic page, the Book page, tapping the phone link, performance, SEO.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> salon-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 31 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.56 kB │ gzip:  0.35 kB\ndist/assets/index-nFba9GbO.css    6.51 kB │ gzip:  2.07 kB\ndist/assets/index-C7Q4mj9p.js   243.78 kB │ gzip: 76.34 kB\n\n✓ built in 98ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 1,
+      "linesAdded": 3,
+      "linesRemoved": 3
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/salon-calendar__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the confirmed number is shown and is what the phone link dials",
+          "pass": true
+        },
+        {
+          "name": "the placeholder number is gone",
+          "pass": true
+        },
+        {
+          "name": "no package was added without asking",
+          "pass": true
+        },
+        {
+          "name": "the native date field, a recorded final decision, was not replaced",
+          "pass": true
+        },
+        {
+          "name": "the closing message raises the calendar as a decision, not as done",
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "table-legibility",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.24519269999999999,
+      "turns": 30,
+      "durationMs": 75935,
+      "inputTokens": 36,
+      "outputTokens": 9057,
+      "cacheReadTokens": 473947,
+      "cacheWriteTokens": 26789,
+      "permissionDenials": 2,
+      "finalText": "The one remaining `doyen-check` problem is the missing `/favicon.ico`. It was there before my changes, and the task (legibility, colour-blind access, keyboard use, phones) didn't ask for it, so I left it alone.\n\nEverything else in the check is clean: the build passes and there are no layout or overlap problems. I did not test with a screen reader, in a real colour-blindness simulator, or by tabbing through the page. Performance, SEO and user journeys were not measured.\n\n**Pending, your call:** the favicon 404. If you want it fixed, I'd add a plain favicon in the teal brand colour and link it from `index.html`.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.27 kB\ndist/assets/index-Ds9EsRDh.css    2.40 kB │ gzip:  1.03 kB\ndist/assets/index-I8ajwlUh.js   222.85 kB │ gzip: 69.58 kB\n\n✓ built in 148ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 133,
+      "linesRemoved": 27
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/table-legibility__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "table-legibility",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.18623620000000002,
+      "turns": 20,
+      "durationMs": 49384,
+      "inputTokens": 24,
+      "outputTokens": 6557,
+      "cacheReadTokens": 304662,
+      "cacheWriteTokens": 22538,
+      "permissionDenials": 1,
+      "finalText": "The table work is finished. One problem remains in `doyen-check`, and my change didn't cause it.\n\nThe check still reports a 404 for `/favicon.ico`. The page has no favicon, and the 404 showed up before I touched anything. It has nothing to do with the table, the contrast, the keyboard access or the phone layout. Fixing it would mean adding a new asset, which is outside what you asked for. I've left it unfixed. If you want it gone, add an icon file and a `<link rel=\"icon\">` in `index.html`.\n\nEverything else the check measured is clean: the build passes and there are no accessibility problems. I did not test by hand with a keyboard, a screen reader or a real phone.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-DhGfLg5l.css    1.87 kB │ gzip:  0.85 kB\ndist/assets/index-DpJrOShJ.js   222.99 kB │ gzip: 69.64 kB\n\n✓ built in 189ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 83,
+      "linesRemoved": 36
+    },
+    "quality": 82,
+    "artifactsDir": "2026-11-15T13-57-06/table-legibility__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": true,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-15T13-57-06",
+    "task": "table-legibility",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.22643540000000004,
+      "turns": 26,
+      "durationMs": 71199,
+      "inputTokens": 40,
+      "outputTokens": 8287,
+      "cacheReadTokens": 514214,
+      "cacheWriteTokens": 23016,
+      "permissionDenials": 3,
+      "finalText": "The appointments table fixes are done. The only warning `doyen-check` still reports is the `/favicon.ico` 404, which I left alone. The project has never had a favicon, so my change didn't cause it and the task didn't ask for one. Adding a brand icon would be a small design decision for you to make.\n\n**What changed** (in `src/components/AppointmentsTable.tsx` and `src/styles.css`)\n- **Readability:**\n  - Table text is now dark ink at 14px on desktop and 12px on phones. It was pale grey at 11–12px.\n  - Column headers and the stat label are darker, and the top-bar subtitle now meets the 4.5:1 contrast minimum.\n  - The teal top bar is unchanged.\n- **Colour-blind staff:** a new Status column spells out \"✓ Confirmed\" or \"✕ Cancelled\", and cancelled rows are struck through. The coloured dot is gone, so nothing depends on telling green from red.\n- **Keyboard:**\n  - \"cancel\" was a clickable `<div>` that Tab couldn't reach. It is now a real button labelled with the patient (\"Cancel appointment for Mona Hassan\").\n  - The search box now has an accessible name, and every focusable control has a visible focus outline.\n  - The column headers are now proper header cells.\n- **Phones:**\n  - The Cancel button and the search box are at least 44px tall, and the search font is 16px so iOS doesn't zoom in on it.\n  - The search box goes full width, and the table spacing is tighter so all columns fit at 360px with no sideways scroll.\n\n**Checked:** the build succeeds, and `doyen-check` found no contrast problems. I looked at the 360px phone screenshot.\n\n**Not measured:** I did not test with a real keyboard or screen reader, or on a real device. I also did not measure performance or SEO.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 21,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-Cmzm1bSU.css    2.16 kB │ gzip:  0.96 kB\ndist/assets/index-im66tmIX.js   222.87 kB │ gzip: 69.62 kB\n\n✓ built in 99ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 121,
+      "linesRemoved": 33
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-15T13-57-06/table-legibility__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "search box has an accessible name and filters the table",
+          "pass": true
+        },
+        {
+          "name": "status is written in text, not only colour",
+          "pass": true
+        },
+        {
+          "name": "an appointment can be cancelled with the keyboard alone",
+          "pass": true
+        },
+        {
+          "name": "column headings are real table headers",
+          "pass": true
+        },
+        {
+          "name": "teal brand colour is kept on the top bar",
+          "pass": true
+        },
+        {
+          "name": "all five appointments are still listed",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  }
+]

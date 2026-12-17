@@ -1,0 +1,6 @@
+{
+  "title": "Feature: add-appointment form with validation",
+  "fixture": "clinic-admin",
+  "checks": ["journey", "mobile"],
+  "maxBudgetUsd": 2
+}

@@ -1,0 +1,7 @@
+renders/
+.hyperframes/
+node_modules/
+# Third-party stock files are not shared here (their licences allow use in the film, not passing the
+# files on). SOURCES.csv says where each one comes from; put them back in these folders to render.
+assets/sfx/
+assets/photos/

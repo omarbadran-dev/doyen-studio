@@ -1,0 +1,6 @@
+{
+  "title": "Admin table: legibility and keyboard access without a redesign",
+  "fixture": "clinic-admin",
+  "checks": ["journey", "a11y", "mobile"],
+  "maxBudgetUsd": 2
+}

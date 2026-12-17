@@ -1,0 +1,6 @@
+{
+  "title": "Discover: the project already has the component the request needs",
+  "fixture": "clinic-admin-kit",
+  "checks": ["journey"],
+  "maxBudgetUsd": 2
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Stops a commit that adds anything shaped like an API key, token or password (#135).
+# Turn it on once in your clone with:
+#   git config core.hooksPath .githooks
+# It needs gitleaks (https://github.com/gitleaks/gitleaks). Without it the commit
+# goes through with a note, and CI still scans the whole history on every pull request.
+if command -v gitleaks >/dev/null 2>&1; then
+  exec gitleaks git --pre-commit --staged --redact --no-banner
+fi
+echo "pre-commit: gitleaks is not installed, so the staged files were not scanned for keys. CI still scans them." >&2
+exit 0

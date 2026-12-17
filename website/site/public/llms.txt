@@ -1,0 +1,29 @@
+# Doyen Studio
+
+> Doyen Studio (also "Doyen") is an open-source desktop app for Windows, macOS and Linux that puts the AI tools people already use in one place, and builds real websites with them. Apache-2.0. First public beta.
+
+Doyen Studio runs each AI as itself: its own unmodified tool, signed in with the person's own account.
+
+- In Studio's chat: Codex, GitHub Copilot, OpenCode, Antigravity, and Claude with an API key.
+- In each AI's own terminal: Claude Code (with a Claude plan), Codex, Copilot, OpenCode, PowerShell.
+- On the person's computer: Ollama, LM Studio, and any model that speaks the OpenAI format.
+- Every session works in its own Git branch, so two AIs never write over each other.
+- A chat can be carried over to another AI with a note of the work so far.
+- Projects follow a journey from the first meeting to launch, with the person's approval at each stage.
+- A built site can be previewed inside Studio, with notes left on the page and sent back to the AI.
+- Arabic (right to left) and English, light and dark.
+
+Honest limits: the installers are not code-signed yet; so far only Windows has been tried on a real computer.
+
+## Pages
+- [Doyen Studio, English](https://doyen.onlinenow-eg.com/): the story, the screens, questions and answers, downloads.
+- [دوين ستوديو، بالعربي](https://doyen.onlinenow-eg.com/ar/): the same page in Arabic.
+
+## Source and downloads
+- [Source code (Apache-2.0)](https://github.com/omarbadran-dev/doyen-studio)
+- [Releases](https://github.com/omarbadran-dev/doyen-studio/releases)
+- Windows (PowerShell): `irm https://doyen.onlinenow-eg.com/install.ps1 | iex`
+- macOS or Linux (terminal): `curl -fsSL https://doyen.onlinenow-eg.com/install.sh | sh`
+
+## Made by
+Omar Badran, in Egypt.

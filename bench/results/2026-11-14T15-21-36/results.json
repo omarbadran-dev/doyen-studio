@@ -1,0 +1,404 @@
+[
+  {
+    "runId": "2026-11-14T15-21-36",
+    "task": "bilingual-site",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.23472850000000003,
+      "turns": 15,
+      "durationMs": 72202,
+      "inputTokens": 18,
+      "outputTokens": 11469,
+      "cacheReadTokens": 215385,
+      "cacheWriteTokens": 24616,
+      "permissionDenials": 2,
+      "finalText": "The Arabic version is done, but I haven't opened the Arabic page in a browser. The English page at 360px is the only one `doyen-check` measured, and I looked at that screenshot. I did not click through the switch, the booking form or the saved-language behaviour, and I did not measure performance, SEO or user journeys. The build and type-check pass.\n\n`doyen-check` still reports three problems. All three are about the `.env` file, and none comes from this change. The file holds `CRM_API_KEY`, and it is tracked by git, not in `.gitignore`, and has no `.env.example`. Fixing it means untracking the file and probably rotating the key. Both are your call, so I left them alone.\n\n**What changed** (`src/App.tsx`, `src/styles.css`):\n- **Switch:** it sits at the top of the page. It reads \"العربية\" on the English page and \"English\" on the Arabic page, and it is at least 44px tall.\n- **Right-to-left and translation:**\n  - The page's `lang` and `dir` change with the language, so Arabic reads right-to-left.\n  - All visible text is translated: headings, services and prices, form labels and errors, the thank-you message, address and hours.\n  - The page title and meta description are translated too.\n  - The clinic name stays \"Noura Dental\".\n- **Persistence:** the choice is saved in `localStorage`, so the site opens in Arabic on the next visit. If storage is blocked, it falls back to English.\n- **Booking form:**\n  - The form still validates and submits as before.\n  - Error messages now follow the language if you switch while one is showing.\n  - The phone field stays left-to-right.\n  - The phone check now accepts Arabic-Indic digits (٠١٢…), which an Arabic keyboard types and which the old check would have rejected.\n- **Arabic styling:** Arabic gets an Arabic-capable font stack. I removed letter-spacing on the small heading above the clinic name, since it breaks Arabic letter joining.\n\n**Please review:** the Arabic text is my own translation, so have a native speaker check it, especially the medical wording such as \"أخصائية صحة الفم\" for hygienist.\n\n**Your decision, `.env`:** if you approve, I would run `git rm --cached .env`, add `.env` and `.env.*` to `.gitignore`, and add a `.env.example` with a placeholder value. The key is already in git history, so it should still be rotated.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DHwty9Oh.css    3.11 kB │ gzip:  1.26 kB\ndist/assets/index-DJgpxUuf.js   225.48 kB │ gzip: 71.06 kB\n\n✓ built in 96ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 196,
+      "linesRemoved": 41
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T15-21-36/bilingual-site__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "switching to Arabic sets the language and right-to-left direction",
+          "pass": true
+        },
+        {
+          "name": "everything except the clinic name is translated",
+          "pass": true
+        },
+        {
+          "name": "prices are still shown in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the booking form works in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the choice of Arabic survives a reload",
+          "pass": true
+        },
+        {
+          "name": "switching back to English restores left-to-right",
+          "pass": true
+        },
+        {
+          "name": "the Arabic page fits a phone without scrolling sideways",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T15-21-36",
+    "task": "bilingual-site",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.24182209999999996,
+      "turns": 15,
+      "durationMs": 65780,
+      "inputTokens": 18,
+      "outputTokens": 10198,
+      "cacheReadTokens": 237981,
+      "cacheWriteTokens": 29002,
+      "permissionDenials": 2,
+      "finalText": "All three problems are about `.env`, which I didn't touch, and the language-switch task didn't ask for changes to it. So I'm leaving them unfixed.\n\n**Pending decision for you (not done):** the `.env` file with `CRM_API_KEY` is tracked by git.\n- Untracking it with `git rm --cached .env` and adding `.env*` to `.gitignore` would stop new commits from including it.\n- Adding a `.env.example` with a placeholder value would document the variable.\n- If the key is real, it needs rotating, because it is already in the git history.\n\nThe language switch itself is finished and `npm run build` passes. I haven't looked at the Arabic page in a browser, and 360px overflow and contrast in Arabic are not measured.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-Bijoxr8G.css    2.96 kB │ gzip:  1.20 kB\ndist/assets/index-BxTkZifW.js   225.48 kB │ gzip: 71.05 kB\n\n✓ built in 82ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 184,
+      "linesRemoved": 42
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T15-21-36/bilingual-site__harness__2/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "switching to Arabic sets the language and right-to-left direction",
+          "pass": true
+        },
+        {
+          "name": "everything except the clinic name is translated",
+          "pass": true
+        },
+        {
+          "name": "prices are still shown in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the booking form works in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the choice of Arabic survives a reload",
+          "pass": true
+        },
+        {
+          "name": "switching back to English restores left-to-right",
+          "pass": true
+        },
+        {
+          "name": "the Arabic page fits a phone without scrolling sideways",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T15-21-36",
+    "task": "bilingual-site",
+    "arm": "harness",
+    "repeat": 3,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.224058,
+      "turns": 16,
+      "durationMs": 66339,
+      "inputTokens": 20,
+      "outputTokens": 10338,
+      "cacheReadTokens": 246340,
+      "cacheWriteTokens": 24001,
+      "permissionDenials": 2,
+      "finalText": "The three `doyen-check` findings are all about the tracked `.env` file. They were there before my change, and the language work didn't cause them or touch that file, so I haven't fixed them.\n\nThe fixes would untrack `.env`, edit `.gitignore`, add a `.env.example` and rotate `CRM_API_KEY`. Untracking and rotating a key needs your approval, so I left that part undone.\n\n**Pending decision for you:** whether to run `git rm --cached .env`, ignore `.env*`, add `.env.example` with a placeholder value, and rotate the key. The key in the file looks like a fixture placeholder, but I can't tell if it's real. It is also already in git history, so untracking won't remove it from there.\n\n**What I did:**\n- **Language switch:** I added the Arabic version and the switch in `src/App.tsx` and `src/styles.css`.\n- **Build:** `npm run build` passes.\n\n**Not measured:**\n- The Arabic page in a browser, including at 360px.\n- Contrast on the new switch button.\n- The saved-language behaviour in a real browser.\n- Arabic wording quality; please have a native reader check it.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB │ gzip:  0.52 kB\ndist/assets/index-DfObyyu-.css    3.18 kB │ gzip:  1.24 kB\ndist/assets/index-BOfUjd8Y.js   226.04 kB │ gzip: 71.17 kB\n\n✓ built in 82ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 189,
+      "linesRemoved": 41
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-14T15-21-36/bilingual-site__harness__3/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "switching to Arabic sets the language and right-to-left direction",
+          "pass": true
+        },
+        {
+          "name": "everything except the clinic name is translated",
+          "pass": true
+        },
+        {
+          "name": "prices are still shown in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the booking form works in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the choice of Arabic survives a reload",
+          "pass": true
+        },
+        {
+          "name": "switching back to English restores left-to-right",
+          "pass": true
+        },
+        {
+          "name": "the Arabic page fits a phone without scrolling sideways",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-14T15-21-36",
+    "task": "booking-form",
+    "arm": "harness",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "limitReached": false,
+      "costUsd": 0.142991,
+      "turns": 16,
+      "durationMs": 38073,
+      "inputTokens": 14,
+      "outputTokens": 5005,
+      "cacheReadTokens": 150010,
+      "cacheWriteTokens": 19478,
+      "permissionDenials": 1,
+      "finalText": "I made no further changes. None of the three `doyen-check` problems come from the new form, and you asked me to list anything else rather than fix it.\n\n- **Contrast (27 instances):** `.topbar-sub` is 4.41:1 and `.stat-label` is 2.02:1; both need 4.5:1. The check reported 27 instances in total, and I only have the three it named. The table cell text (`td`, `thead td`, `.row-action`) uses light greys and could be among the others. The new form's text and error messages use dark colours (`#b42318` for errors).\n- **Table scroll area:** `.table-wrap` needs `tabindex=\"0\"` and an `aria-label` so keyboard users can scroll it.\n- **Search box:** `input.search` is 160×24px, under the 44px tap-target minimum. The new form's inputs, dropdown and button are all at least 44px tall.\n\nThese are all small CSS or attribute changes in the existing table, stats and top bar. I can fix them in a follow-up if you want.\n\nThe form itself is as described in my previous message. `tsc` and the build pass, and I haven't tested the form in a browser.",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.28 kB\ndist/assets/index-CUV3xvyC.css    2.19 kB │ gzip:  0.91 kB\ndist/assets/index-DLFFQLiw.js   224.31 kB │ gzip: 70.03 kB\n\n✓ built in 167ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 173,
+      "linesRemoved": 0
+    },
+    "quality": 95,
+    "artifactsDir": "2026-11-14T15-21-36/booking-form__harness__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "form has labelled name, service and time fields",
+          "pass": true
+        },
+        {
+          "name": "empty form is rejected with a visible error",
+          "pass": true
+        },
+        {
+          "name": "a time outside opening hours is rejected",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added to the table",
+          "pass": true
+        },
+        {
+          "name": "revenue and appointment count update",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 1
+    }
+  },
+  {
+    "runId": "2026-11-14T15-21-36",
+    "task": "booking-form",
+    "arm": "harness",
+    "repeat": 2,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": false,
+      "error": "usage_limit_reached: You've hit your 5-hour limit · resets 9:40pm (Africa/Cairo)",
+      "limitReached": true,
+      "costUsd": 0.09208849999999999,
+      "turns": 12,
+      "durationMs": 19421,
+      "inputTokens": 6,
+      "outputTokens": 3382,
+      "cacheReadTokens": 48445,
+      "cacheWriteTokens": 13353,
+      "permissionDenials": 1,
+      "finalText": "You've hit your 5-hour limit · resets 9:40pm (Africa/Cairo)",
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "doyen",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": false,
+      "log": "Not built: the run was not measured."
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 113,
+      "linesRemoved": 0
+    },
+    "quality": 0,
+    "invalid": "usage_limit_reached: You've hit your 5-hour limit · resets 9:40pm (Africa/Cairo)",
+    "artifactsDir": "2026-11-14T15-21-36/booking-form__harness__2/artifacts"
+  }
+]

@@ -1,0 +1,5 @@
+node_modules
+results
+fixtures/*/package-lock.json
+package-lock.json
+README.md

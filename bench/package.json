@@ -1,0 +1,32 @@
+{
+  "name": "doyen-bench",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Benchmark that measures coding-agent output on real web tasks, with and without the harness.",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "bench": "node src/cli.ts",
+    "browsers": "playwright install chromium",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && cd .. && bench/node_modules/.bin/eslint -c bench/eslint.config.js --ignore-pattern 'plugin/vendor/**' plugin",
+    "format": "prettier --write . ../plugin/check ../plugin/hooks ../plugin/cli ../plugin/console",
+    "format:check": "prettier --check . ../plugin/check ../plugin/hooks ../plugin/cli ../plugin/console",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.14.0",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.65.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  }
+}

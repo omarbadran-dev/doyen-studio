@@ -1,0 +1,6 @@
+{
+  "title": "Add Arabic (right-to-left) to an existing English site",
+  "fixture": "clinic-site",
+  "checks": ["journey", "a11y", "mobile"],
+  "maxBudgetUsd": 3
+}

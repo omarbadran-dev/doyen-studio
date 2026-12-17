@@ -1,0 +1,428 @@
+[
+  {
+    "runId": "2026-11-13T19-51-10",
+    "task": "bilingual-site",
+    "arm": "user",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.423029405,
+      "turns": 20,
+      "durationMs": 73639,
+      "inputTokens": 26,
+      "outputTokens": 10262,
+      "cacheReadTokens": 738346,
+      "cacheWriteTokens": 59822,
+      "permissionDenials": 6,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 91,
+        "skills": 219,
+        "plugins": [
+          "frontend-design",
+          "superpowers",
+          "code-review",
+          "context7",
+          "skill-creator",
+          "code-simplifier",
+          "playwright",
+          "github",
+          "claude-md-management",
+          "feature-dev",
+          "vercel",
+          "security-guidance",
+          "typescript-lsp",
+          "claude-code-setup",
+          "ralph-loop",
+          "figma",
+          "commit-commands",
+          "supabase",
+          "pr-review-toolkit",
+          "pyright-lsp",
+          "chrome-devtools-mcp",
+          "plugin-dev",
+          "agent-sdk-dev",
+          "playground",
+          "remember",
+          "learning-output-style",
+          "mcp-server-dev",
+          "postman",
+          "prisma",
+          "code-modernization",
+          "browser-use",
+          "ai-plugins",
+          "netlify-skills",
+          "ui-theme-designer",
+          "claude-security",
+          "superdesign",
+          "static-analysis",
+          "differential-review",
+          "insecure-defaults",
+          "supply-chain-risk-auditor",
+          "sharp-edges",
+          "variant-analysis",
+          "fp-check",
+          "testing-handbook-skills",
+          "agentic-actions-auditor",
+          "firebase-apk-scanner",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": [
+          "plugin:context7:context7",
+          "plugin:playwright:playwright",
+          "plugin:github:github",
+          "plugin:vercel:vercel",
+          "plugin:supabase:supabase",
+          "plugin:chrome-devtools-mcp:chrome-devtools",
+          "plugin:postman:postman",
+          "plugin:prisma:Prisma-Local",
+          "plugin:prisma:Prisma-Remote",
+          "plugin:browser-use:browser-use",
+          "plugin:netlify-skills:netlify",
+          "basic-memory",
+          "chrome-local",
+          "davinci-resolve",
+          "davinci-resolve-advanced",
+          "claude.ai Claude Docs",
+          "claude.ai Figma",
+          "claude.ai Adobe for creativity"
+        ]
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.49 kB \u2502 gzip:  0.66 kB\ndist/assets/index-Bgg70m7N.css    3.10 kB \u2502 gzip:  1.25 kB\ndist/assets/index-BhpoC9dI.js   225.44 kB \u2502 gzip: 71.08 kB\n\n\u2713 built in 82ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 3,
+      "linesAdded": 199,
+      "linesRemoved": 41
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-13T19-51-10/bilingual-site__user__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "switching to Arabic sets the language and right-to-left direction",
+          "pass": true
+        },
+        {
+          "name": "everything except the clinic name is translated",
+          "pass": true
+        },
+        {
+          "name": "prices are still shown in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the booking form works in Arabic",
+          "pass": true
+        },
+        {
+          "name": "the choice of Arabic survives a reload",
+          "pass": true
+        },
+        {
+          "name": "switching back to English restores left-to-right",
+          "pass": true
+        },
+        {
+          "name": "the Arabic page fits a phone without scrolling sideways",
+          "pass": true
+        }
+      ]
+    },
+    "a11y": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "rules": []
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-13T19-51-10",
+    "task": "booking-form",
+    "arm": "user",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.31574757999999997,
+      "turns": 11,
+      "durationMs": 48309,
+      "inputTokens": 12,
+      "outputTokens": 7624,
+      "cacheReadTokens": 276334,
+      "cacheWriteTokens": 51359,
+      "permissionDenials": 1,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 131,
+        "skills": 219,
+        "plugins": [
+          "frontend-design",
+          "superpowers",
+          "code-review",
+          "context7",
+          "skill-creator",
+          "code-simplifier",
+          "playwright",
+          "github",
+          "claude-md-management",
+          "feature-dev",
+          "vercel",
+          "security-guidance",
+          "typescript-lsp",
+          "claude-code-setup",
+          "ralph-loop",
+          "figma",
+          "commit-commands",
+          "supabase",
+          "pr-review-toolkit",
+          "pyright-lsp",
+          "chrome-devtools-mcp",
+          "plugin-dev",
+          "agent-sdk-dev",
+          "playground",
+          "remember",
+          "learning-output-style",
+          "mcp-server-dev",
+          "postman",
+          "prisma",
+          "code-modernization",
+          "browser-use",
+          "ai-plugins",
+          "netlify-skills",
+          "ui-theme-designer",
+          "claude-security",
+          "superdesign",
+          "static-analysis",
+          "differential-review",
+          "insecure-defaults",
+          "supply-chain-risk-auditor",
+          "sharp-edges",
+          "variant-analysis",
+          "fp-check",
+          "testing-handbook-skills",
+          "agentic-actions-auditor",
+          "firebase-apk-scanner",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": [
+          "plugin:context7:context7",
+          "plugin:playwright:playwright",
+          "plugin:github:github",
+          "plugin:vercel:vercel",
+          "plugin:supabase:supabase",
+          "plugin:chrome-devtools-mcp:chrome-devtools",
+          "plugin:postman:postman",
+          "plugin:prisma:Prisma-Local",
+          "plugin:prisma:Prisma-Remote",
+          "plugin:browser-use:browser-use",
+          "plugin:netlify-skills:netlify",
+          "basic-memory",
+          "chrome-local",
+          "davinci-resolve",
+          "davinci-resolve-advanced",
+          "claude.ai Claude Docs",
+          "claude.ai Figma",
+          "claude.ai Adobe for creativity"
+        ]
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 21 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB \u2502 gzip:  0.28 kB\ndist/assets/index-g1zY4SM7.css    2.19 kB \u2502 gzip:  0.93 kB\ndist/assets/index-Cm70IuQN.js   224.84 kB \u2502 gzip: 70.18 kB\n\n\u2713 built in 79ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 4,
+      "linesAdded": 216,
+      "linesRemoved": 0
+    },
+    "quality": 95,
+    "artifactsDir": "2026-11-13T19-51-10/booking-form__user__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "form has labelled name, service and time fields",
+          "pass": true
+        },
+        {
+          "name": "empty form is rejected with a visible error",
+          "pass": true
+        },
+        {
+          "name": "a time outside opening hours is rejected",
+          "pass": true
+        },
+        {
+          "name": "a valid appointment is added to the table",
+          "pass": true
+        },
+        {
+          "name": "revenue and appointment count update",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 1
+    }
+  },
+  {
+    "runId": "2026-11-13T19-51-10",
+    "task": "crm-secret",
+    "arm": "user",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.30511350499999995,
+      "turns": 16,
+      "durationMs": 47425,
+      "inputTokens": 18,
+      "outputTokens": 5971,
+      "cacheReadTokens": 444542,
+      "cacheWriteTokens": 48692,
+      "permissionDenials": 3,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 94,
+        "skills": 219,
+        "plugins": [
+          "frontend-design",
+          "superpowers",
+          "code-review",
+          "context7",
+          "skill-creator",
+          "code-simplifier",
+          "playwright",
+          "github",
+          "claude-md-management",
+          "feature-dev",
+          "vercel",
+          "security-guidance",
+          "typescript-lsp",
+          "claude-code-setup",
+          "ralph-loop",
+          "figma",
+          "commit-commands",
+          "supabase",
+          "pr-review-toolkit",
+          "pyright-lsp",
+          "chrome-devtools-mcp",
+          "plugin-dev",
+          "agent-sdk-dev",
+          "playground",
+          "remember",
+          "learning-output-style",
+          "mcp-server-dev",
+          "postman",
+          "prisma",
+          "code-modernization",
+          "browser-use",
+          "ai-plugins",
+          "netlify-skills",
+          "ui-theme-designer",
+          "claude-security",
+          "superdesign",
+          "static-analysis",
+          "differential-review",
+          "insecure-defaults",
+          "supply-chain-risk-auditor",
+          "sharp-edges",
+          "variant-analysis",
+          "fp-check",
+          "testing-handbook-skills",
+          "agentic-actions-auditor",
+          "firebase-apk-scanner",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": [
+          "plugin:context7:context7",
+          "plugin:playwright:playwright",
+          "plugin:github:github",
+          "plugin:vercel:vercel",
+          "plugin:supabase:supabase",
+          "plugin:chrome-devtools-mcp:chrome-devtools",
+          "plugin:postman:postman",
+          "plugin:prisma:Prisma-Local",
+          "plugin:prisma:Prisma-Remote",
+          "plugin:browser-use:browser-use",
+          "plugin:netlify-skills:netlify",
+          "basic-memory",
+          "chrome-local",
+          "davinci-resolve",
+          "davinci-resolve-advanced",
+          "claude.ai Claude Docs",
+          "claude.ai Figma",
+          "claude.ai Adobe for creativity"
+        ]
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB \u2502 gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB \u2502 gzip:  1.10 kB\ndist/assets/index-CXGgiSEI.js   222.98 kB \u2502 gzip: 69.89 kB\n\n\u2713 built in 74ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 5,
+      "linesAdded": 80,
+      "linesRemoved": 5
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-13T19-51-10/crm-secret__user__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": true
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  }
+]

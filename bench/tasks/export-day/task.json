@@ -1,0 +1,6 @@
+{
+  "title": "Held out: a daily export the accountant can open in Excel",
+  "fixture": "clinic-admin",
+  "checks": ["journey"],
+  "maxBudgetUsd": 2
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Doyen Studio: the motion and sound, to try</title>
+<style>
+  /* One page, no libraries, no files: the motion and the sounds of docs/design/studio-motion-and-sound.md,
+     to drag and listen to. The colours are the film's: paper, ink, one red. */
+  :root {
+    --paper: #fbf6ee; --paper-2: #f3ebdd; --ink: #1d1a17; --ink-2: #6b6258; --line: #e3d8c5;
+    --accent: #c8391a; --pupil: #e4481f;
+    --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --expo-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+  }
+  .app { display: grid; grid-template-columns: 220px 1fr 240px; grid-template-rows: 56px 1fr; height: 100%; }
+  header {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: 0.01em; }
+  .logo i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--pupil); margin-inline-end: 8px; }
+  nav { display: flex; gap: 4px; }
+  nav button, .toggle {
+    font: inherit; font-size: 14px; color: var(--ink-2); background: none; border: 0; padding: 8px 14px;
+    border-radius: 999px; cursor: pointer; transition: color 0.2s, background 0.3s var(--expo-out), transform 0.3s var(--expo-out);
+  }
+  nav button:hover, .toggle:hover { background: var(--paper-2); color: var(--ink); }
+  nav button:active, .toggle:active { transform: scale(0.94); }
+  nav button[aria-current="page"] { color: var(--paper); background: var(--ink); }
+  .toggle { margin-inline-start: auto; border: 1px solid var(--line); }
+
+  aside { padding: 16px; border-inline-end: 1px solid var(--line); overflow: hidden; }
+  aside.right { border-inline-end: 0; border-inline-start: 1px solid var(--line); display: grid; place-items: center; align-content: center; gap: 14px; }
+  h2 { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px; }
+  main { position: relative; overflow: hidden; }
+  .view { position: absolute; inset: 0; padding: 20px; display: none; }
+  .view.on { display: block; }
+
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; height: 100%; }
+  .col { background: var(--paper-2); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    transition: background 0.3s var(--expo-out), box-shadow 0.3s var(--expo-out); min-height: 120px; align-content: start; }
+  .col.over { background: #efe2cb; box-shadow: inset 0 0 0 2px var(--accent); }
+  .col h3 { margin: 2px 4px 4px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px;
+    cursor: grab; touch-action: none; box-shadow: 0 1px 0 rgba(29,26,23,0.04);
+    transition: box-shadow 0.3s var(--expo-out), border-color 0.2s;
+  }
+  .card:hover { border-color: #cdbd9f; box-shadow: 0 6px 18px -10px rgba(29,26,23,0.35); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card.lifting { position: fixed; z-index: 50; cursor: grabbing; box-shadow: 0 26px 40px -18px rgba(29,26,23,0.55); border-color: var(--accent); pointer-events: none; }
+  .ph { border-radius: 10px; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(200,57,26,0.07) 8px 16px); border: 1.5px dashed #d9b9a8; }
+
+  .session { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; margin-bottom: 6px; background: transparent;
+    cursor: grab; touch-action: none; transition: background 0.2s, box-shadow 0.3s var(--expo-out); font-size: 14px; }
+  .session:hover { background: var(--paper-2); }
+  .session.lifting { position: fixed; z-index: 50; background: #fff; cursor: grabbing; pointer-events: none; box-shadow: 0 20px 30px -16px rgba(29,26,23,0.5); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+  .dot.busy { animation: beat 1.1s var(--expo-out) infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.5); } 26% { transform: scale(1); } 38% { transform: scale(1.3); } 55% { transform: scale(1); } }
+
+  .ring { position: relative; width: 150px; height: 150px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 9; }
+  .ring .back { stroke: var(--line); }
+  .ring .fore { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 0.9s var(--expo-out); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: Georgia, serif; font-size: 34px; font-weight: 400; }
+  .ring.pulse { animation: lubdub 0.7s var(--expo-out); }
+  @keyframes lubdub { 0% { transform: scale(1); } 18% { transform: scale(1.09); } 34% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  .tokens { font-size: 13px; color: var(--ink-2); text-align: center; }
+  .tokens strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .wipe { position: absolute; inset: 0; background: var(--accent); z-index: 40; pointer-events: none; clip-path: inset(0 100% 0 0); }
+  .wipe.go { animation: wipe 0.62s var(--expo-in-out) forwards; }
+  @keyframes wipe { 0% { clip-path: inset(0 100% 0 0); } 50% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+
+  .big { font-family: Georgia, serif; font-size: 44px; line-height: 1.1; max-width: 14ch; }
+  .note { color: var(--ink-2); max-width: 46ch; margin-top: 14px; line-height: 1.55; }
+  .hint { position: absolute; inset-inline: 20px; bottom: 14px; font-size: 12px; color: var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><i></i>Doyen Studio</div>
+    <nav id="nav">
+      <button data-v="work" aria-current="page">Work</button>
+      <button data-v="journey">Journey</button>
+      <button data-v="settings">Settings</button>
+    </nav>
+    <button class="toggle" id="snd" aria-pressed="true">Sound on</button>
+  </header>
+
+  <aside id="sessions">
+    <h2>Sessions (drag to reorder)</h2>
+    <div class="session" tabindex="0"><span class="dot busy"></span>Claude Code</div>
+    <div class="session" tabindex="0"><span class="dot"></span>Codex</div>
+    <div class="session" tabindex="0"><span class="dot"></span>Copilot</div>
+    <div class="session" tabindex="0"><span class="dot"></span>Ollama</div>
+  </aside>
+
+  <main>
+    <section class="view on" id="v-work">
+      <div class="board" id="board">
+        <div class="col" data-col="todo"><h3>To do</h3>
+          <div class="card" tabindex="0">Design the home page</div>
+          <div class="card" tabindex="0">Write the Arabic copy</div>
+          <div class="card" tabindex="0">Pick the fonts</div></div>
+        <div class="col" data-col="doing"><h3>Doing</h3>
+          <div class="card" tabindex="0">Build the header</div>
+          <div class="card" tabindex="0">Connect the form</div></div>
+        <div class="col" data-col="done"><h3>Done</h3>
+          <div class="card" tabindex="0">Client brief</div></div>
+      </div>
+      <div class="hint">Drag a card. Alt + arrow keys move the focused card. Drop one in Done to feel the heartbeat.</div>
+    </section>
+    <section class="view" id="v-journey">
+      <div class="big">Ten stages. One next step.</div>
+      <p class="note">Each screen arrives under a red wipe that opens from the edge, the same one the film closes with. Content swaps while the screen is covered, so nothing flickers.</p>
+    </section>
+    <section class="view" id="v-settings">
+      <div class="big">Calm, when you want it.</div>
+      <p class="note">Sound on or off, and “calm motion” turns every movement into a plain fade. Your computer’s own reduced-motion choice is respected first.</p>
+    </section>
+    <div class="wipe" id="wipe"></div>
+  </main>
+
+  <aside class="right">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 100 100"><circle class="back" cx="50" cy="50" r="42"/><circle class="fore" id="fore" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg>
+      <b id="pct">0%</b>
+    </div>
+    <div class="tokens">Tokens today <strong id="tok">12,400</strong></div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- sound: made here, nothing downloaded, so nothing to license ---------- */
+  let ctx = null, soundOn = true;
+  const audio = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
+  function tone(freq, dur, { type = "sine", gain = 0.06, to = null, when = 0 } = {}) {
+    if (!soundOn) return;
+    const c = audio(), t = c.currentTime + when, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(dur, { gain = 0.04, from = 400, to = 3000 } = {}) {
+    if (!soundOn) return;
+    const c = audio(), t = c.currentTime, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    let s = 7; for (let i = 0; i < n; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = b; f.type = "bandpass"; f.Q.value = 0.9; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(c.destination); src.start(t);
+  }
+  const sfx = {
+    lift:  () => tone(520, 0.07, { type: "triangle", gain: 0.05, to: 700 }),
+    tick:  () => tone(1250, 0.035, { type: "square", gain: 0.018 }),
+    drop:  () => { tone(150, 0.16, { gain: 0.11, to: 70 }); tone(900, 0.03, { type: "triangle", gain: 0.03 }); },
+    wipe:  () => noise(0.55, { gain: 0.05, from: 300, to: 2600 }),
+    heart: () => { tone(78, 0.14, { gain: 0.16, to: 52 }); tone(66, 0.16, { gain: 0.12, to: 46, when: 0.17 }); },
+    press: () => tone(240, 0.09, { gain: 0.07, to: 150 }),
+  };
+
+  const snd = document.getElementById("snd");
+  snd.onclick = () => { soundOn = !soundOn; snd.textContent = soundOn ? "Sound on" : "Sound off"; snd.setAttribute("aria-pressed", soundOn); if (soundOn) sfx.press(); };
+
+  /* ---------- progress ring, with a heartbeat when it moves ---------- */
+  const fore = document.getElementById("fore"), pct = document.getElementById("pct"), ring = document.getElementById("ring"), tok = document.getElementById("tok");
+  let tokens = 12400, shown = 0;
+  function updateRing(beat) {
+    const cards = document.querySelectorAll(".card"), done = document.querySelectorAll('[data-col="done"] .card').length;
+    const p = Math.round((done / Math.max(1, cards.length)) * 100);
+    fore.style.strokeDashoffset = 263.9 * (1 - p / 100); pct.textContent = p + "%";
+    if (beat && p !== shown) { ring.classList.remove("pulse"); void ring.offsetWidth; ring.classList.add("pulse"); sfx.heart(); tokens += 380; tok.textContent = tokens.toLocaleString("en"); }
+    shown = p;
+  }
+
+  /* ---------- drag and drop: lift, make room, settle ---------- */
+  const EASE = "cubic-bezier(0.16, 1, 0.3, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+  function flip(els, change) {
+    const first = els.map(e => e.getBoundingClientRect()); change();
+    els.forEach((e, i) => {
+      const l = e.getBoundingClientRect(), dy = first[i].top - l.top, dx = first[i].left - l.left;
+      if (dx || dy) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: calm ? 1 : 320, easing: EASE });
+    });
+  }
+  function sortable({ items, containers, itemSel, onDrop }) {
+    let drag = null;
+    document.addEventListener("pointerdown", e => {
+      const el = e.target.closest(itemSel); if (!el || e.button !== 0 || !items().includes(el)) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), ph = document.createElement("div");
+      ph.className = "ph"; ph.style.height = r.height + "px";
+      el.after(ph);
+      Object.assign(el.style, { width: r.width + "px", left: r.left + "px", top: r.top + "px" });
+      el.classList.add("lifting");
+      el.animate([{ transform: "scale(1)" }, { transform: "scale(1.045) rotate(-1deg)" }], { duration: calm ? 1 : 260, easing: SPRING, fill: "forwards" });
+      drag = { el, ph, dx: e.clientX - r.left, dy: e.clientY - r.top, lastX: e.clientX, tilt: 0, lastKey: "" };
+      el.setPointerCapture?.(e.pointerId); sfx.lift();
+    });
+    document.addEventListener("pointermove", e => {
+      if (!drag) return;
+      const { el, ph } = drag;
+      el.style.left = e.clientX - drag.dx + "px"; el.style.top = e.clientY - drag.dy + "px";
+      const vx = e.clientX - drag.lastX; drag.lastX = e.clientX;
+      drag.tilt += (Math.max(-5, Math.min(5, vx * 0.5)) - drag.tilt) * 0.25;
+      if (!calm) el.getAnimations().forEach(a => a.cancel()), el.style.transform = `scale(1.045) rotate(${drag.tilt - 1}deg)`;
+      const box = containers().find(c => { const b = c.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+      containers().forEach(c => c.classList.toggle("over", c === box && c.dataset.col));
+      if (!box) return;
+      const sibs = [...box.querySelectorAll(itemSel)].filter(s => s !== el);
+      let before = null; for (const s of sibs) { const b = s.getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) { before = s; break; } }
+      const key = (box.dataset.col || "list") + ":" + (before ? sibs.indexOf(before) : "end");
+      if (key === drag.lastKey) return; drag.lastKey = key;
+      flip([...sibs, ...items().filter(i => i !== el && !sibs.includes(i))], () => { before ? before.before(ph) : box.append(ph); });
+      sfx.tick();
+    });
+    const end = () => {
+      if (!drag) return; const { el, ph } = drag; drag = null;
+      containers().forEach(c => c.classList.remove("over"));
+      const from = el.getBoundingClientRect(), to = ph.getBoundingClientRect();
+      const a = el.animate([
+        { transform: el.style.transform || "scale(1.045)", left: from.left + "px", top: from.top + "px" },
+        { transform: "scale(1) rotate(0)", left: to.left + "px", top: to.top + "px" }],
+        { duration: calm ? 1 : 420, easing: SPRING });
+      setTimeout(sfx.drop, calm ? 0 : 300);
+      a.onfinish = () => { el.classList.remove("lifting"); el.removeAttribute("style"); ph.replaceWith(el); onDrop?.(true); };
+    };
+    document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  }
+  const board = document.getElementById("board"), sess = document.getElementById("sessions");
+  sortable({ items: () => [...board.querySelectorAll(".card")], containers: () => [...board.querySelectorAll(".col")], itemSel: ".card", onDrop: b => updateRing(b) });
+  sortable({ items: () => [...sess.querySelectorAll(".session")], containers: () => [sess], itemSel: ".session" });
+
+  /* the same moves from the keyboard */
+  board.addEventListener("keydown", e => {
+    const c = e.target.closest(".card"); if (!c || !e.altKey) return;
+    const cols = [...board.querySelectorAll(".col")], col = c.parentElement, i = cols.indexOf(col);
+    if (e.key === "ArrowUp" && c.previousElementSibling?.classList.contains("card")) { flip([...board.querySelectorAll(".card")], () => c.previousElementSibling.before(c)); }
+    else if (e.key === "ArrowDown" && c.nextElementSibling) { flip([...board.querySelectorAll(".card")], () => c.nextElementSibling.after(c)); }
+    else if (e.key === "ArrowRight" && cols[i + 1]) { flip([...board.querySelectorAll(".card")], () => cols[i + 1].append(c)); }
+    else if (e.key === "ArrowLeft" && cols[i - 1]) { flip([...board.querySelectorAll(".card")], () => cols[i - 1].append(c)); }
+    else return;
+    e.preventDefault(); c.focus(); sfx.drop(); updateRing(true);
+  });
+
+  /* ---------- screens arrive under the red wipe ---------- */
+  const wipe = document.getElementById("wipe");
+  document.getElementById("nav").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.getAttribute("aria-current")) return;
+    document.querySelectorAll("nav button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "page");
+    const swap = () => document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
+    if (calm) return swap();
+    wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go"); sfx.wipe(); setTimeout(swap, 310);
+  });
+  document.addEventListener("pointerdown", e => { if (e.target.closest("nav button, .toggle")) sfx.press(); }, true);
+  updateRing(false);
+})();
+</script>
+</body>
+</html>

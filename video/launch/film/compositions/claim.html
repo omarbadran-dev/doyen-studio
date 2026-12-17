@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #fbf6ee); }
+    #claim-wave { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; transform-origin: 960px 540px; }
+    .claim-eye { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d1a17; }
+    .claim-eye img { position: absolute; max-width: none; }
+    /* Full frame. Each painting is placed so its eyes sit on one line at y 300, 760 px apart, centred on x 960. */
+    #claim-vermeer-img { left: -1645px; top: -2498px; width: 6129px; height: 7248px; transform-origin: 2605px 2798px; }
+    #claim-rembrandt-img { left: -3224px; top: -2633px; width: 8000px; height: 10363px; transform-origin: 4184px 2933px; }
+    #claim-vangogh-img { left: -920px; top: -1797px; width: 4343px; height: 5490px; transform-origin: 1880px 2097px; }
+    /* The Fayum woman: her left iris (centre 1657, 1797, radius 97 in this layout) sits at (580, 300). */
+    #claim-fayum-art { position: absolute; left: -1077px; top: -1497px; width: 3800px; height: 5960px; transform-origin: 1657px 1797px; }
+    #claim-fayum-img { left: 0; top: 0; width: 3800px; height: 5960px; }
+    #claim-iris { position: absolute; left: 1560px; top: 1700px; width: 194px; height: 194px; border-radius: 50%; background: var(--color-pupil, #e4481f); opacity: 0; }
+    /* One word per painting, set like Ask. Build. Check. */
+    .claim-word { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font: 400 330px/1 "EB Garamond", serif; letter-spacing: -0.02em; color: #fbf6ee; text-shadow: 0 8px 70px rgba(20, 12, 6, 0.45); }
+  </style>
+  <div
+    id="root"
+    data-composition-id="claim"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"claim-w1","type":"string","label":"Word 1","default":"Every"},
+      {"id":"claim-w2","type":"string","label":"Word 2","default":"AI."},
+      {"id":"claim-w3","type":"string","label":"Word 3","default":"One"},
+      {"id":"claim-w4","type":"string","label":"Word 4","default":"studio."}
+    ]'
+  >
+    <!-- The burst (22.15): the montage rushes into the wave of dots. No words: a breath before the four stabs. -->
+    <video id="claim-wave" class="clip" src="assets/kit/wave.mp4" muted playsinline data-start="0" data-duration="1.65" data-media-start="1.71" data-playback-rate="0.6" data-track-index="0"></video>
+    <!-- "tit tit tit tit" (23.82, 24.21, 24.63, 25.07): four painted faces, one word each, hard cuts. -->
+    <div id="claim-vermeer" class="claim-eye clip" data-start="1.65" data-duration="0.4" data-track-index="0">
+      <img id="claim-vermeer-img" src="assets/art/Girl-with-a-Pearl-Earring.jpg" alt="Johannes Vermeer, Girl with a Pearl Earring" />
+      <div id="claim-w1" class="claim-word" data-var-text="claim-w1">Every</div>
+    </div>
+    <div id="claim-rembrandt" class="claim-eye clip" data-start="2.05" data-duration="0.42" data-track-index="0">
+      <img id="claim-rembrandt-img" src="assets/art/rembrandt-hi.jpg" alt="Rembrandt, Self-Portrait" />
+      <div id="claim-w2" class="claim-word" data-var-text="claim-w2">AI.</div>
+    </div>
+    <div id="claim-vangogh" class="claim-eye clip" data-start="2.47" data-duration="0.43" data-track-index="0">
+      <img id="claim-vangogh-img" src="assets/art/Vincent-van-Gogh---Self-Portrait---Google-Art-Project--454045-.jpg" alt="Vincent van Gogh, Self-Portrait" />
+      <div id="claim-w3" class="claim-word" data-var-text="claim-w3">One</div>
+    </div>
+    <div id="claim-fayum" class="claim-eye clip" data-start="2.9" data-duration="0.85" data-track-index="0">
+      <div id="claim-fayum-art">
+        <img id="claim-fayum-img" src="assets/art/Mummy-Portrait-of-a-Woman---Google-Art-Project.jpg" alt="Fayum mummy portrait of a woman, Roman Egypt" />
+        <div id="claim-iris"></div>
+      </div>
+      <div id="claim-w4" class="claim-word" data-var-text="claim-w4">studio.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // The wave lands out of the rush (1.35x -> 1) and answers the two hits after the burst (22.98, 23.43).
+      tl.fromTo("#claim-wave", { scale: 1.35 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+      tl.to("#claim-wave", { scale: 1.045, duration: 0.07, ease: "power2.out" }, 0.82);
+      tl.to("#claim-wave", { scale: 1.0, duration: 0.36, ease: "power3.out" }, 0.89);
+      tl.to("#claim-wave", { scale: 1.06, duration: 0.07, ease: "power2.out" }, 1.27);
+      tl.to("#claim-wave", { scale: 1.02, duration: 0.3, ease: "power3.out" }, 1.34);
+      // Each painting punches in on its stab, its word with it.
+      [["#claim-vermeer-img", "#claim-w1", 1.65, 0.4], ["#claim-rembrandt-img", "#claim-w2", 2.05, 0.42], ["#claim-vangogh-img", "#claim-w3", 2.47, 0.43]].forEach(([img, word, t, d]) => {
+        tl.fromTo(img, { scale: 1.1 }, { scale: 1.02, duration: d, ease: "expo.out" }, t);
+        tl.fromTo(word, { scale: 1.08 }, { scale: 1, duration: d, ease: "expo.out" }, t);
+      });
+      tl.fromTo("#claim-fayum-art", { scale: 1.1, x: 0, y: 0 }, { scale: 1, duration: 0.31, ease: "expo.out" }, 2.9);
+      tl.fromTo("#claim-w4", { scale: 1.08 }, { scale: 1, duration: 0.28, ease: "expo.out" }, 2.9);
+      // The last word goes; we dive into her eye until the iris sits exactly where Doyen's pupil will be:
+      // centre (985.2, 531.6), radius 240 (scale 240 / 97). The iris turns the pupil's red as we arrive.
+      // The dive lands on 3.715 (root 25.865), the last frame before the cut at 30 fps, so the cut is exact.
+      tl.to("#claim-w4", { opacity: 0, scale: 0.96, filter: "blur(10px)", duration: 0.14, ease: "power2.in" }, 3.19);
+      tl.to("#claim-fayum-art", { scale: 2.474, x: 405.2, y: 231.6, duration: 0.5, ease: "power3.in" }, 3.215);
+      // Doyen's pupil is born in hers: it opens from her pupil and fills the iris, settled on the last frame before the cut.
+      tl.set("#claim-iris", { scale: 0.2 }, 0);
+      tl.to("#claim-iris", { opacity: 1, duration: 0.05, ease: "none" }, 3.55);
+      tl.to("#claim-iris", { scale: 1, duration: 0.165, ease: "power2.out" }, 3.55);
+      window.__timelines["claim"] = tl;
+    })();
+  </script>
+</template>

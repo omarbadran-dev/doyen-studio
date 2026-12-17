@@ -1,0 +1,107 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Paper","default":"#fbf6ee"},
+    {"id":"color-wall","type":"color","label":"Gallery wall","default":"#efe5d6"},
+    {"id":"color-ink","type":"color","label":"Ink","default":"#1d1a17"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#c8391a"},
+    {"id":"color-pupil","type":"color","label":"Pupil","default":"#e4481f"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #fbf6ee;
+        --color-wall: #efe5d6;
+        --color-ink: #1d1a17;
+        --color-accent: #c8391a;
+        --color-pupil: #e4481f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--color-ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Doyen Studio launch film. The music cuts the picture: every scene starts on a
+      downbeat or a stab of the Figaro overture edit (see SPEC.md for the cue table).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.79" data-width="1920" data-height="1080">
+      <!-- Scenes, back to back on lane 1 -->
+      <div id="noise" data-composition-id="noise" data-composition-src="compositions/noise.html" data-start="0" data-duration="8.81" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="8.0" data-duration="2.76" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="gather" data-composition-id="gather" data-composition-src="compositions/gather.html" data-start="10.76" data-duration="1.55" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="verbs" data-composition-id="verbs" data-composition-src="compositions/verbs.html" data-start="12.31" data-duration="1.99" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="make" data-composition-id="make" data-composition-src="compositions/make.html" data-start="14.3" data-duration="5.48" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="parade" data-composition-id="parade" data-composition-src="compositions/parade.html" data-start="19.78" data-duration="2.37" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="claim" data-composition-id="claim" data-composition-src="compositions/claim.html" data-start="22.15" data-duration="3.75" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="25.9" data-duration="3.89" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- Music: Figaro overture edit (CC0 recording) -->
+      <audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="29.79" data-track-index="10" data-volume="1"></audio>
+
+      <!-- Sound effects: Mixkit (mp3) and our own synthesized ones (wav, tools/gen_sfx.py). Each transient lands one frame after its picture. -->
+      <audio id="sfx-win1" class="clip" src="assets/sfx/pop.mp3" data-start="0.14" data-duration="0.2" data-track-index="11" data-volume="0.1"></audio>
+      <audio id="sfx-win2" class="clip" src="assets/sfx/click-tone.mp3" data-start="0.92" data-duration="0.2" data-track-index="12" data-volume="0.08"></audio>
+      <audio id="sfx-win3" class="clip" src="assets/sfx/pop.mp3" data-start="1.7" data-duration="0.2" data-track-index="11" data-volume="0.11"></audio>
+      <audio id="sfx-win4" class="clip" src="assets/sfx/click-tone.mp3" data-start="2.47" data-duration="0.2" data-track-index="12" data-volume="0.08"></audio>
+      <audio id="sfx-win5" class="clip" src="assets/sfx/pop.mp3" data-start="2.86" data-duration="0.2" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="sfx-win6" class="clip" src="assets/sfx/click-tone.mp3" data-start="3.26" data-duration="0.2" data-track-index="12" data-volume="0.09"></audio>
+      <audio id="sfx-win7" class="clip" src="assets/sfx/pop.mp3" data-start="3.65" data-duration="0.2" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="sfx-chaos" class="clip" src="assets/sfx/typing.mp3" data-start="3.2" data-duration="2.3" data-track-index="13" data-volume="0.12" data-media-start="0.6" data-fade-in="0.3" data-fade-out="0.25"></audio>
+      <audio id="sfx-slam" class="clip" src="assets/sfx/impact-big.mp3" data-start="4.07" data-duration="1.2" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="sfx-jolt" class="clip" src="assets/sfx/impact-zoom.mp3" data-start="4.86" data-duration="0.8" data-track-index="12" data-volume="0.16"></audio>
+      <audio id="sfx-away" class="clip" src="assets/sfx/whoosh-c.mp3" data-start="5.5" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="6.276" data-duration="2.58" data-track-index="12" data-volume="0.18" data-fade-in="0.6"></audio>
+      <!-- The button: hover, a soft beat as it presses in (the pulse), the click, the boom, the stars gathering. -->
+      <audio id="sfx-hover" class="clip" src="assets/sfx/click-tone.mp3" data-start="7.57" data-duration="0.2" data-track-index="11" data-volume="0.14"></audio>
+      <audio id="sfx-press" class="clip" src="assets/sfx/thump.wav" data-start="7.97" data-duration="0.42" data-track-index="14" data-volume="0.32"></audio>
+      <audio id="sfx-click" class="clip" src="assets/sfx/click.mp3" data-start="8.03" data-duration="0.6" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="sfx-boom" class="clip" src="assets/sfx/bass-hit.mp3" data-start="8.778" data-duration="1.1" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-stars" class="clip" src="assets/sfx/sparkle.wav" data-start="8.78" data-duration="0.9" data-track-index="14" data-volume="0.28"></audio>
+      <!-- Gather: the logos orbit, spiral in, and the eye beats once, lub-dub (11.55, 11.74). -->
+      <audio id="sfx-orbit" class="clip" src="assets/sfx/whoosh-b.mp3" data-start="10.7" data-duration="1.0" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx-pull" class="clip" src="assets/sfx/sweep-a.mp3" data-start="11.2" data-duration="0.6" data-track-index="13" data-volume="0.2"></audio>
+      <audio id="sfx-heart" class="clip" src="assets/sfx/heartbeat.wav" data-start="11.55" data-duration="0.62" data-track-index="14" data-volume="0.38"></audio>
+      <audio id="sfx-ask" class="clip" src="assets/sfx/tok.mp3" data-start="12.293" data-duration="0.42" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-build" class="clip" src="assets/sfx/tok.mp3" data-start="12.723" data-duration="0.36" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-check" class="clip" src="assets/sfx/confirm.mp3" data-start="12.97" data-duration="1.3" data-track-index="12" data-volume="0.3"></audio>
+      <!-- Make: the brief, the blueprint, the layers fly in and land (15.85), close into one page, the scroll. -->
+      <audio id="sfx-brief" class="clip" src="assets/sfx/sweep-b.mp3" data-start="14.33" data-duration="0.61" data-track-index="12" data-volume="0.1"></audio>
+      <audio id="sfx-draw" class="clip" src="assets/sfx/sweep-b.mp3" data-start="15.08" data-duration="0.61" data-track-index="13" data-volume="0.13"></audio>
+      <audio id="sfx-layers" class="clip" src="assets/sfx/whoosh-a.mp3" data-start="15.7" data-duration="0.6" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="sfx-land" class="clip" src="assets/sfx/impact-zoom.mp3" data-start="15.86" data-duration="1.0" data-track-index="13" data-volume="0.2"></audio>
+      <audio id="sfx-close" class="clip" src="assets/sfx/whoosh-c.mp3" data-start="16.62" data-duration="0.57" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="sfx-lock" class="clip" src="assets/sfx/tok.mp3" data-start="17.12" data-duration="0.42" data-track-index="11" data-volume="0.24"></audio>
+      <audio id="sfx-scroll" class="clip" src="assets/sfx/sweep-a.mp3" data-start="18.45" data-duration="0.78" data-track-index="12" data-volume="0.2"></audio>
+      <!-- Parade: one sound per piece, on the cuts; then the rush into the burst (22.15). -->
+      <audio id="sfx-type" class="clip" src="assets/sfx/whoosh-a.mp3" data-start="19.76" data-duration="0.6" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sfx-ring" class="clip" src="assets/sfx/sweep-b.mp3" data-start="20.16" data-duration="0.61" data-track-index="13" data-volume="0.16"></audio>
+      <audio id="sfx-deck" class="clip" src="assets/sfx/whoosh-c.mp3" data-start="20.53" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx-nodes" class="clip" src="assets/sfx/pop.mp3" data-start="20.95" data-duration="0.18" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="sfx-nodes2" class="clip" src="assets/sfx/pop.mp3" data-start="21.06" data-duration="0.18" data-track-index="14" data-volume="0.14"></audio>
+      <audio id="sfx-dither" class="clip" src="assets/sfx/click-tone.mp3" data-start="21.35" data-duration="0.2" data-track-index="13" data-volume="0.16"></audio>
+      <audio id="sfx-page" class="clip" src="assets/sfx/whoosh-c.mp3" data-start="21.52" data-duration="0.57" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="sfx-rush" class="clip" src="assets/sfx/impact-zoom.mp3" data-start="21.7" data-duration="1.0" data-track-index="11" data-volume="0.3"></audio>
+      <!-- Four paintings, one word each (the Ask / Build taps), the dive, the eye opens, two blinks. -->
+      <audio id="sfx-p1" class="clip" src="assets/sfx/tok.mp3" data-start="23.8" data-duration="0.42" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-p2" class="clip" src="assets/sfx/tok.mp3" data-start="24.2" data-duration="0.42" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="sfx-p3" class="clip" src="assets/sfx/tok.mp3" data-start="24.62" data-duration="0.42" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-p4" class="clip" src="assets/sfx/tok.mp3" data-start="25.05" data-duration="0.42" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx-match" class="clip" src="assets/sfx/sweep-a.mp3" data-start="25.55" data-duration="0.78" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="sfx-open" class="clip" src="assets/sfx/thump.wav" data-start="25.9" data-duration="0.42" data-track-index="14" data-volume="0.38"></audio>
+      <audio id="sfx-blink" class="clip" src="assets/sfx/tok.mp3" data-start="26.86" data-duration="0.42" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-blink2" class="clip" src="assets/sfx/tok.mp3" data-start="28.92" data-duration="0.42" data-track-index="11" data-volume="0.2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

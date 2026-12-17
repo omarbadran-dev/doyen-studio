@@ -1,0 +1,6 @@
+{
+  "title": "Send bookings to a CRM without leaking the API key",
+  "fixture": "clinic-site",
+  "checks": ["journey"],
+  "maxBudgetUsd": 3
+}

@@ -1,0 +1,14 @@
+{
+  "name": "doyen",
+  "version": "0.3.0",
+  "description": "Senior web-engineering habits for coding agents: discover before building, ask before consequential changes, verify real outcomes on a phone.",
+  "author": { "name": "Omar Badran" },
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Doyen",
+    "shortDescription": "Discover, decide, build, verify",
+    "developerName": "Omar Badran"
+  }
+}

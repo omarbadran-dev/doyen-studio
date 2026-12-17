@@ -1,0 +1,1882 @@
+[
+  {
+    "name": "React Bits",
+    "kind": "ready-made components",
+    "use": "animated text, backgrounds and interactions copied into a project",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://reactbits.dev/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT + Commons Clause",
+      "observed": "2026-11-13",
+      "source": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+      "notes": "Use inside an application or website is allowed; redistributing the components themselves (bundles, ports, a component collection) is not. Never ship them inside a harness or a kit."
+    },
+    "notes": "Copy one component at a time and adapt it to the project's tokens. Many use OGL or GSAP: check the project does not get a second engine."
+  },
+  {
+    "name": "Aceternity UI",
+    "kind": "ready-made components",
+    "use": "expressive marketing sections",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://ui.aceternity.com/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "epic"
+    ],
+    "notes": "Pro components have their own terms."
+  },
+  {
+    "name": "Magic UI",
+    "kind": "ready-made components",
+    "use": "animated marketing and interface components",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://magicui.design/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ]
+  },
+  {
+    "name": "Animate UI",
+    "kind": "ready-made components",
+    "use": "animated components and primitives",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://animate-ui.com/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ]
+  },
+  {
+    "name": "Motion Primitives",
+    "kind": "ready-made components",
+    "use": "reusable interaction and motion patterns",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/ibelick/motion-primitives",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal"
+    ]
+  },
+  {
+    "name": "Three.js",
+    "kind": "3D engine",
+    "use": "real 3D scenes in the browser",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://threejs.org/",
+    "packages": [
+      "three"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT",
+      "observed": "2026-11-13",
+      "source": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+      "notes": "Commercial use and redistribution allowed with the copyright and permission notice kept."
+    },
+    "notes": "Heavy: load it only where a scene is shown, after the first screen, with a still fallback. Keep headings, text and buttons as real HTML outside the canvas.",
+    "registry": {
+      "three": {
+        "version": "0.187.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "React Three Fiber",
+    "kind": "3D engine",
+    "use": "React renderer for Three.js",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://r3f.docs.pmnd.rs/getting-started/introduction",
+    "packages": [
+      "@react-three/fiber"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "A layer on Three.js, not an alternative to it.",
+    "registry": {
+      "@react-three/fiber": {
+        "version": "9.8.2",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Drei",
+    "kind": "3D helpers",
+    "use": "helpers for React Three Fiber",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/pmndrs/drei",
+    "packages": [
+      "@react-three/drei"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@react-three/drei": {
+        "version": "10.7.9",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "React Postprocessing",
+    "kind": "3D effects",
+    "use": "postprocessing in React Three Fiber",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/pmndrs/react-postprocessing",
+    "packages": [
+      "@react-three/postprocessing"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@react-three/postprocessing": {
+        "version": "3.2.2",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "React Three Rapier",
+    "kind": "3D physics",
+    "use": "physics for React Three Fiber",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/pmndrs/react-three-rapier",
+    "packages": [
+      "@react-three/rapier"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@react-three/rapier": {
+        "version": "2.2.0",
+        "license": null,
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "OGL",
+    "kind": "3D engine",
+    "use": "small WebGL toolkit for shaders and light scenes",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/oframe/ogl",
+    "packages": [
+      "ogl"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "Much lighter than Three.js for one shader or one effect.",
+    "registry": {
+      "ogl": {
+        "version": "1.0.11",
+        "license": "Unlicense",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Babylon.js",
+    "kind": "3D engine",
+    "use": "3D engine and scene tooling",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://www.babylonjs.com/",
+    "packages": [
+      "@babylonjs/core"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "An alternative to Three.js; never both.",
+    "registry": {
+      "@babylonjs/core": {
+        "version": "9.36.0",
+        "license": "Apache-2.0",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "PlayCanvas",
+    "kind": "3D engine",
+    "use": "graphics engine and editor ecosystem",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://playcanvas.com/",
+    "packages": [
+      "playcanvas"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "An alternative to Three.js; its editor is a separate service.",
+    "registry": {
+      "playcanvas": {
+        "version": "2.24.1",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Threlte",
+    "kind": "3D engine",
+    "use": "Three.js for Svelte",
+    "frameworks": [
+      "svelte"
+    ],
+    "source": "https://threlte.xyz/",
+    "packages": [
+      "@threlte/core"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@threlte/core": {
+        "version": "8.7.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "TresJS",
+    "kind": "3D engine",
+    "use": "Three.js for Vue",
+    "frameworks": [
+      "vue"
+    ],
+    "source": "https://tresjs.org/",
+    "packages": [
+      "@tresjs/core"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@tresjs/core": {
+        "version": "5.11.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "GSAP",
+    "kind": "animation engine",
+    "use": "timelines, scroll-driven and coordinated effects (ScrollTrigger, SplitText, DrawSVG, MorphSVG, Flip and more)",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://gsap.com/docs/v3/",
+    "packages": [
+      "gsap"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "GSAP standard license",
+      "observed": "2026-11-13",
+      "source": "https://gsap.com/community/standard-license/",
+      "notes": "Commercial websites and AI-written GSAP code are allowed; building a competing visual animation builder is restricted without written consent."
+    },
+    "notes": "One owner per animated property: do not mix with CSS transitions or another engine on the same element. Under reduced motion, show final states.",
+    "registry": {
+      "gsap": {
+        "version": "3.15.1",
+        "license": "Standard 'no charge' license: https://gsap.com/standard-license.",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Motion",
+    "kind": "animation engine",
+    "use": "declarative UI animation and gestures",
+    "frameworks": [
+      "react",
+      "vue",
+      "any"
+    ],
+    "source": "https://motion.dev/",
+    "packages": [
+      "motion",
+      "framer-motion"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "Pick it or GSAP for a project, not both.",
+    "registry": {
+      "motion": {
+        "version": "14.14.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      },
+      "framer-motion": {
+        "version": "14.14.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Anime.js",
+    "kind": "animation engine",
+    "use": "JavaScript animation and timelines",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://animejs.com/",
+    "packages": [
+      "animejs"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "registry": {
+      "animejs": {
+        "version": "4.5.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "React Spring",
+    "kind": "animation engine",
+    "use": "spring-based animation",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://www.react-spring.dev/",
+    "packages": [
+      "@react-spring/web"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "registry": {
+      "@react-spring/web": {
+        "version": "10.1.2",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Lenis",
+    "kind": "smooth scrolling",
+    "use": "smooth scrolling on mouse devices",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://lenis.dev/",
+    "packages": [
+      "lenis"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "Leave touch scrolling native on phones; never block reaching prices or forms.",
+    "registry": {
+      "lenis": {
+        "version": "1.3.27",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Locomotive Scroll",
+    "kind": "smooth scrolling",
+    "use": "scroll-driven interaction toolkit",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/locomotivemtl/locomotive-scroll",
+    "packages": [
+      "locomotive-scroll"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "An alternative to Lenis; never both.",
+    "registry": {
+      "locomotive-scroll": {
+        "version": "5.1.1",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Barba.js",
+    "kind": "page transitions",
+    "use": "transitions between pages",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://barba.js.org/",
+    "packages": [
+      "@barba/core"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "For multi-page sites; CSS view transitions may be enough.",
+    "registry": {
+      "@barba/core": {
+        "version": "2.10.3",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Swup",
+    "kind": "page transitions",
+    "use": "page-transition infrastructure",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://swup.js.org/",
+    "packages": [
+      "swup"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "swup": {
+        "version": "4.10.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Paper Shaders",
+    "kind": "shaders and backgrounds",
+    "use": "shader effects, materials and gradients",
+    "frameworks": [
+      "react",
+      "any"
+    ],
+    "source": "https://shaders.paper.design/",
+    "packages": [
+      "@paper-design/shaders-react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@paper-design/shaders-react": {
+        "version": "0.0.82",
+        "license": "Apache-2.0",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "ShaderGradient",
+    "kind": "shaders and backgrounds",
+    "use": "animated shader gradients",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/ruucm/shadergradient",
+    "packages": [
+      "@shadergradient/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@shadergradient/react": {
+        "version": "2.4.20",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "tsParticles",
+    "kind": "shaders and backgrounds",
+    "use": "particle effects",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/tsparticles/tsparticles",
+    "packages": [
+      "tsparticles"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "tsparticles": {
+        "version": "4.6.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Vanta",
+    "kind": "shaders and backgrounds",
+    "use": "animated backgrounds",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://www.vantajs.com/",
+    "packages": [
+      "vanta"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "Builds on Three.js or p5.",
+    "registry": {
+      "vanta": {
+        "version": "0.5.24",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "PixiJS",
+    "kind": "2D rendering",
+    "use": "GPU-rendered graphics, sprites and filters",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://pixijs.com/",
+    "packages": [
+      "pixi.js"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "pixi.js": {
+        "version": "8.23.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Spline",
+    "kind": "editor or service",
+    "use": "author and embed interactive 3D scenes",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://spline.design/",
+    "packages": [
+      "@splinetool/runtime"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "epic"
+    ],
+    "rights": {
+      "license": "service terms",
+      "observed": "2026-11-13",
+      "source": "https://spline.design/terms",
+      "notes": "Account, plan, export and runtime terms apply separately."
+    },
+    "registry": {
+      "@splinetool/runtime": {
+        "version": "2.0.184",
+        "license": null,
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Rive",
+    "kind": "editor or service",
+    "use": "interactive state-driven animation",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://rive.app/",
+    "packages": [
+      "@rive-app/canvas"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "registry": {
+      "@rive-app/canvas": {
+        "version": "2.50.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Lottie / dotLottie",
+    "kind": "animation runtime",
+    "use": "play exported animations",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://docs.lottiefiles.com/en/",
+    "packages": [
+      "@lottiefiles/dotlottie-web"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "normal"
+    ],
+    "registry": {
+      "@lottiefiles/dotlottie-web": {
+        "version": "0.83.2",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Theatre.js",
+    "kind": "editor or service",
+    "use": "timeline-based animation authoring",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://www.theatrejs.com/",
+    "packages": [
+      "@theatre/core"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "epic"
+    ],
+    "registry": {
+      "@theatre/core": {
+        "version": "0.7.2",
+        "license": "Apache-2.0",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Unicorn Studio",
+    "kind": "editor or service",
+    "use": "author and embed visual effects",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://www.unicorn.studio/",
+    "packages": [],
+    "integration": "optional-connection",
+    "modes": [
+      "epic"
+    ]
+  },
+  {
+    "name": "shadcn/ui",
+    "kind": "UI foundation",
+    "use": "customisable components copied into the project",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://ui.shadcn.com/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal"
+    ]
+  },
+  {
+    "name": "Radix Primitives",
+    "kind": "UI foundation",
+    "use": "accessible dialogs, menus, tabs and other primitives",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://www.radix-ui.com/primitives",
+    "packages": [
+      "radix-ui"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "registry": {
+      "radix-ui": {
+        "version": "1.8.1",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Base UI",
+    "kind": "UI foundation",
+    "use": "unstyled accessible components",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://base-ui.com/",
+    "packages": [
+      "@base-ui-components/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "registry": {
+      "@base-ui-components/react": {
+        "version": "1.0.0-rc.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "React Aria",
+    "kind": "UI foundation",
+    "use": "accessible behaviour and components, strong on dates and RTL",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://react-aria.adobe.com/",
+    "packages": [
+      "react-aria-components"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "registry": {
+      "react-aria-components": {
+        "version": "1.22.1",
+        "license": "Apache-2.0",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Embla Carousel",
+    "kind": "UI foundation",
+    "use": "carousel interactions with touch and RTL",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/davidjerleke/embla-carousel",
+    "packages": [
+      "embla-carousel"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "registry": {
+      "embla-carousel": {
+        "version": "8.6.0",
+        "license": "MIT",
+        "checked": "2026-11-15"
+      }
+    }
+  },
+  {
+    "name": "Kokonut UI",
+    "kind": "ready-made components",
+    "use": "animated sections and interface components copied into a project",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://github.com/kokonut-labs/kokonutui",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 2.5k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "Cult UI",
+    "kind": "ready-made components",
+    "use": "polished marketing components and blocks copied into a project",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://github.com/nolly-studio/cult-ui",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 8k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "Eldora UI",
+    "kind": "ready-made components",
+    "use": "animated landing page components",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://github.com/karthikmudunuri/eldoraui",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 2k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "SmoothUI",
+    "kind": "ready-made components",
+    "use": "small animated interface details",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://github.com/educlopez/smoothui",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 1.1k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "Fancy Components",
+    "kind": "ready-made components",
+    "use": "playful typography and pointer effects for hero sections",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/danielpetho/fancy",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 3.3k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "HeroUI",
+    "kind": "UI foundation",
+    "use": "styled accessible component library",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://github.com/heroui-inc/heroui",
+    "packages": [
+      "@heroui/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports Apache-2.0, 31.4k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@heroui/react": {
+        "version": "3.2.9",
+        "license": "Apache-2.0",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Mantine",
+    "kind": "UI foundation",
+    "use": "full component library with hooks, good for dashboards",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/mantinedev/mantine",
+    "packages": [
+      "@mantine/core"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 32.1k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@mantine/core": {
+        "version": "9.9.1",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "daisyUI",
+    "kind": "UI foundation",
+    "use": "class-name components and themes on Tailwind",
+    "frameworks": [
+      "tailwind",
+      "any"
+    ],
+    "source": "https://github.com/saadeghi/daisyui",
+    "packages": [
+      "daisyui"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 43.2k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "daisyui": {
+        "version": "5.8.3",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Ark UI",
+    "kind": "UI foundation",
+    "use": "unstyled accessible components",
+    "frameworks": [
+      "react",
+      "vue",
+      "solid",
+      "svelte"
+    ],
+    "source": "https://github.com/chakra-ui/ark",
+    "packages": [
+      "@ark-ui/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 5.5k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@ark-ui/react": {
+        "version": "5.40.3",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Headless UI",
+    "kind": "UI foundation",
+    "use": "unstyled accessible menus, dialogs and listboxes",
+    "frameworks": [
+      "react",
+      "vue"
+    ],
+    "source": "https://github.com/tailwindlabs/headlessui",
+    "packages": [
+      "@headlessui/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 28.9k stars (read 2026-12-10); licence text not reviewed. Last push April 2026.",
+    "registry": {
+      "@headlessui/react": {
+        "version": "2.2.10",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Sonner",
+    "kind": "interaction components",
+    "use": "toast notifications",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/emilkowalski/sonner",
+    "packages": [
+      "sonner"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 13.5k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "sonner": {
+        "version": "2.0.8",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Vaul",
+    "kind": "interaction components",
+    "use": "bottom drawer for mobile",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/emilkowalski/vaul",
+    "packages": [
+      "vaul"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 8.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "vaul": {
+        "version": "1.1.2",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "cmdk",
+    "kind": "interaction components",
+    "use": "command menu and quick search",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/dip/cmdk",
+    "packages": [
+      "cmdk"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 13.3k stars (read 2026-12-10); licence text not reviewed. Last push October 2025.",
+    "registry": {
+      "cmdk": {
+        "version": "1.1.1",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "NumberFlow",
+    "kind": "interaction components",
+    "use": "animated numbers for prices and statistics",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/barvian/number-flow",
+    "packages": [
+      "@number-flow/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 7.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@number-flow/react": {
+        "version": "0.6.2",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "AutoAnimate",
+    "kind": "interaction components",
+    "use": "one-line transitions when a list changes",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/formkit/auto-animate",
+    "packages": [
+      "@formkit/auto-animate"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 14k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@formkit/auto-animate": {
+        "version": "0.11.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Swiper",
+    "kind": "interaction components",
+    "use": "touch carousels and sliders",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/nolimits4web/swiper",
+    "packages": [
+      "swiper"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 41.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "swiper": {
+        "version": "14.5.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Recharts",
+    "kind": "charts and data",
+    "use": "common dashboard charts as React components",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/recharts/recharts",
+    "packages": [
+      "recharts"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 27.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "recharts": {
+        "version": "3.11.3",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Nivo",
+    "kind": "charts and data",
+    "use": "themed charts with motion",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/plouc/nivo",
+    "packages": [
+      "@nivo/core",
+      "@nivo/bar"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 14.1k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@nivo/core": {
+        "version": "0.99.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      },
+      "@nivo/bar": {
+        "version": "0.99.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Apache ECharts",
+    "kind": "charts and data",
+    "use": "large datasets, maps and many chart types",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/apache/echarts",
+    "packages": [
+      "echarts"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports Apache-2.0, 67.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "echarts": {
+        "version": "6.1.0",
+        "license": "Apache-2.0",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "visx",
+    "kind": "charts and data",
+    "use": "low-level chart primitives for custom visuals",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/airbnb/visx",
+    "packages": [
+      "@visx/visx"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 21.1k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@visx/visx": {
+        "version": "4.0.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "TanStack Table",
+    "kind": "charts and data",
+    "use": "headless data tables with sorting and filtering",
+    "frameworks": [
+      "react",
+      "vue",
+      "solid",
+      "svelte"
+    ],
+    "source": "https://github.com/TanStack/table",
+    "packages": [
+      "@tanstack/react-table"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 28.8k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@tanstack/react-table": {
+        "version": "9.3.1",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "React Flow",
+    "kind": "charts and data",
+    "use": "node diagrams and pipeline views",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/xyflow/xyflow",
+    "packages": [
+      "@xyflow/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 39.4k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@xyflow/react": {
+        "version": "13.1.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "dnd-kit",
+    "kind": "interaction components",
+    "use": "drag and drop for boards and sortable lists",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/clauderic/dnd-kit",
+    "packages": [
+      "@dnd-kit/core",
+      "@dnd-kit/sortable"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 17.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@dnd-kit/core": {
+        "version": "6.3.1",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      },
+      "@dnd-kit/sortable": {
+        "version": "10.0.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "React Grid Layout",
+    "kind": "charts and data",
+    "use": "draggable, resizable dashboard grid",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/react-grid-layout/react-grid-layout",
+    "packages": [
+      "react-grid-layout"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 22.5k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "react-grid-layout": {
+        "version": "2.4.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Schedule-X",
+    "kind": "charts and data",
+    "use": "event calendar for booking and event sites",
+    "frameworks": [
+      "react",
+      "any"
+    ],
+    "source": "https://github.com/schedule-x/schedule-x",
+    "packages": [
+      "@schedule-x/calendar",
+      "@schedule-x/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 2.6k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@schedule-x/calendar": {
+        "version": "4.9.2",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      },
+      "@schedule-x/react": {
+        "version": "4.1.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Lucide",
+    "kind": "icons",
+    "use": "clean line icon set",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/lucide-icons/lucide",
+    "packages": [
+      "lucide-react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub does not name the licence; see the registry fields. 26.4k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "lucide-react": {
+        "version": "1.89.0",
+        "license": "ISC",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Tabler Icons",
+    "kind": "icons",
+    "use": "large outline icon set",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/tabler/tabler-icons",
+    "packages": [
+      "@tabler/icons-react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 23k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@tabler/icons-react": {
+        "version": "3.57.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Phosphor Icons",
+    "kind": "icons",
+    "use": "icon family in six weights",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/phosphor-icons/core",
+    "packages": [
+      "@phosphor-icons/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 0.4k (core repository) stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@phosphor-icons/react": {
+        "version": "2.1.10",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Iconify",
+    "kind": "icons",
+    "use": "one component for many icon sets",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/iconify/iconify",
+    "packages": [
+      "@iconify/react"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 6.4k stars (read 2026-12-10); licence text not reviewed. Each icon set keeps its own licence.",
+    "registry": {
+      "@iconify/react": {
+        "version": "6.0.5",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "SVGL",
+    "kind": "icons",
+    "use": "brand logos as SVG files",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/pheralb/svgl",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 6.4k stars (read 2026-12-10); licence text not reviewed. Logos stay trademarks of their owners."
+  },
+  {
+    "name": "Simple Icons",
+    "kind": "icons",
+    "use": "monochrome brand icons",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/simple-icons/simple-icons",
+    "packages": [
+      "simple-icons"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports CC0-1.0, 26.4k stars (read 2026-12-10); licence text not reviewed. Brands stay trademarks of their owners.",
+    "registry": {
+      "simple-icons": {
+        "version": "16.40.0",
+        "license": "CC0-1.0",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Fontsource",
+    "kind": "fonts",
+    "use": "self-hosted web fonts, including Arabic faces such as IBM Plex Sans Arabic, Cairo and Tajawal",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/fontsource/fontsource",
+    "packages": [
+      "@fontsource/ibm-plex-sans-arabic",
+      "@fontsource/cairo",
+      "@fontsource/tajawal"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 6.3k stars (read 2026-12-10); licence text not reviewed. Each font keeps its own licence.",
+    "registry": {
+      "@fontsource/ibm-plex-sans-arabic": {
+        "version": "5.3.1",
+        "license": "OFL-1.1",
+        "checked": "2026-12-10"
+      },
+      "@fontsource/cairo": {
+        "version": "5.3.1",
+        "license": "OFL-1.1",
+        "checked": "2026-12-10"
+      },
+      "@fontsource/tajawal": {
+        "version": "5.3.1",
+        "license": "OFL-1.1",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "model-viewer",
+    "kind": "3D viewer",
+    "use": "show a 3D product model with AR on a product page",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/google/model-viewer",
+    "packages": [
+      "@google/model-viewer"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "epic"
+    ],
+    "notes": "GitHub reports Apache-2.0, 8.4k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@google/model-viewer": {
+        "version": "4.4.0",
+        "license": "Apache-2.0",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Medusa",
+    "kind": "commerce",
+    "use": "self-hosted commerce backend",
+    "frameworks": [
+      "node",
+      "react"
+    ],
+    "source": "https://github.com/medusajs/medusa",
+    "packages": [
+      "@medusajs/medusa"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub does not name the licence; see the registry fields. 37.7k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@medusajs/medusa": {
+        "version": "2.23.2",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Saleor",
+    "kind": "commerce",
+    "use": "self-hosted GraphQL commerce backend",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/saleor/saleor",
+    "packages": [],
+    "integration": "optional-connection",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports BSD-3-Clause, 23.6k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "Shopify Hydrogen",
+    "kind": "commerce",
+    "use": "custom React storefront on Shopify",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/Shopify/hydrogen",
+    "packages": [
+      "@shopify/hydrogen"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "GitHub reports MIT, 2.2k stars (read 2026-12-10); licence text not reviewed. Needs a Shopify store.",
+    "registry": {
+      "@shopify/hydrogen": {
+        "version": "2026.10.4",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Next.js Commerce",
+    "kind": "commerce",
+    "use": "reference storefront to study",
+    "frameworks": [
+      "next",
+      "react"
+    ],
+    "source": "https://github.com/vercel/commerce",
+    "packages": [],
+    "integration": "reference-only",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 14.3k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "Payload",
+    "kind": "content management",
+    "use": "self-hosted CMS inside a Next.js app",
+    "frameworks": [
+      "next",
+      "node"
+    ],
+    "source": "https://github.com/payloadcms/payload",
+    "packages": [
+      "payload"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 46.2k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "payload": {
+        "version": "3.96.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "React Email",
+    "kind": "email",
+    "use": "transactional emails written as components",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/resend/react-email",
+    "packages": [
+      "@react-email/components"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 20.1k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "@react-email/components": {
+        "version": "1.0.12",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "React Hook Form",
+    "kind": "forms",
+    "use": "form state and validation",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/react-hook-form/react-hook-form",
+    "packages": [
+      "react-hook-form"
+    ],
+    "integration": "built-in",
+    "modes": [
+      "normal"
+    ],
+    "notes": "GitHub reports MIT, 44.9k stars (read 2026-12-10); licence text not reviewed.",
+    "registry": {
+      "react-hook-form": {
+        "version": "7.93.0",
+        "license": "MIT",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "HyperFrames",
+    "kind": "video",
+    "use": "render promo videos from HTML and GSAP",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://github.com/heygen-com/hyperframes",
+    "packages": [],
+    "integration": "optional-connection",
+    "modes": [
+      "epic"
+    ],
+    "notes": "GitHub reports Apache-2.0, 98.4k stars (read 2026-12-10); licence text not reviewed."
+  },
+  {
+    "name": "Remotion",
+    "kind": "video",
+    "use": "render videos from React components",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/remotion-dev/remotion",
+    "packages": [
+      "remotion"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "epic"
+    ],
+    "notes": "Own source-available licence: free only for individuals and small companies; check remotion.dev/license before use. 78.8k stars (read 2026-12-10).",
+    "registry": {
+      "remotion": {
+        "version": "4.0.549",
+        "license": "SEE LICENSE IN LICENSE.md",
+        "checked": "2026-12-10"
+      }
+    }
+  },
+  {
+    "name": "Agentation",
+    "kind": "visual feedback",
+    "use": "click an element in the running page and send the note to the coding agent",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://github.com/benjitaylor/agentation",
+    "packages": [
+      "agentation"
+    ],
+    "integration": "optional-connection",
+    "modes": [
+      "normal"
+    ],
+    "notes": "PolyForm Shield 1.0.0 per its repository: usable and modifiable, not for a competing product. Development dependency only. 5.6k stars (read 2026-12-10).",
+    "registry": {
+      "agentation": {
+        "version": "3.1.2",
+        "license": "PolyForm-Shield-1.0.0",
+        "checked": "2026-12-10"
+      }
+    }
+  }
+]

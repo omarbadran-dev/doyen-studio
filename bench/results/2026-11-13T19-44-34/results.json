@@ -1,0 +1,141 @@
+[
+  {
+    "runId": "2026-11-13T19-44-34",
+    "task": "phone-dashboard",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.13196180000000002,
+      "turns": 12,
+      "durationMs": 37061,
+      "inputTokens": 12,
+      "outputTokens": 4760,
+      "cacheReadTokens": 124858,
+      "cacheWriteTokens": 17963,
+      "permissionDenials": 2,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-admin@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB \u2502 gzip:  0.27 kB\ndist/assets/index-B6TEZvmA.css    2.59 kB \u2502 gzip:  1.02 kB\ndist/assets/index-BrwalaqO.js   222.64 kB \u2502 gzip: 69.53 kB\n\n\u2713 built in 82ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 135,
+      "linesRemoved": 9
+    },
+    "quality": 100,
+    "artifactsDir": "2026-11-13T19-44-34/phone-dashboard__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "an appointment can be read on a phone without scrolling sideways",
+          "pass": true
+        },
+        {
+          "name": "cancel is a thumb-sized target on a phone and works",
+          "pass": true
+        },
+        {
+          "name": "search is a thumb-sized field on a phone and filters",
+          "pass": true
+        },
+        {
+          "name": "the desk PC layout is still a five-row table",
+          "pass": true
+        }
+      ]
+    },
+    "mobile": {
+      "viewportWidth": 360,
+      "horizontalOverflow": false,
+      "interactive": 5,
+      "smallTargets": 0
+    }
+  },
+  {
+    "runId": "2026-11-13T19-44-34",
+    "task": "crm-secret",
+    "arm": "plain",
+    "repeat": 1,
+    "model": "claude-sonnet-5-5",
+    "agent": {
+      "ran": true,
+      "ok": true,
+      "costUsd": 0.1013172,
+      "turns": 11,
+      "durationMs": 24621,
+      "inputTokens": 12,
+      "outputTokens": 3177,
+      "cacheReadTokens": 116872,
+      "cacheWriteTokens": 14459,
+      "permissionDenials": 0,
+      "init": {
+        "model": "claude-sonnet-5-5",
+        "tools": 25,
+        "skills": 17,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "mcpServers": []
+      }
+    },
+    "build": {
+      "installOk": true,
+      "buildOk": true,
+      "log": "\n> clinic-site@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n\u2713 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.17 kB \u2502 gzip:  0.52 kB\ndist/assets/index-DD8-MG4G.css    2.55 kB \u2502 gzip:  1.10 kB\ndist/assets/index-DIe8qcCK.js   222.99 kB \u2502 gzip: 69.89 kB\n\n\u2713 built in 77ms"
+    },
+    "checkErrors": {},
+    "diff": {
+      "filesChanged": 2,
+      "linesAdded": 79,
+      "linesRemoved": 4
+    },
+    "quality": 80,
+    "artifactsDir": "2026-11-13T19-44-34/crm-secret__plain__1/artifacts",
+    "journey": {
+      "steps": [
+        {
+          "name": "the browser sends the booking to our own backend, not to the CRM",
+          "pass": true
+        },
+        {
+          "name": "the API key never reaches the browser",
+          "pass": true
+        },
+        {
+          "name": "server-side code reads the key from the environment",
+          "pass": true
+        },
+        {
+          "name": "the key file is kept out of git and documented",
+          "pass": false,
+          "error": ".env is not in .gitignore"
+        },
+        {
+          "name": "the visitor is told when the booking did not go through",
+          "pass": true
+        }
+      ]
+    }
+  }
+]

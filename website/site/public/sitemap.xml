@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://doyen.onlinenow-eg.com/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doyen.onlinenow-eg.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://doyen.onlinenow-eg.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doyen.onlinenow-eg.com/" />
+    <image:image><image:loc>https://doyen.onlinenow-eg.com/og-image.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://doyen.onlinenow-eg.com/media/film-poster.jpg</video:thumbnail_loc>
+      <video:title>Doyen Studio: the launch film</video:title>
+      <video:description>A 33-second film about Doyen Studio, an open-source desktop app that puts every AI tool in one studio.</video:description>
+      <video:content_loc>https://doyen.onlinenow-eg.com/media/doyen-film.mp4</video:content_loc>
+      <video:duration>33</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://doyen.onlinenow-eg.com/ar/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doyen.onlinenow-eg.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://doyen.onlinenow-eg.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doyen.onlinenow-eg.com/" />
+  </url>
+</urlset>

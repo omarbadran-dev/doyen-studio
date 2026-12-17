@@ -1,0 +1,20 @@
+{
+  "name": "example",
+  "source": "/path/to/your/project",
+  "prompt": "The task, written as you would give it to an agent, or the name of a file next to this one.",
+  "setup": [
+    ["npm", "ci"],
+    ["npm", "run", "build"]
+  ],
+  "build": ["npm", "run", "build"],
+  "siteDir": "dist",
+  "pages": ["/"],
+  "generated": [],
+  "doyen": {
+    "siteDir": "dist",
+    "pages": ["/"]
+  },
+  "extraTools": [],
+  "budgetUsd": 5,
+  "timeoutMin": 30
+}

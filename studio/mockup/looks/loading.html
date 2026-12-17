@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شاشة التحميل</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#e8b457}a:hover{color:#f2cd8a}
+@keyframes fromTop{from{opacity:0;transform:translate(26px,-20px)}to{opacity:1;transform:none}}
+@keyframes fromBottom{from{opacity:0;transform:translate(-26px,20px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(0)}65%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:100;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes look{0%,18%,100%{transform:translate(0,0)}32%,48%{transform:translate(-10px,1px)}64%,80%{transform:translate(7px,-1px)}}
+@keyframes dua{0%{opacity:0;transform:translateY(10px)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.first-dua{opacity:1!important}}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 20px 70px; box-sizing: border-box; background: #171614; color: #f4efe6; font-family: 'IBM Plex Sans Arabic', sans-serif; line-height: 1.6">
+  <svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; opacity: .2; mask-image: radial-gradient(ellipse at center, transparent 28%, #000000 80%); -webkit-mask-image: radial-gradient(ellipse at center, transparent 28%, #000000 80%)"><defs><pattern id="mashrabiya" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8b457" stroke-width="1.5"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/><path d="M32 0v9M32 55v9M0 32h9M55 32h9"/><circle cx="0" cy="0" r="10"/><circle cx="64" cy="0" r="10"/><circle cx="0" cy="64" r="10"/><circle cx="64" cy="64" r="10"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#mashrabiya)"/></svg>
+
+  <svg width="188" height="204" viewBox="-8 0 124 134" role="img" aria-label="شعار Doyen: عين فيها لمحة من عين حورس" style="position: relative; overflow: visible">
+    <g style="transform-origin: 50px 50px; animation: blink 5s ease-in-out 2.6s infinite">
+      <path style="animation: fromTop .9s ease-out both" fill="#f4efe6" d="M6 62C4 36 26 8 62 8c20 0 32 8 30 19-2 10-14 12-26 11C46 36 22 42 6 62Z"/>
+      <path style="animation: fromBottom .9s ease-out both" fill="#f4efe6" d="M94 38c2 26-20 54-56 54C18 92 6 84 8 73c2-10 14-12 26-11 20 2 44-4 60-24Z"/>
+      <g style="animation: look 5s ease-in-out 2.6s infinite"><circle cx="56" cy="48" r="7.5" fill="#e4583c" style="transform-origin: 56px 48px; animation: pop .6s ease-out .8s both"/></g>
+    </g>
+    <g fill="none" stroke="#e8b457" stroke-width="4.5" stroke-linecap="round">
+      <path pathLength="100" style="stroke-dasharray: 100; animation: draw .7s ease-out 1.2s both" d="M33 99L28 128"/>
+      <path pathLength="100" style="stroke-dasharray: 100; animation: draw 1.1s ease-out 1.5s both" d="M52 98C62 118 80 128 96 122C108 116 105 103 95 106C88 109 90 117 97 115"/>
+    </g>
+  </svg>
+
+  <div dir="ltr" style="position: relative; font-size: 30px; font-weight: 600; animation: appear .8s ease-out 1.6s both">Doyen Studio</div>
+
+  <div style="position: relative; width: 100%; height: 62px; font-family: 'Aref Ruqaa', serif; font-size: 28px; color: #f2cd8a; text-align: center">
+    <span class="first-dua" style="position: absolute; inset: 0; opacity: 0; animation: dua 14s ease-out 1.8s infinite">اللهم احفظ أهل فلسطين</span>
+    <span style="position: absolute; inset: 0; opacity: 0; animation: dua 14s ease-out 5.3s infinite">اللهم أطعم جائعهم وآمن خائفهم</span>
+    <span style="position: absolute; inset: 0; opacity: 0; animation: dua 14s ease-out 8.8s infinite">اللهم اشفِ جرحاهم وارحم شهداءهم</span>
+    <span style="position: absolute; inset: 0; opacity: 0; animation: dua 14s ease-out 12.3s infinite">اللهم كن لهم عونًا ونصيرًا</span>
+  </div>
+
+  <div role="progressbar" aria-label="بنجهّز الاستوديو" style="position: relative; width: 240px; height: 4px; border-radius: 2px; background: #3a3631; overflow: hidden"><div style="height: 100%; background: #e4583c; transform-origin: right; animation: load 3.2s ease-in-out infinite"></div></div>
+  <div style="position: relative; font-size: 13px; color: #b3aba0">بنجهّز الاستوديو…</div>
+
+  <div style="position: absolute; bottom: 22px; right: 0; left: 0; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; color: #b3aba0">
+    <svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><path fill="#e8b457" d="M11 1L21 17H1Z"/><path fill="#a87c30" d="M11 1L21 17H13Z"/><path fill="#e8b457" d="M22 8L29 17H16Z"/></svg>
+    <span>صُنع بفخر في مصر</span>
+  </div>
+
+  <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="علم فلسطين" style="position: absolute; top: 0; left: 0"><path fill="#000000" stroke="#6b655d" stroke-width="1" d="M0 50L50 0H62L0 62Z"/><path fill="#ffffff" d="M0 62L62 0H74L0 74Z"/><path fill="#007a3d" d="M0 74L74 0H86L0 86Z"/><path fill="#ce1126" d="M0 50L23 45L0 86Z"/></svg>
+  <span style="position: absolute; top: 14px; left: 90px; font-size: 13px; color: #b3aba0">ادعوا لأهلنا في فلسطين</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
