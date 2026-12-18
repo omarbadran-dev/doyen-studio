@@ -2,7 +2,7 @@
 // there with no script; story.ts adds the motion on top.
 import { useEffect, useState } from 'react';
 import type { Copy, Lang } from './content';
-import { REPO, RELEASES, faq, terminals } from './content';
+import { REPO, RELEASES, INSTALLERS, faq, terminals } from './content';
 import { marks } from './marks';
 
 const GitHubMark = () => (
@@ -343,7 +343,7 @@ export function Open({ t }: { t: Copy }) {
         <p className="kicker">{t.open.build}</p>
         <pre dir="ltr">
           <code>{`git clone ${REPO}.git
-cd doyen/studio/app && wails3 build`}</code>
+cd doyen-studio/studio/app && wails3 build`}</code>
         </pre>
         <p className="fine">{t.open.buildNote}</p>
       </div>
@@ -387,7 +387,7 @@ export function Download({ t, os, lang }: { t: Copy; os: OS; lang: Lang }) {
         {t.download.rows.map((r, i) => (
           <li key={r.os} className={order[i] === os ? 'row yours' : 'row'} data-rise>
             <h3>{r.os}</h3>
-            <a className={order[i] === os ? 'button primary' : 'button'} href={RELEASES} data-magnet>
+            <a className={order[i] === os ? 'button primary' : 'button'} href={INSTALLERS[i]} download data-magnet>
               {t.download.get}
             </a>
             <p className="file">{r.file}</p>

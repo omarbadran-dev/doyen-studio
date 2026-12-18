@@ -1,6 +1,6 @@
 // One xterm.js terminal for each session. They live outside React, so changing
 // screens keeps what is on them.
-import { Events } from '@wailsio/runtime'
+import { Clipboard, Events } from '@wailsio/runtime'
 import { FitAddon } from '@xterm/addon-fit'
 import { Terminal } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
@@ -41,7 +41,7 @@ function print(terminal: Live, piece: Output) {
   terminal.shown = piece.end
 }
 
-let family = '"Cascadia Mono", Consolas, "Courier New", monospace'
+let family = '"Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, "DejaVu Sans Mono", "Courier New", monospace'
 
 /** The chosen font, then one that has every Arabic letter form, so Arabic never comes out as boxes. */
 const withArabic = (chosen: string) => chosen.replace(/,?\s*monospace\s*$/, '') + ', "IBM Plex Sans Arabic", "Segoe UI", monospace'
@@ -71,7 +71,9 @@ function create(id: string): Live {
       background: '#1c1916',
       foreground: '#f7f0e4',
       cursor: '#f0603a',
-      selectionBackground: '#4c453d',
+      // The selection stands out from the dark background, so a person can see what they will copy.
+      selectionBackground: '#f0603a59',
+      selectionInactiveBackground: '#f0603a33',
     },
   })
   const fit = new FitAddon()
@@ -80,6 +82,7 @@ function create(id: string): Live {
   live.set(id, terminal)
   // What the person types goes to the program. A closed session just ignores it.
   term.onData((text) => void TerminalService.Write(id, text).catch(() => {}))
+  copyAndPaste(term, box)
 
   TerminalService.History(id)
     .then((history) => print(terminal, history))
@@ -89,6 +92,52 @@ function create(id: string): Live {
       terminal.early = null
     })
   return terminal
+}
+
+const mac = /Mac|iPhone|iPad/.test(navigator.platform)
+
+function copySelection(term: Terminal): boolean {
+  const text = term.getSelection()
+  if (!text) return false
+  void Clipboard.SetText(text).catch(() => navigator.clipboard?.writeText(text))
+  term.clearSelection()
+  return true
+}
+
+function pasteInto(term: Terminal) {
+  void Clipboard.Text()
+    .catch(() => navigator.clipboard?.readText() ?? '')
+    // paste() sends it as one bracketed paste when the program asks for that, so a
+    // multi-line paste is not run line by line.
+    .then((text) => text && term.paste(text))
+}
+
+/**
+ * Copy and paste the way Windows Terminal does (#260): Ctrl+C copies when text is selected and
+ * stops the program otherwise; Ctrl+V, Ctrl+Shift+V and Shift+Insert paste; Ctrl+Shift+C always
+ * copies; a right click copies the selection, or pastes when nothing is selected. Cmd on a Mac.
+ */
+function copyAndPaste(term: Terminal, box: HTMLElement) {
+  term.attachCustomKeyEventHandler((event) => {
+    if (event.type !== 'keydown') return true
+    const key = event.key.toLowerCase()
+    const mod = mac ? event.metaKey : event.ctrlKey
+    if (mod && key === 'c' && (event.shiftKey || term.hasSelection())) {
+      event.preventDefault()
+      copySelection(term)
+      return false
+    }
+    if ((mod && key === 'v') || (event.shiftKey && key === 'insert')) {
+      event.preventDefault()
+      pasteInto(term)
+      return false
+    }
+    return true
+  })
+  box.addEventListener('contextmenu', (event) => {
+    event.preventDefault()
+    if (!copySelection(term)) pasteInto(term)
+  })
 }
 
 /** Shows a session's terminal inside parent. Returns the way to take it out again. */

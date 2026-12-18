@@ -5,6 +5,7 @@ import { Browser } from '@wailsio/runtime'
 import { useSettings } from '../settings'
 import { ForwardArrow } from '../ui/icons'
 import { ServiceMark } from '../ui/ServiceMark'
+import TwoStep from '../ui/TwoStep'
 
 type OnError = (error: unknown) => void
 
@@ -54,9 +55,7 @@ export default function Connections({ onError }: { onError: OnError }) {
                   </h3>
                   <span className={`badge ${ai.status}`}>{(t.connections.status as Record<string, string>)[ai.status]}</span>
                   {ai.added && (
-                    <button className="link small" onClick={() => AIService.RemoveAddress(ai.id).then(load, onError)}>
-                      {t.connections.remove}
-                    </button>
+                    <TwoStep className="link small" label={t.connections.remove} sure={t.connections.sure} onConfirm={() => AIService.RemoveAddress(ai.id).then(load, onError)} />
                   )}
                 </div>
                 {(t.connections.about[ai.id] || ai.paid) && (
@@ -141,9 +140,7 @@ function ClaudeKey({ from, onChange, onError }: { from: string; onChange: () => 
       {from === 'saved' ? (
         <p className="small">
           {t.connections.keySaved}{' '}
-          <button className="link" onClick={() => AIService.RemoveClaudeKey().then(onChange, onError)}>
-            {t.connections.removeKey}
-          </button>
+          <TwoStep className="link" label={t.connections.removeKey} sure={t.connections.sureKey} onConfirm={() => AIService.RemoveClaudeKey().then(onChange, onError)} />
         </p>
       ) : (
         <>
@@ -265,3 +262,4 @@ function AddModel({ onAdded, onError }: { onAdded: () => Promise<void>; onError:
     </form>
   )
 }
+

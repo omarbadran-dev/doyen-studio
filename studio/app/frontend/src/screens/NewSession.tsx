@@ -38,7 +38,7 @@ export default function NewSession(props: {
   const rest = (ais ?? []).filter((ai) => !usable.includes(ai))
 
   return (
-    <section className="empty-work arrive">
+    <section className="empty-work arrive" aria-label={t.newSession.title}>
       <div className="lattice-fade center" aria-hidden="true">
         <div className="lattice" />
       </div>
@@ -78,14 +78,29 @@ export default function NewSession(props: {
         {t.newSession.terminal}
       </h2>
       <div className="chips">
-        {props.tools
-          .filter((tool) => tool.found)
-          .map((tool) => (
-            <button key={tool.id} className="chip" disabled={props.busy} onClick={() => props.onTerminal(tool.id)}>
-              <bdi>{tool.name}</bdi>
-            </button>
-          ))}
+        {/* A tool that isn't installed stays in the list, greyed, so the person knows it exists (#260). */}
+        {props.tools.map((tool) => (
+          <button
+            key={tool.id}
+            className="chip"
+            disabled={props.busy || !tool.found}
+            title={tool.found ? undefined : t.newSession.notInstalled}
+            onClick={() => props.onTerminal(tool.id)}
+          >
+            <bdi>{tool.name}</bdi>
+          </button>
+        ))}
       </div>
+      {props.tools.some((tool) => !tool.found) && (
+        <p className="muted small">
+          {t.newSession.installHint(
+            props.tools
+              .filter((tool) => !tool.found)
+              .map((tool) => tool.name)
+              .join(lang === 'ar' ? '، ' : ', '),
+          )}
+        </p>
+      )}
     </section>
   )
 }

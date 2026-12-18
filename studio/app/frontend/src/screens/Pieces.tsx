@@ -35,7 +35,7 @@ export default function Pieces({ onError }: { onError: (error: unknown) => void 
     }, onError)
 
   return (
-    <div className="pieces">
+    <div className="pieces" role="region" aria-label={t.pieces.title}>
       <div className="preview-bar pieces-bar">
         <span>{site?.react ? t.pieces.siteAt(site.dir || '.') : t.pieces.noSite}</span>
         <Segmented<Motion>

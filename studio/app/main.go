@@ -123,7 +123,7 @@ func main() {
 		Title:            "Doyen Studio",
 		Width:            1360,
 		Height:           860,
-		MinWidth:         420,
+		MinWidth:         760, // room for the sidebar beside the work; narrower squeezed both (#260)
 		MinHeight:        520,
 		BackgroundColour: application.NewRGB(251, 246, 238),
 		URL:              "/",

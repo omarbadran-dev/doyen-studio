@@ -73,6 +73,7 @@ type terminal struct {
 	process terminalProcess
 	recent  []byte // the latest output, for a window that shows the session later
 	printed int
+	number  int // its place among the tool's open sessions, for its name
 }
 
 // keptOutput is how much of each session's output can be shown again.
@@ -88,7 +89,7 @@ type TerminalService struct {
 
 	mu      sync.Mutex
 	open    []*terminal
-	started map[string]int // how many sessions each tool has had, for their names
+	started map[string]int // how many sessions each tool has had, so every id stays unique
 }
 
 var errNoSession = noSession{}
@@ -163,9 +164,12 @@ func (s *TerminalService) start(dir, tool string, args []string, cols, rows int)
 	t := &terminal{
 		Session: Session{ID: fmt.Sprintf("%s-%d", spec.id, s.started[spec.id]), Tool: spec.id, Name: spec.name, Running: true},
 		process: process,
+		number:  s.freeNumber(spec.id),
 	}
-	if n := s.started[spec.id]; n > 1 {
-		t.Name = fmt.Sprintf("%s %d", spec.name, n)
+	// The name takes the lowest number no open session of the tool has, so a lone
+	// Claude after closing the first one is "Claude" again, not "Claude 2" (#260).
+	if t.number > 1 {
+		t.Name = fmt.Sprintf("%s %d", spec.name, t.number)
 	}
 	s.open = append(s.open, t)
 	session := t.Session
@@ -178,6 +182,21 @@ func (s *TerminalService) start(dir, tool string, args []string, cols, rows int)
 		process.Close() // closing the console flushes the last output and ends follow
 	}()
 	return session, nil
+}
+
+// freeNumber is the lowest number, from 1, that no open session of tool has. s.mu is held.
+func (s *TerminalService) freeNumber(tool string) int {
+	taken := map[int]bool{}
+	for _, t := range s.open {
+		if t.Tool == tool {
+			taken[t.number] = true
+		}
+	}
+	n := 1
+	for taken[n] {
+		n++
+	}
+	return n
 }
 
 // History returns what a session has printed so far.

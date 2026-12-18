@@ -43,7 +43,7 @@ export default function Journey(props: {
   const walked = Math.min(Math.max(project.stage - 1, 0), total - 1) / (total - 1)
 
   return (
-    <div className="journey view">
+    <div className="journey view" role="region" aria-label={t.nav.journey}>
       <Segmented
         label={t.journey.look}
         value={look}

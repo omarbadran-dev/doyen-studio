@@ -64,7 +64,7 @@ export default function SessionMap(props: {
   }, [dark, calm])
 
   return (
-    <div className={`map view ${flat ? 'flat' : ''}`}>
+    <div className={`map view ${flat ? 'flat' : ''}`} role="region" aria-label={t.nav.map}>
       <div className="lattice-fade center" aria-hidden="true">
         <div className="lattice" />
       </div>
