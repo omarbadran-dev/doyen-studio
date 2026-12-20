@@ -1,5 +1,5 @@
 // Fonts and sizes: picked from a short list, shown live, with a way back to the start.
-import { MONO_FONTS, fontsFor } from '../fonts'
+import { MONO_FONTS, fontsFor, onComputer } from '../fonts'
 import { useSettings } from '../settings'
 import { Segmented } from '../ui/Segmented'
 
@@ -25,7 +25,7 @@ export default function TypeSettings() {
           <select value={font} onChange={(e) => set({ font: e.target.value })}>
             {fonts.map((f) => (
               <option key={f.key} value={f.key} style={{ fontFamily: f.stack }}>
-                {f.key === 'system' ? t.settings.systemFont : f.name}
+                {f.key === 'system' ? t.settings.systemFont : f.key === 'plex' || onComputer(f.name) ? f.name : t.settings.notOnComputer(f.name)}
               </option>
             ))}
           </select>
@@ -49,7 +49,7 @@ export default function TypeSettings() {
           <select value={type.mono} onChange={(e) => set({ mono: e.target.value })}>
             {MONO_FONTS.map((f) => (
               <option key={f.key} value={f.key} style={{ fontFamily: f.stack }}>
-                {f.name}
+                {onComputer(f.name) ? f.name : t.settings.notOnComputer(f.name)}
               </option>
             ))}
           </select>

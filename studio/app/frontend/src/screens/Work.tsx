@@ -6,6 +6,7 @@ import type { Stage } from '../i18n'
 import { useSettings } from '../settings'
 import { showTerminal } from '../terminals'
 import { ForwardArrow, Icon } from '../ui/icons'
+import TwoStep from '../ui/TwoStep'
 import ChatView from './Chat'
 import NewSession from './NewSession'
 
@@ -85,10 +86,23 @@ export default function Work(props: {
               </button>
             </div>
             <span className="muted small">{session.running ? t.rail.running : t.rail.ended}</span>
-            <button className="ghost" onClick={() => props.onStopTerminal(session.id)}>
-              <Icon name="stop" size={15} />
-              {t.work.stop}
-            </button>
+            <TwoStep
+              className="ghost"
+              ask={session.running}
+              label={
+                <>
+                  <Icon name="stop" size={15} />
+                  {t.work.stop}
+                </>
+              }
+              sure={
+                <>
+                  <Icon name="stop" size={15} />
+                  {t.work.stopSure}
+                </>
+              }
+              onConfirm={() => props.onStopTerminal(session.id)}
+            />
           </div>
           <TerminalView key={session.id} id={session.id} />
         </section>

@@ -1,6 +1,6 @@
 // The app: the start screen until a project is open, then the workshop.
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Events } from '@wailsio/runtime'
+import { Clipboard, Events } from '@wailsio/runtime'
 import {
   AIService,
   AppService,
@@ -22,6 +22,7 @@ import type { Project } from '../bindings/github.com/omarbadran-dev/Doyen/studio
 import type { Today } from '../bindings/github.com/omarbadran-dev/Doyen/studio/app/internal/stats'
 import { dropChat, setDraft } from './chats'
 import Loading from './Loading'
+import UpdateNotice from './shell/UpdateNotice'
 import About from './screens/About'
 import Files from './screens/Files'
 import History from './screens/History'
@@ -29,6 +30,7 @@ import Journey from './screens/Journey'
 import Settings from './screens/Settings'
 import Start from './screens/Start'
 import Work from './screens/Work'
+import type { Strings } from './i18n'
 import { useSettings } from './settings'
 import Panel from './shell/Panel'
 import { useAlertText, usePlanLimits } from './shell/Usage'
@@ -569,18 +571,38 @@ export default function App() {
         </div>
       )}
 
-      {note && !loading && <Toast note={note} onClose={() => setNote(null)} />}
+      {note && !loading && <Toast note={note} t={t} onClose={() => setNote(null)} />}
+      {!loading && <UpdateNotice />}
     </>
   )
 }
 
-function Toast({ note, onClose }: { note: Note; onClose: () => void }) {
+// Good news leaves by itself; an error stays until it is closed, and can be copied (#260).
+function Toast({ note, t, onClose }: { note: Note; t: Strings; onClose: () => void }) {
+  const [copied, setCopied] = useState(false)
   useEffect(() => {
+    setCopied(false)
+    if (note.error) return
     const timer = setTimeout(onClose, 8000)
     return () => clearTimeout(timer)
   }, [note])
+  if (note.error) {
+    return (
+      <div className="toast error" role="alert">
+        <p dir="auto">{note.text}</p>
+        <div className="toast-actions">
+          <button className="toast-button" onClick={() => void Clipboard.SetText(note.text).then(() => setCopied(true))}>
+            {copied ? t.common.copied : t.common.copy}
+          </button>
+          <button className="toast-button" aria-label={t.common.close} title={t.common.close} onClick={onClose}>
+            ✕
+          </button>
+        </div>
+      </div>
+    )
+  }
   return (
-    <div className={`toast ${note.error ? 'error' : ''}`} role={note.error ? 'alert' : 'status'} onClick={onClose}>
+    <div className="toast" role="status" onClick={onClose}>
       {!note.error && <Lotus />}
       <div>
         <p dir="auto">{note.text}</p>

@@ -84,7 +84,7 @@ func TestStatusLineKeepsTheWindowsAndPrintsALine(t *testing.T) {
 	if err := StatusLine(home, claudeHome, []byte(statusInputJSON), &out, time.Unix(1790000000, 0)); err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.TrimSpace(out.String()); got != "5h 84% · week 12%" {
+	if got := strings.TrimSpace(out.String()); got != "Session 84% used · Week 12% used" {
 		t.Errorf("line = %q", got)
 	}
 	use, _ := Load(home, "claude", time.Unix(1790000000, 0))
@@ -111,7 +111,7 @@ func TestStatusLineShowsThePersonsOwn(t *testing.T) {
 	os.WriteFile(filepath.Join(claudeHome, "settings.json"), []byte(`{"statusLine":{"type":"command","command":"x `+StatusLineFlag+` y"}}`), 0o600)
 	out.Reset()
 	StatusLine(home, claudeHome, []byte(statusInputJSON), &out, time.Unix(1790000000, 0))
-	if !strings.HasPrefix(out.String(), "5h ") {
+	if !strings.HasPrefix(out.String(), "Session ") {
 		t.Errorf("line = %q", out.String())
 	}
 }

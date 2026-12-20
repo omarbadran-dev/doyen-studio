@@ -3,6 +3,10 @@ export type Lang = 'en' | 'ar';
 
 export const REPO = 'https://github.com/omarbadran-dev/doyen-studio';
 export const RELEASES = `${REPO}/releases`;
+// The installers of the current Studio release, in the download rows' order: Windows, macOS, Linux.
+export const STUDIO_VERSION = '0.1.0';
+const FILES = `${REPO}/releases/download/studio-v${STUDIO_VERSION}/doyen-studio-${STUDIO_VERSION}`;
+export const INSTALLERS = [`${FILES}-windows-x64-setup.exe`, `${FILES}-macos.dmg`, `${FILES}-linux-x86_64.AppImage`];
 export const SITE = 'https://doyen.onlinenow-eg.com';
 export const CMD_WIN = `irm ${SITE}/install.ps1 | iex`;
 export const CMD_UNIX = `curl -fsSL ${SITE}/install.sh | sh`;
@@ -76,7 +80,7 @@ const en = {
       ['Your computer', 'Your work stays in your folders. Sharing with your team is off until you turn it on, and nobody joins without your yes.'],
     ],
     build: 'Build it yourself',
-    buildNote: 'Needs Go and Wails 3.',
+    buildNote: 'Needs Go, Node.js and Wails 3.',
   },
   download: {
     title: 'Download',
@@ -160,7 +164,7 @@ const ar: typeof en = {
       ['جهازك', 'شغلك بيفضل في فولدراتك. والمشاركة مع فريقك مقفولة لحد ما تفتحها، ومحدش بيدخل من غير موافقتك.'],
     ],
     build: 'ابنيه بنفسك',
-    buildNote: 'محتاج Go وWails 3.',
+    buildNote: 'محتاج Go وNode.js وWails 3.',
   },
   download: {
     title: 'التحميل',

@@ -47,3 +47,25 @@ export function stackFor(key: string, lang: string): string {
 export function monoStack(key: string): string {
   return (MONO_FONTS.find((f) => f.key === key) ?? MONO_FONTS[0]).stack
 }
+
+const seen = new Map<string, boolean>()
+
+/**
+ * Whether the computer has a font (#260): Studio ships only its Arabic face, so a font in the
+ * list may be missing, and picking it would change nothing. Text drawn in the font is measured
+ * against two fallbacks; if it matches both, the font isn't there.
+ */
+export function onComputer(name: string): boolean {
+  const known = seen.get(name)
+  if (known !== undefined) return known
+  const draw = document.createElement('canvas').getContext('2d')
+  if (!draw) return true
+  const sample = 'mmmmmmmmmmlli1WW@#ابتث'
+  const width = (font: string) => {
+    draw.font = `72px ${font}`
+    return draw.measureText(sample).width
+  }
+  const here = ['monospace', 'serif'].some((generic) => width(`"${name}", ${generic}`) !== width(generic))
+  seen.set(name, here)
+  return here
+}

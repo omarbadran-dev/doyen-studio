@@ -129,7 +129,6 @@ export default function Composer({ chat, onError }: { chat: Chat; onError: (erro
           </button>
           {writing && <span className="muted small">{t.chat.transcribing}</span>}
           <span className="grow" />
-          <ModelPicker chat={chat} onError={onError} />
           {busy ? (
             <button type="button" className="primary pause" onClick={() => ChatService.Stop(chat.id).catch(onError)}>
               <Icon name="pause" size={16} />
@@ -144,37 +143,6 @@ export default function Composer({ chat, onError }: { chat: Chat; onError: (erro
         </div>
       </div>
     </form>
-  )
-}
-
-/** Which model answers next. "Auto" lets Studio pick for each message. */
-function ModelPicker({ chat, onError }: { chat: Chat; onError: (error: unknown) => void }) {
-  const { t } = useSettings()
-  const models = chat.models ?? []
-  if (!chat.canRoute && models.length === 0) return null
-  const value = chat.auto ? 'auto' : chat.model
-  const label = (id: string) => models.find((model) => model.id === id)?.label ?? id
-  return (
-    <select
-      className="model-picker"
-      aria-label={t.chat.model}
-      title={t.chat.model}
-      value={value}
-      disabled={chat.state === 'connecting'}
-      onChange={(event) => ChatService.SetModel(chat.id, event.target.value).catch(onError)}
-    >
-      {chat.canRoute && <option value="auto">{t.chat.auto(label(chat.model))}</option>}
-      {!chat.canRoute && !models.some((model) => model.id === value) && (
-        <option value={value} disabled>
-          {t.chat.aiPicks}
-        </option>
-      )}
-      {models.map((model) => (
-        <option key={model.id} value={model.id}>
-          {model.label}
-        </option>
-      ))}
-    </select>
   )
 }
 

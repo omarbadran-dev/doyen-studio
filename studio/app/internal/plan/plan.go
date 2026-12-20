@@ -192,18 +192,18 @@ func StatusLine(home, claudeHome string, input []byte, out io.Writer, now time.T
 }
 
 // Short is the line Studio shows when the person has no status line of their
-// own: 5h 42% · week 12%.
+// own, in full words so it reads without a key (#260): Session 42% used · Week 12% used.
 func Short(windows []Window) string {
 	var parts []string
 	for _, w := range windows {
 		label := w.Name
 		switch w.Name {
 		case FiveHour:
-			label = "5h"
+			label = "Session"
 		case SevenDay:
-			label = "week"
+			label = "Week"
 		}
-		parts = append(parts, fmt.Sprintf("%s %.0f%%", label, w.Used))
+		parts = append(parts, fmt.Sprintf("%s %.0f%% used", label, w.Used))
 	}
 	if len(parts) == 0 {
 		return "Doyen Studio"
