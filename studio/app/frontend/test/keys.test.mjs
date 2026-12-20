@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_KEYS, clash, comboOf, keysFor, show } from '../src/keys.ts'
+import { DEFAULT_KEYS, clash, comboOf, keysFor, shortcutKey, show } from '../src/keys.ts'
 
 const press = (code, mods = {}) => ({ code, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, ...mods })
 
@@ -34,4 +34,13 @@ test("the person's own keys win, and two actions can't share keys", () => {
   assert.equal(clash(keys, 'settings', 'Mod+J'), 'panel')
   assert.equal(clash(keys, 'panel', 'Mod+J'), null)
   assert.equal(clash(keys, 'panel', 'off'), null)
+})
+
+test('copy and paste keys work with an Arabic keyboard layout', () => {
+  // The key marked C types "ؤ" and the key marked V types "ر" on an Arabic layout.
+  assert.equal(shortcutKey({ key: 'ؤ', code: 'KeyC' }), 'c')
+  assert.equal(shortcutKey({ key: 'ر', code: 'KeyV' }), 'v')
+  assert.equal(shortcutKey({ key: 'C', code: 'KeyC' }), 'c')
+  assert.equal(shortcutKey({ key: 'Insert', code: 'Insert' }), 'insert')
+  assert.equal(shortcutKey({ key: 'v' }), 'v')
 })

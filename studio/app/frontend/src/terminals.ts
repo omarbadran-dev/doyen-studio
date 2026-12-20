@@ -4,6 +4,7 @@ import { Clipboard, Events } from '@wailsio/runtime'
 import { FitAddon } from '@xterm/addon-fit'
 import { Terminal } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
+import { shortcutKey } from './keys'
 import { TerminalService, type Output } from '../bindings/github.com/omarbadran-dev/Doyen/studio/app'
 import { forTerminal } from './ui/arabic'
 
@@ -120,7 +121,7 @@ function pasteInto(term: Terminal) {
 function copyAndPaste(term: Terminal, box: HTMLElement) {
   term.attachCustomKeyEventHandler((event) => {
     if (event.type !== 'keydown') return true
-    const key = event.key.toLowerCase()
+    const key = shortcutKey(event)
     const mod = mac ? event.metaKey : event.ctrlKey
     if (mod && key === 'c' && (event.shiftKey || term.hasSelection())) {
       event.preventDefault()
