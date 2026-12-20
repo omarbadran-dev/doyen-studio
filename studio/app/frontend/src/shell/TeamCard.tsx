@@ -25,6 +25,8 @@ export function TeamCard(props: { project: string; onError: (error: unknown) => 
   const [news, setNews] = useState('')
   const [relay, setRelay] = useState('')
   const [people, setPeople] = useState<TeamPeople | null>(null)
+  // The person whose removal waits for a second press, to confirm it.
+  const [removing, setRemoving] = useState<string | null>(null)
 
   useEffect(() => {
     setInvite(null)
@@ -145,6 +147,23 @@ export function TeamCard(props: { project: string; onError: (error: unknown) => 
                   ) : null
                 })}
               </div>
+              {status?.role === 'owner' && person.id !== people.me && !person.owner && (
+                <button
+                  className="secondary small"
+                  aria-label={t.team.removeOf(person.name)}
+                  onBlur={() => setRemoving(null)}
+                  onClick={() =>
+                    removing === person.id
+                      ? act(async () => {
+                          setRemoving(null)
+                          setPeople(await TeamService.RemoveDevice(person.id))
+                        })
+                      : setRemoving(person.id)
+                  }
+                >
+                  {removing === person.id ? t.team.removeSure : t.team.remove}
+                </button>
+              )}
             </div>
           ))}
           <p className="muted small">{t.team.rolesHint}</p>
