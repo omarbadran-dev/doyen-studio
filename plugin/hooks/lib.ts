@@ -71,3 +71,17 @@ export function normalizeTool(input: HookInput): {
   }
   return { tool: name, toolInput };
 }
+
+/**
+ * A command made safe for a log line: values given to environment settings and to flags that
+ * carry secrets are hidden, so `VERCEL_TOKEN=abc vercel --prod` is kept as `VERCEL_TOKEN=… vercel --prod`.
+ */
+export function redact(command: string): string {
+  return command
+    .replace(/\b([A-Za-z_][A-Za-z0-9_]*)=("[^"]*"|'[^']*'|\S+)/g, '$1=…')
+    .replace(
+      /(--?[\w-]*(?:token|secret|password|passwd|pass|key|auth)[\w-]*)(\s+|=)(?!-)("[^"]*"|'[^']*'|\S+)/gi,
+      '$1$2…',
+    )
+    .replace(/\b(?:gh[pousr]|github_pat|sk|xox[bp]|AKIA)[-_A-Za-z0-9]{12,}/g, '…');
+}

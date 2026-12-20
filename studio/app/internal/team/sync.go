@@ -142,7 +142,7 @@ func CopyName(rel, device string) string {
 // sync brings the owner's folder and a device's copy in step. Work done on
 // only one side goes to the other; a file changed on both is merged, or, when
 // both changed the same part, the device's version is kept beside it.
-func (h *Host) sync(c *channel, device Device, theirs Hashes) error {
+func (h *Host) sync(c *channel, device Device, theirs Hashes, pass []byte) error {
 	h.syncing.Lock()
 	defer h.syncing.Unlock()
 	base := h.Base(device)
@@ -162,6 +162,13 @@ func (h *Host) sync(c *channel, device Device, theirs Hashes) error {
 		case o == t:
 		case t == b:
 			toThem[rel] = true
+		case RunsCode(rel):
+			// Files that other tools run, and the team itself, change only
+			// on the owner's computer. A teammate's version waits beside it.
+			both = append(both, rel)
+			if t != "" {
+				need = append(need, rel)
+			}
 		case o == b:
 			report.Got = append(report.Got, rel)
 			if t != "" {
@@ -174,7 +181,7 @@ func (h *Host) sync(c *channel, device Device, theirs Hashes) error {
 			}
 		}
 	}
-	if err := c.send(message{Kind: kindNeed, Paths: need}); err != nil {
+	if err := c.send(message{Kind: kindNeed, Paths: need, Proof: proofOf(pass, c.session, "owner")}); err != nil {
 		return err
 	}
 	got := map[string][]byte{}
@@ -204,6 +211,18 @@ func (h *Host) sync(c *channel, device Device, theirs Hashes) error {
 	for _, rel := range both {
 		mine, _ := os.ReadFile(filepath.Join(h.Dir, filepath.FromSlash(rel)))
 		other, gone := got[rel], theirs[rel] == ""
+		if RunsCode(rel) {
+			if !gone {
+				copyRel := CopyName(rel, device.Name)
+				if err := h.put(copyRel, other, false); err != nil {
+					return err
+				}
+				report.Copies = append(report.Copies, copyRel)
+				toThem[copyRel] = true
+			}
+			toThem[rel] = true
+			continue
+		}
 		switch {
 		case ours[rel] == "": // we deleted it, they changed it: keep their change
 			if err := h.put(rel, other, false); err != nil {
@@ -268,6 +287,32 @@ func (h *Host) sync(c *channel, device Device, theirs Hashes) error {
 	return nil
 }
 
+// ErrRejoin is a device the owner knows, without a valid pass: it joined
+// before devices had one, or the owner took it off the team.
+var ErrRejoin = errors.New("this device has to join the project again")
+
+// ErrNotOwner is an answer from a computer that is not the owner's.
+var ErrNotOwner = errors.New("the computer that answered is not the owner's")
+
+// RunsCode says whether a shared file is one that tools run by themselves, or
+// the team itself: Claude Code's and VS Code's settings, MCP servers, git
+// hooks, CI, npm scripts and team.json. Only the owner's computer changes
+// them; a teammate's version is kept beside the file, for the owner to read.
+func RunsCode(rel string) bool {
+	rel = strings.ToLower(rel)
+	base := path.Base(rel)
+	for _, folder := range []string{".claude/", ".vscode/", ".husky/", ".github/", ".idea/", ".devcontainer/"} {
+		if strings.HasPrefix(rel, folder) || strings.Contains(rel, "/"+folder) {
+			return true
+		}
+	}
+	switch base {
+	case ".mcp.json", ".envrc", "package.json", "team.json", ".npmrc", ".yarnrc.yml", "makefile", "taskfile.yml":
+		return true
+	}
+	return false
+}
+
 // put writes a file into the shared folder, or deletes it.
 func (h *Host) put(rel string, data []byte, gone bool) error {
 	return putFile(h.Dir, rel, data, gone)
@@ -319,17 +364,30 @@ func Sync(ctx context.Context, invite Invite, device Device, dir string, base Ba
 	}
 	was := base.Hashes()
 	c := newChannel(conn, invite.Key)
-	if err := c.send(message{Kind: kindHello, Device: &device, Sync: true, Hashes: mine}); err != nil {
+	nonce, err := c.start()
+	if err != nil {
+		return SyncReport{}, err
+	}
+	hello := message{Kind: kindHello, Device: &device, Sync: true, Hashes: mine, Nonce: nonce}
+	if len(invite.Pass) == 32 {
+		hello.Proof = proofOf(invite.Pass, c.session, "device")
+	}
+	if err := c.send(hello); err != nil {
 		return SyncReport{}, err
 	}
 	answer, err := c.receive(time.Minute)
 	switch {
 	case err != nil:
 		return SyncReport{}, err
+	case answer.Kind == kindDenied && answer.Why == whyRejoin:
+		return SyncReport{}, ErrRejoin
 	case answer.Kind == kindDenied:
 		return SyncReport{}, ErrDenied
 	case answer.Kind != kindNeed:
 		return SyncReport{}, errors.New("the owner's computer answered something unexpected")
+	case !validProof(invite.Pass, c.session, answer.Proof, "owner"):
+		// Every member has the members' key; only the owner has this device's pass.
+		return SyncReport{}, ErrNotOwner
 	}
 	report := SyncReport{}
 	var received []string

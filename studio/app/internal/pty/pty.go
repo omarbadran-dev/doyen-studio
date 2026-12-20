@@ -11,7 +11,9 @@ import (
 	"os"
 	"os/exec"
 	"sync"
+	"sync/atomic"
 	"syscall"
+	"time"
 
 	"golang.org/x/sys/unix"
 )
@@ -23,6 +25,7 @@ type Process struct {
 
 	mu     sync.Mutex
 	closed bool
+	ended  atomic.Bool // the program has ended and Wait has its exit code
 }
 
 // Start runs program with args in dir, with env, in a new terminal of the given size.
@@ -86,6 +89,7 @@ func (p *Process) Resize(cols, rows int) error {
 // Wait blocks until the program ends and returns its exit code. Call it once.
 func (p *Process) Wait() int {
 	err := p.cmd.Wait()
+	p.ended.Store(true)
 	var exit *exec.ExitError
 	switch {
 	case err == nil:
@@ -107,8 +111,16 @@ func (p *Process) Close() error {
 	p.closed = true
 	// The program leads its own session, so its process group has its id.
 	// Hanging up is what a terminal window does when it closes.
-	if p.cmd.ProcessState == nil {
-		_ = syscall.Kill(-p.cmd.Process.Pid, syscall.SIGHUP)
+	if !p.ended.Load() {
+		group := -p.cmd.Process.Pid
+		_ = syscall.Kill(group, syscall.SIGHUP)
+		// A program that ignores the hang-up is stopped for good a little later,
+		// so nothing is left running after its terminal is gone.
+		time.AfterFunc(3*time.Second, func() {
+			if !p.ended.Load() {
+				_ = syscall.Kill(group, syscall.SIGKILL)
+			}
+		})
 	}
 	return p.master.Close()
 }

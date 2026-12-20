@@ -860,6 +860,9 @@ const ar = {
     rolesOf: (name: string) => `أدوار ${name}`,
     role: (role: string) => ({ design: 'تصميم', pdfs: 'ورق وPDF', meetings: 'اجتماعات', build: 'بناء' })[role] ?? role,
     rolesHint: 'المهمة اللي ليها دور بتروح للي معاه الدور ده، والـ AI اللي على جهازه هو بس اللي يشتغل عليها، بحسابه. محدش بيشغّل طلب على حساب حد تاني.',
+    remove: 'شيله من الفريق',
+    removeSure: 'متأكد؟ اضغط تاني للشيل',
+    removeOf: (name: string) => `شيل ${name} من الفريق`,
   },
   settings: {
     title: 'الإعدادات',
@@ -1781,6 +1784,9 @@ const en: Strings = {
     rolesOf: (name: string) => `${name}'s roles`,
     role: (role: string) => ({ design: 'Design', pdfs: 'Papers and PDFs', meetings: 'Meetings', build: 'Build' })[role] ?? role,
     rolesHint: "A task with a role goes to whoever has it, and only the AI on their computer works on it, with their own account. Nobody's request runs on someone else's account.",
+    remove: 'Take off the team',
+    removeSure: 'Sure? Press again to remove',
+    removeOf: (name: string) => `Take ${name} off the team`,
   },
   settings: {
     title: 'Settings',

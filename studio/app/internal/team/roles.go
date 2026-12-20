@@ -56,6 +56,14 @@ func (p *People) Add(d Device, owner bool) bool {
 }
 
 // SetRoles gives a person their roles, keeping only known ones.
+// Remove takes a person off the team, but never the owner. It says whether
+// anything changed.
+func (p *People) Remove(id string) bool {
+	before := len(p.People)
+	p.People = slices.DeleteFunc(p.People, func(person Person) bool { return person.ID == id && !person.Owner })
+	return len(p.People) != before
+}
+
 func (p *People) SetRoles(id string, roles []string) error {
 	for i, person := range p.People {
 		if person.ID == id {
