@@ -16,6 +16,7 @@ import {
   normalizeTool,
   projectRoot,
   readInput,
+  redact,
   sessionKey,
   usesPowerShell,
   type HookInput,
@@ -70,7 +71,7 @@ try {
   context.session = sessionKey(input);
   context.action =
     tool === 'Bash'
-      ? String(toolInput.command ?? '')
+      ? redact(String(toolInput.command ?? ''))
           .trim()
           .split(/\s+/)
           .slice(0, 3)

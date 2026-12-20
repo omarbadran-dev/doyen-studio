@@ -26,6 +26,7 @@ import {
   classify,
   doyenBuilds,
   doyenCommand,
+  ownRecordDirs,
   patchFiles,
 } from '../../plugin/hooks/classify.ts';
 import {
@@ -34,7 +35,14 @@ import {
   hasBuildConsent,
   recordBuildConsent,
 } from '../../plugin/check/project.ts';
-import { grantApproval, listApprovals, numbered, visible } from '../../plugin/hooks/approvals.ts';
+import {
+  actionHash,
+  grantApproval,
+  listApprovals,
+  numbered,
+  visible,
+} from '../../plugin/hooks/approvals.ts';
+import { redact } from '../../plugin/hooks/lib.ts';
 import { readEvents } from '../../plugin/check/events.ts';
 import {
   listReleases,
@@ -263,6 +271,68 @@ describe('guard classes', () => {
     expect(bash('prisma db push')).toBe('M');
   });
 
+  it('sees through wrappers, global flags, scaffolders and redirects', () => {
+    for (const [command, cls] of [
+      ['git -C . push origin main', 'P'],
+      ['git -c user.name=x push', 'P'],
+      ["'git' push origin main", 'P'],
+      ['bash -c "npm install lodash"', 'D'],
+      ["sh -c 'npm i lodash'", 'D'],
+      ['bash -lc npm install lodash', 'D'],
+      ['sudo npm install lodash', 'D'],
+      ['env npm install lodash', 'D'],
+      ['timeout 30 npm install lodash', 'D'],
+      ['(npm install lodash)', 'D'],
+      ['true & npm install lodash', 'D'],
+      ['echo $(npm install lodash)', 'D'],
+      ['/usr/bin/npm install lodash', 'D'],
+      ['npm --save-dev install lodash', 'D'],
+      ['npm pkg set dependencies.lodash=^4 && npm install', 'D'],
+      ['npm create vite@latest', 'D'],
+      ['yarn create next-app', 'D'],
+      ['yarn dlx create-x', 'D'],
+      ['pnpx create-x', 'D'],
+      ['npm exec create-x', 'D'],
+      ['pnpm publish', 'P'],
+      ['bun publish', 'P'],
+      ['npm --registry=x publish', 'P'],
+      ['wrangler pages deploy dist', 'P'],
+      ['vercel deploy', 'P'],
+      ['prisma migrate dev', 'M'],
+      ['drizzle-kit migrate', 'M'],
+      ['supabase migration up', 'M'],
+      ['echo SECRET=1 > .env', 'S'],
+      ['echo SECRET=1 >> .ENV', 'S'],
+      ['cp x .env.local', 'S'],
+    ] as const) {
+      expect([command, bash(command)]).toEqual([command, cls]);
+    }
+    for (const command of [
+      'npm test 2>&1 | tail',
+      'echo hi > out.txt',
+      'npm init -y',
+      'git commit -m "fix"',
+      'git log --oneline',
+    ]) {
+      expect([command, bash(command)]).toEqual([command, null]);
+    }
+  });
+
+  it("never lets an agent write Doyen's own records", () => {
+    expect(bash(`echo '{"gate":"off"}' > ~/.config/doyen/gate.json`)).toBe('A');
+    expect(bash('cat x > $XDG_STATE_HOME/doyen/consent.json')).toBe('A');
+    const own = path.join(ownRecordDirs()[0]!, 'x', 'consent.json');
+    expect(classify('Write', { file_path: own, content: '{}' }, root)?.cls).toBe('A');
+  });
+
+  it('reads env files and package.json case-insensitively', () => {
+    expect(classify('Write', { file_path: '.ENV', content: 'A=1' }, root)?.cls).toBe('S');
+    expect(
+      classify('Write', { file_path: 'Package.json', content: '{"dependencies":{"a":"1"}}' }, root)
+        ?.cls,
+    ).toBe('D');
+  });
+
   it('leaves ordinary commands alone', () => {
     mkdirSync(path.join(root, 'node_modules', '.bin'), { recursive: true });
     writeFileSync(path.join(root, 'node_modules', '.bin', 'vite'), '');
@@ -348,6 +418,22 @@ describe('guard classes', () => {
     expect(builds('doyen audit --site=apps/web/out')).toBe(false);
     expect(builds('doyen-check --static')).toBe(false);
     expect(builds('doyen scan')).toBe(false);
+  });
+
+  it('ties a Codex approval to the whole action, nested fields included', () => {
+    const font = actionHash('mcp__figcraft__run', { commands: [{ command: 'font.download' }] });
+    const share = actionHash('mcp__figcraft__run', { commands: [{ command: 'collab.share' }] });
+    expect(font).not.toBe(share);
+    expect(actionHash('X', { b: 1, a: { d: 1, c: 2 } })).toBe(
+      actionHash('X', { a: { c: 2, d: 1 }, b: 1 }),
+    );
+  });
+
+  it('keeps secrets out of log lines', () => {
+    const line = redact('VERCEL_TOKEN=abc123 vercel --prod --token ghp_abcdefghijklmnop123');
+    expect(line).not.toContain('abc123');
+    expect(line).not.toContain('ghp_');
+    expect(line).toContain('vercel --prod');
   });
 
   it('never lets an agent record an approval', () => {

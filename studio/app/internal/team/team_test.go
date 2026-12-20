@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -72,15 +73,25 @@ func owner(t *testing.T, known func(Device) bool, adjust ...func(c *Config, list
 	must(t, err)
 	asks, joined := make(chan Device, 4), make(chan Device, 4)
 	bases := t.TempDir()
+	// A device the owner knows is let back in once it shows its pass. Here a
+	// known device that asks is answered yes, as the owner would.
+	var self atomic.Pointer[Host]
 	config := Config{Dir: dir, Project: "Nour", Key: key, MemberKey: members, Known: known,
-		OnAsk: func(d Device) { asks <- d }, OnJoined: func(d Device) { joined <- d },
-		Base: func(d Device) Base { return Base{Dir: filepath.Join(bases, d.ID)} }}
+		OnAsk: func(d Device) {
+			asks <- d
+			if known(d) {
+				go func() { _ = self.Load().Answer(d.ID, true) }()
+			}
+		},
+		OnJoined: func(d Device) { joined <- d },
+		Base:     func(d Device) Base { return Base{Dir: filepath.Join(bases, d.ID)} }}
 	listen := "127.0.0.1:0"
 	for _, a := range adjust {
 		a(&config, &listen)
 	}
 	host, err := Listen(listen, config)
 	must(t, err)
+	self.Store(host)
 	t.Cleanup(func() { host.Close() })
 	addr := net.JoinHostPort("127.0.0.1", strconv.Itoa(host.Port()))
 	return host, Invite{V: 1, Project: "Nour", Addrs: []string{"127.0.0.1:1", addr}, Key: key}, asks, joined
@@ -150,15 +161,111 @@ func TestTheOwnerSaysNo(t *testing.T) {
 	}
 }
 
-func TestAKnownDeviceNeedsNoAnswer(t *testing.T) {
+func TestADeviceBackWithItsPassNeedsNoAnswer(t *testing.T) {
 	_, invite, asks, _ := owner(t, func(d Device) bool { return d.ID == "dev-4" })
-	joined, err := Join(context.Background(), invite, Device{ID: "dev-4"}, t.TempDir(), func() { t.Error("asked again") })
+	first, err := Join(context.Background(), invite, Device{ID: "dev-4"}, t.TempDir(), func() {})
+	must(t, err)
+	<-asks
+	if len(first.Invite.Pass) != 32 {
+		t.Fatal("no pass for the device")
+	}
+	back := first.Invite
+	back.Key = invite.Key
+	joined, err := Join(context.Background(), back, Device{ID: "dev-4"}, t.TempDir(), func() { t.Error("asked again") })
 	must(t, err)
 	if _, err := os.Stat(filepath.Join(joined.Folder, "project.json")); err != nil {
 		t.Error(err)
 	}
 	if len(asks) != 0 {
 		t.Error("the owner was asked")
+	}
+}
+
+func TestACopiedDeviceIDIsNotEnough(t *testing.T) {
+	_, invite, asks, _ := owner(t, func(d Device) bool { return d.ID == "dev-s" })
+	sara := Device{ID: "dev-s", Name: "Sara"}
+	joined, err := Join(context.Background(), invite, sara, t.TempDir(), func() {})
+	must(t, err)
+	<-asks
+	// Someone with the invite and Sara's id from team.json, but not her pass.
+	copied := joined.Invite
+	copied.Pass = nil
+	if _, err := Sync(context.Background(), copied, sara, t.TempDir(), Base{Dir: t.TempDir()}); !errors.Is(err, ErrRejoin) {
+		t.Errorf("synced without the pass: %v", err)
+	}
+	// With the members' key and someone else's pass, still no.
+	copied.Pass, _ = NewKey()
+	if _, err := Sync(context.Background(), copied, sara, t.TempDir(), Base{Dir: t.TempDir()}); !errors.Is(err, ErrRejoin) {
+		t.Errorf("synced with a wrong pass: %v", err)
+	}
+	// A sync under the invite's key alone is refused too.
+	byInvite := joined.Invite
+	byInvite.Key = invite.Key
+	if _, err := Sync(context.Background(), byInvite, sara, t.TempDir(), Base{Dir: t.TempDir()}); !errors.Is(err, ErrRejoin) {
+		t.Errorf("synced with the invite's key: %v", err)
+	}
+}
+
+func TestARecordedHelloIsRefused(t *testing.T) {
+	host, invite, _, _ := owner(t, func(Device) bool { return false })
+	conn, err := net.Dial("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(host.Port())))
+	must(t, err)
+	defer conn.Close()
+	c := newChannel(conn, invite.Key)
+	_, err = c.start()
+	must(t, err)
+	// The hello of an earlier connection carries that connection's session.
+	nonce := make([]byte, 32)
+	c.session = sessionOf(make([]byte, challengeSize), nonce)
+	must(t, c.send(message{Kind: kindHello, Device: &Device{ID: "dev-r"}, Nonce: nonce}))
+	c.session = nil
+	if m, err := c.receive(5 * time.Second); err == nil {
+		t.Errorf("the owner answered a recorded hello: %+v", m)
+	}
+	if len(host.Asking()) != 0 {
+		t.Error("the owner was asked")
+	}
+}
+
+func TestOnlyTheOwnerCanAnswerASync(t *testing.T) {
+	// A computer with the members' key, but not this device's pass, answers.
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	must(t, err)
+	defer listener.Close()
+	key, _ := NewKey()
+	go func() {
+		conn, err := listener.Accept()
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+		c := newChannel(conn, key)
+		challenge, _ := c.challenge()
+		hello, err := c.receive(5 * time.Second)
+		if err != nil {
+			return
+		}
+		c.session = sessionOf(challenge, hello.Nonce)
+		fake, _ := NewKey()
+		_ = c.send(message{Kind: kindNeed, Proof: proofOf(fake, c.session, "owner")})
+		_, _ = c.receive(5 * time.Second)
+	}()
+	pass, _ := NewKey()
+	invite := Invite{V: 1, Addrs: []string{listener.Addr().String()}, Key: key, Pass: pass}
+	dir := t.TempDir()
+	write(t, dir, "notes.md", "mine")
+	if _, err := Sync(context.Background(), invite, Device{ID: "dev-s"}, dir, Base{Dir: t.TempDir()}); !errors.Is(err, ErrNotOwner) {
+		t.Errorf("took an answer from a computer that is not the owner's: %v", err)
+	}
+}
+
+func TestAnInviteLinkNeverCarriesAPass(t *testing.T) {
+	key, _ := NewKey()
+	link := Invite{V: 1, Addrs: []string{"127.0.0.1:1"}, Key: key, Pass: key}.Link()
+	back, err := ParseLink(link)
+	must(t, err)
+	if back.Pass != nil {
+		t.Error("the pass went into the link")
 	}
 }
 

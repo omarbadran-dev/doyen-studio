@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -21,7 +21,8 @@ test('it runs in the folder, passes the arguments on, and returns the exit code'
     (await import('node:fs')).readFileSync(path.join(dir, 'seen.json'), 'utf8'),
   );
   assert.deepEqual(seen.args, ['--resume']);
-  assert.equal(path.resolve(seen.cwd).toLowerCase(), path.resolve(dir).toLowerCase());
+  // realpath: on macOS the temporary folder is a link (/var is /private/var).
+  assert.equal(realpathSync(seen.cwd).toLowerCase(), realpathSync(dir).toLowerCase());
 });
 
 test('a program that is not there is reported, with exit code 1', async () => {

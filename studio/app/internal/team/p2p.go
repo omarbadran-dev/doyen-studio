@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"log"
 	"net"
@@ -185,11 +184,7 @@ func (h *Host) useP2P(stop chan struct{}) {
 	}
 	defer node.Close()
 	node.SetStreamHandler(protocolID, func(s network.Stream) {
-		conn := streamConn{Stream: s}
-		defer conn.Close()
-		if err := h.welcome(newChannel(conn, h.Key, h.MemberKey)); err != nil && !errors.Is(err, errNotTheKey) {
-			log.Printf("team: %v", err)
-		}
+		h.handle(streamConn{Stream: s})
 	})
 	wait := time.Second
 	for {

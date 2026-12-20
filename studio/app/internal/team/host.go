@@ -1,6 +1,8 @@
 package team
 
 import (
+	"bytes"
+	"crypto/rand"
 	"errors"
 	"log"
 	"net"
@@ -35,7 +37,18 @@ type Config struct {
 	Identity  []byte                   // this computer's libp2p key, so its peer ID stays the same
 	Local     bool                     // tell the local network, by mDNS, where to find this project
 	Reach     func() Reach             // where the team finds this computer now, sent with each sync
+	// Pass is the secret a device got when it joined, or nil; NewPass makes
+	// and keeps a new one. Kept on the owner's computer only. Without them,
+	// passes last as long as the Host.
+	Pass    func(Device) []byte
+	NewPass func(Device) ([]byte, error)
 }
+
+// maxConnections is how many connections are served at once. More wait.
+const maxConnections = 16
+
+// maxAsking is how many new devices may wait for the owner's answer at once.
+const maxAsking = 8
 
 // Host shares one project folder with the devices its owner approves.
 type Host struct {
@@ -47,6 +60,8 @@ type Host struct {
 	syncing  sync.Mutex // one sync at a time changes the folder
 	stop     chan struct{}
 	unlocal  func()
+	slots    chan struct{}     // one per connection being served
+	passes   map[string][]byte // when Config has no Pass and NewPass
 }
 
 // Listen starts sharing on addr, such as ":0" for any free port on every
@@ -56,7 +71,8 @@ func Listen(addr string, config Config) (*Host, error) {
 	if err != nil {
 		return nil, err
 	}
-	h := &Host{Config: config, listener: listener, waiting: map[string]chan bool{}, asking: map[string]Device{}, stop: make(chan struct{})}
+	h := &Host{Config: config, listener: listener, waiting: map[string]chan bool{}, asking: map[string]Device{}, stop: make(chan struct{}),
+		slots: make(chan struct{}, maxConnections), passes: map[string][]byte{}}
 	go h.serve()
 	rooms := []string{Room(config.Key)}
 	if len(config.MemberKey) == 32 {
@@ -132,16 +148,50 @@ func (h *Host) serve() {
 		if err != nil {
 			return
 		}
-		go func() {
-			defer conn.Close()
-			if err := h.welcome(newChannel(conn, h.Key, h.MemberKey)); err != nil && !errors.Is(err, errNotTheKey) {
-				log.Printf("team: %v", err)
-			}
-		}()
+		go h.handle(conn)
 	}
 }
 
+// handle serves one connection, from the network or through the relay.
+func (h *Host) handle(conn net.Conn) {
+	defer conn.Close()
+	h.slots <- struct{}{}
+	defer func() { <-h.slots }()
+	c := newChannel(conn, h.Key, h.MemberKey)
+	c.first = firstMessage
+	if err := h.welcome(c); err != nil && !errors.Is(err, errNotTheKey) {
+		log.Printf("team: %v", err)
+	}
+}
+
+func (h *Host) passOf(device Device) []byte {
+	if h.Pass != nil {
+		return h.Pass(device)
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return h.passes[device.ID]
+}
+
+func (h *Host) newPass(device Device) ([]byte, error) {
+	if h.NewPass != nil {
+		return h.NewPass(device)
+	}
+	pass := make([]byte, 32)
+	if _, err := rand.Read(pass); err != nil {
+		return nil, err
+	}
+	h.mu.Lock()
+	h.passes[device.ID] = pass
+	h.mu.Unlock()
+	return pass, nil
+}
+
 func (h *Host) welcome(c *channel) error {
+	challenge, err := c.challenge()
+	if err != nil {
+		return err
+	}
 	hello, err := c.receive(30 * time.Second)
 	if err != nil {
 		return err
@@ -149,17 +199,31 @@ func (h *Host) welcome(c *channel) error {
 	if hello.Kind != kindHello || hello.Device == nil || hello.Device.ID == "" {
 		return errors.New("no hello")
 	}
+	// A hello made for another connection is a recording, sent again.
+	session := sessionOf(challenge, hello.Nonce)
+	if len(hello.Nonce) != 32 || !bytes.Equal(hello.Session, session) {
+		return errStale
+	}
+	c.session = session
 	device := Device{ID: clean(hello.Device.ID, 64), Name: clean(hello.Device.Name, 80)}
 	if device.Name == "" {
 		device.Name = device.ID
 	}
+	// A device's id is no secret: it is in team.json. What lets a device
+	// back in without asking is the pass it got when it joined.
+	pass := h.passOf(device)
+	proven := h.Known(device) && validProof(pass, session, hello.Proof, "device")
+	byInvite := c.key == [32]byte(h.Key) && len(h.MemberKey) == 32 && !bytes.Equal(h.Key, h.MemberKey)
 	if hello.Sync {
-		if !h.Known(device) {
+		switch {
+		case !h.Known(device):
 			return c.send(message{Kind: kindDenied})
+		case !proven || byInvite:
+			return c.send(message{Kind: kindDenied, Why: whyRejoin})
 		}
-		return h.sync(c, device, hello.Hashes)
+		return h.sync(c, device, hello.Hashes, pass)
 	}
-	if !h.Known(device) {
+	if !proven {
 		if err := c.send(message{Kind: kindWait}); err != nil {
 			return err
 		}
@@ -188,7 +252,12 @@ func (h *Host) welcome(c *channel) error {
 	if err := h.Base(device).Save(h.Dir, hashes); err != nil {
 		return err
 	}
-	if err := c.send(message{Kind: kindDone, Files: len(hashes), Hashes: hashes, Key: h.MemberKey}); err != nil {
+	// A new pass each time a device joins: an older copy of it is cut off.
+	fresh, err := h.newPass(device)
+	if err != nil {
+		return err
+	}
+	if err := c.send(message{Kind: kindDone, Files: len(hashes), Hashes: hashes, Key: h.MemberKey, Pass: fresh}); err != nil {
 		return err
 	}
 	h.OnJoined(device)
@@ -199,6 +268,10 @@ func (h *Host) welcome(c *channel) error {
 func (h *Host) ask(device Device) bool {
 	answer := make(chan bool, 1)
 	h.mu.Lock()
+	if _, ok := h.waiting[device.ID]; !ok && len(h.waiting) >= maxAsking {
+		h.mu.Unlock()
+		return false // too many strangers asking at once
+	}
 	if old, ok := h.waiting[device.ID]; ok {
 		close(old) // the same device asked again: only the newest waits
 	}

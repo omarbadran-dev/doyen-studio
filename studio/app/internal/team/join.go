@@ -38,7 +38,15 @@ func Join(ctx context.Context, invite Invite, device Device, parent string, wait
 	defer stop()
 
 	c := newChannel(conn, invite.Key)
-	if err := c.send(message{Kind: kindHello, Device: &device}); err != nil {
+	nonce, err := c.start()
+	if err != nil {
+		return Joined{}, err
+	}
+	hello := message{Kind: kindHello, Device: &device, Nonce: nonce}
+	if len(invite.Pass) == 32 {
+		hello.Proof = proofOf(invite.Pass, c.session, "device")
+	}
+	if err := c.send(hello); err != nil {
 		return Joined{}, err
 	}
 	answer, err := c.receive(30 * time.Second)
@@ -71,6 +79,7 @@ func Join(ctx context.Context, invite Invite, device Device, parent string, wait
 			if len(m.Key) == 32 {
 				invite.Key = m.Key
 			}
+			invite.Pass = m.Pass
 			return Joined{Folder: folder, Hashes: m.Hashes, Invite: invite}, nil
 		case kindFile:
 			target, ok := inside(folder, m.Path)

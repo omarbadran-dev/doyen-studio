@@ -38,6 +38,7 @@ type TeamService struct {
 	listen   string // where to listen; ":0" is any free port on every network
 
 	mu      sync.Mutex
+	files   sync.Mutex // one change at a time to a project's team file
 	host    *team.Host
 	sharing string // the folder the host shares
 	cancel  context.CancelFunc
@@ -72,7 +73,10 @@ type teamFile struct {
 	Members []byte        `json:"members,omitempty"` // the key devices sync with once they are in
 	Port    int           `json:"port"`              // the same port each time, so a link keeps working after a restart
 	Devices []team.Device `json:"devices"`
-	Relay   string        `json:"relay,omitempty"` // a libp2p relay's multiaddr, for teammates on other networks
+	// Passes are each approved device's secret, which it shows to sync or to
+	// come back without asking. A device's id alone is no proof: it is in team.json.
+	Passes map[string][]byte `json:"passes,omitempty"`
+	Relay  string            `json:"relay,omitempty"` // a libp2p relay's multiaddr, for teammates on other networks
 	// Identity is this computer's libp2p key for the project, so teammates
 	// find the same peer ID through the relay.
 	Identity []byte `json:"identity,omitempty"`
@@ -156,6 +160,14 @@ func (s *TeamService) sync(timeout time.Duration) (team.SyncReport, error) {
 		return report, errOwnerAway()
 	case errors.Is(err, team.ErrDenied):
 		return report, errors.New(lang.T("صاحب المشروع شال الجهاز ده من الفريق", "The project's owner took this computer off the team"))
+	case errors.Is(err, team.ErrRejoin):
+		return report, errors.New(lang.T(
+			"الجهاز ده محتاج ينضم للمشروع تاني بلينك دعوة جديد من صاحبه، عشان المزامنة بقت محمية بمفتاح لكل جهاز",
+			"This computer has to join the project again with a new invite link from its owner: syncing now needs each computer's own key"))
+	case errors.Is(err, team.ErrNotOwner):
+		return report, errors.New(lang.T(
+			"الجهاز اللي رد مش جهاز صاحب المشروع، فماتمش أي تغيير",
+			"The computer that answered is not the project owner's, so nothing was changed"))
 	}
 	return report, err
 }
@@ -284,7 +296,9 @@ func (s *TeamService) invite(fresh bool) (TeamInvite, error) {
 					s.keepCopies(dir, d.Name, r.Copies)
 					s.emit("team:synced", TeamSync{Device: d, Report: r})
 				},
-				Base: func(d team.Device) team.Base { return s.base(dir, d.ID) },
+				Base:    func(d team.Device) team.Base { return s.base(dir, d.ID) },
+				Pass:    func(d team.Device) []byte { return s.pass(dir, d) },
+				NewPass: func(d team.Device) ([]byte, error) { return s.newPass(dir, d) },
 				Reach: func() team.Reach {
 					now, _ := s.read(dir) // the relay may have changed since
 					return team.Reach{Addrs: s.addrs(f.Port), Relay: now.Relay, Peer: peerID}
@@ -365,7 +379,66 @@ func (s *TeamService) known(dir string, d team.Device) bool {
 	return slices.ContainsFunc(f.Devices, func(other team.Device) bool { return other.ID == d.ID })
 }
 
+// pass is the secret an approved device got when it joined, or nil.
+func (s *TeamService) pass(dir string, d team.Device) []byte {
+	s.files.Lock()
+	defer s.files.Unlock()
+	f, _ := s.read(dir)
+	return f.Passes[d.ID]
+}
+
+// newPass makes and keeps a device's secret, replacing any older one.
+func (s *TeamService) newPass(dir string, d team.Device) ([]byte, error) {
+	pass, err := team.NewKey()
+	if err != nil {
+		return nil, err
+	}
+	s.files.Lock()
+	defer s.files.Unlock()
+	f, err := s.read(dir)
+	if err != nil {
+		return nil, err
+	}
+	if f.Passes == nil {
+		f.Passes = map[string][]byte{}
+	}
+	f.Passes[d.ID] = pass
+	return pass, jsonfile.Write(s.file(dir), f)
+}
+
+// RemoveDevice takes a computer off the open project's team: it can no longer
+// sync, and it has to ask the owner again to come back.
+func (s *TeamService) RemoveDevice(id string) (TeamPeople, error) {
+	dir := s.projects.openDir()
+	if dir == "" {
+		return TeamPeople{}, errNoProject
+	}
+	s.files.Lock()
+	f, err := s.read(dir)
+	if err == nil && f.Joined != nil {
+		err = errors.New(lang.T("صاحب المشروع بس هو اللي يشيل أجهزة من الفريق", "Only the project's owner can take computers off the team"))
+	}
+	if err == nil {
+		f.Devices = slices.DeleteFunc(f.Devices, func(d team.Device) bool { return d.ID == id })
+		delete(f.Passes, id)
+		err = jsonfile.Write(s.file(dir), f)
+	}
+	s.files.Unlock()
+	if err != nil {
+		return TeamPeople{}, err
+	}
+	if people, err := team.ReadPeople(dir); err == nil && people.Remove(id) {
+		if err := team.WritePeople(dir, people); err != nil {
+			return TeamPeople{}, err
+		}
+	}
+	s.emit("team:asking", s.Asking())
+	return s.People()
+}
+
 func (s *TeamService) joined(dir string, d team.Device) {
+	s.files.Lock()
+	defer s.files.Unlock()
 	f, err := s.read(dir)
 	if err == nil && !slices.ContainsFunc(f.Devices, func(other team.Device) bool { return other.ID == d.ID }) {
 		f.Devices = append(f.Devices, d)
