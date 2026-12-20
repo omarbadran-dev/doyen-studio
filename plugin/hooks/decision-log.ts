@@ -2,7 +2,7 @@ import { appendFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { buildScript, readJson, recordBuildConsent, sha, stateDir } from '../check/project.ts';
 import { classify } from './classify.ts';
-import { AGENT, normalizeTool, projectRoot, readInput, sessionKey } from './lib.ts';
+import { AGENT, normalizeTool, projectRoot, readInput, redact, sessionKey } from './lib.ts';
 import { recordEvent } from '../check/events.ts';
 
 // This hook runs after a tool call went through. If the guard asked about it, it was approved.
@@ -30,14 +30,14 @@ try {
     // Class, tool and a short redacted summary only: no file contents and no values.
     const summary =
       tool === 'Bash'
-        ? command.split(/\s+/).slice(0, 3).join(' ')
+        ? redact(command).trim().split(/\s+/).slice(0, 3).join(' ')
         : path.basename(String(toolInput.file_path ?? (tool === 'Patch' ? 'patch' : '')));
     const line = [
       new Date().toISOString(),
       sessionKey(input),
       verdict.cls,
       tool,
-      summary.replace(/[^\w ./@-]/g, '').slice(0, 60),
+      summary.replace(/[^\w ./@=…-]/g, '').slice(0, 60),
     ];
     recordEvent({
       type: 'approved',

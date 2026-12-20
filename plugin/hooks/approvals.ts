@@ -74,11 +74,24 @@ const dirOf = (root: string, env: NodeJS.ProcessEnv) => {
 };
 
 export function actionHash(tool: string, toolInput: Record<string, unknown>): string {
-  const what =
-    tool === 'Bash'
-      ? String(toolInput.command ?? '').trim()
-      : JSON.stringify(toolInput, Object.keys(toolInput).sort());
+  const what = tool === 'Bash' ? String(toolInput.command ?? '').trim() : canonical(toolInput);
   return sha(`${tool}\0${what}`);
+}
+
+/**
+ * JSON with keys sorted at every depth. (An array given to JSON.stringify as a replacer is an
+ * allow-list applied at every level, so it dropped every nested key and one approval matched
+ * other actions of the same shape.)
+ */
+export function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => v !== undefined)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'null';
 }
 
 export function requestApproval(
