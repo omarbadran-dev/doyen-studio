@@ -85,3 +85,67 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Free: runs only the noop and reference arms, never an agent.
       - run: npm run bench -- verify
+
+  plugin:
+    name: Plugin tests (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Node the plugin supports (engines in plugin/package.json).
+          - { name: 'Linux, Node 22.19', os: ubuntu-latest, node: '22.19' }
+          - { name: Windows, os: windows-latest, node: '22' }
+          - { name: macOS, os: macos-latest, node: '22' }
+    defaults:
+      run:
+        working-directory: plugin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: node --test test/*.test.ts
+
+  studio:
+    name: Studio (Go tests, frontend type check and tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: studio/app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: studio/app/go.mod
+          cache-dependency-path: studio/app/go.sum
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/app/frontend/package-lock.json
+      - name: System libraries Wails needs
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
+      - name: Wails
+        run: |
+          go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      # main.go embeds frontend/dist; the tests don't need a real build.
+      - run: mkdir -p frontend/dist && touch frontend/dist/index.html
+      - run: go test -race ./...
+      - run: wails3 generate bindings -clean=true -ts -i
+      - name: Frontend
+        working-directory: studio/app/frontend
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm test
