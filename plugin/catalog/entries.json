@@ -83,6 +83,123 @@
     ]
   },
   {
+    "name": "HorizonX",
+    "kind": "ready-made components",
+    "use": "paid React and Tailwind components that match Figma UI kits, plus templates, cursors and textures",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://horizonx.so/",
+    "packages": [],
+    "integration": "reference-only",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "notes": "Paid subscription only (Starter, Pro, Max; read 2026-12-20); every plan includes a commercial licence for client work, redistribution terms not reviewed. Downloads and its MCP need the user's own account: suggest it, never assume it."
+  },
+  {
+    "name": "BoardUI",
+    "kind": "ready-made components",
+    "use": "agent chat, task progress, data tables and dashboard charts for agentic products",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://www.boardui.com/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal"
+    ],
+    "rights": {
+      "license": "MIT (free set)",
+      "observed": "2026-12-20",
+      "source": "https://github.com/BoardUI/boardui/blob/HEAD/LICENSE",
+      "notes": "The free components in the public repository are MIT. Pro components and templates are under a paid single-user or five-user licence: never copy them without the user's own plan."
+    },
+    "notes": "Built on React Aria, TanStack Table and Recharts: reuse those if the project has them. Its CLI (npm package boardui) copies components into the project rather than adding a runtime dependency."
+  },
+  {
+    "name": "beUI",
+    "kind": "ready-made components",
+    "use": "animated components such as a morphing modal, toast stack and command palette, plus a React Native set",
+    "frameworks": [
+      "react",
+      "tailwind",
+      "react-native"
+    ],
+    "source": "https://beui.dev/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT (free set)",
+      "observed": "2026-12-20",
+      "source": "https://github.com/starc007/ui-components/blob/HEAD/LICENSE",
+      "notes": "The public web library is MIT. beUI Pro blocks and templates are under a separate paid licence. The React Native set lives in its own repository; its licence was not reviewed."
+    },
+    "notes": "Installs through the shadcn registry (@beui/<name>) or by copying the source; uses Motion and Tailwind."
+  },
+  {
+    "name": "Arc UI",
+    "kind": "ready-made components",
+    "use": "animated components and blocks kept in the project as source, styled with CSS modules (also called UIArc)",
+    "frameworks": [
+      "react",
+      "next"
+    ],
+    "source": "https://uiarc.dev/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT (free set)",
+      "observed": "2026-12-20",
+      "source": "https://github.com/kuratlielia/uiarc/blob/HEAD/LICENSE",
+      "notes": "The free components and blocks in the public repository are MIT. Arc Pro items are under a paid licence and are not in the repository."
+    },
+    "notes": "Installs with the shadcn CLI (@uiarc/<name>) or its MCP server. Needs motion and lucide-react; no Tailwind."
+  },
+  {
+    "name": "Kobra",
+    "kind": "ready-made components",
+    "use": "motion and microinteraction components for shadcn/ui on Base UI",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://kobra.systems/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal"
+    ],
+    "notes": "Free and Pro components. Its site states no licence (read 2026-12-20): check the terms before copying anything. Its chart comes from EvilCharts and its carousel uses Embla."
+  },
+  {
+    "name": "MotionSites",
+    "kind": "templates and prompts",
+    "use": "landing page, hero and section templates written as prompts for an AI coding tool",
+    "frameworks": [
+      "any"
+    ],
+    "source": "https://motionsites.ai/",
+    "packages": [],
+    "integration": "reference-only",
+    "modes": [
+      "epic"
+    ],
+    "notes": "Mostly paid, with a few free templates (read 2026-12-20); its terms of use were not reviewed. A source of ideas and prompts, not code to install: rebuild the idea with the project's own tokens and components."
+  },
+  {
     "name": "Three.js",
     "kind": "3D engine",
     "use": "real 3D scenes in the browser",
@@ -528,6 +645,28 @@
         "checked": "2026-11-15"
       }
     }
+  },
+  {
+    "name": "Transitions.dev",
+    "kind": "UI transitions",
+    "use": "copy-ready CSS and React transitions for interface states, with an agent skill",
+    "frameworks": [
+      "any",
+      "react"
+    ],
+    "source": "https://transitions.dev/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal"
+    ],
+    "rights": {
+      "license": "Transitions.dev License (tooling MIT)",
+      "observed": "2026-12-20",
+      "source": "https://github.com/Jakubantalik/transitions.dev/blob/HEAD/LICENSE",
+      "notes": "Transitions and skills may be used, changed and shipped in personal and commercial projects. Redistributing the collection, or a substantial part of it, as a library, motion pack or kit is not allowed: never ship them inside a harness or a kit. Pro transitions need a paid plan, and a Business plan when a company uses them."
+    },
+    "notes": "Plain CSS first, so no animation engine is needed. Keep each snippet's reduced-motion guard and its transitions.dev comment."
   },
   {
     "name": "Paper Shaders",
@@ -1201,6 +1340,95 @@
     }
   },
   {
+    "name": "Bencho",
+    "kind": "interaction components",
+    "use": "gesture-driven blocks (slide, hover, drag, press, type, select, swipe) and Web Audio interface sounds",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://bencho.dev/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT (free set)",
+      "observed": "2026-12-20",
+      "source": "https://github.com/cabralorenzo/bencho/blob/HEAD/LICENSE",
+      "notes": "MIT for the free blocks and sounds in the repository. Not covered: the Bencho name and goat mark, the photographs on its site, and Pro blocks (separate paid Bencho Pro licence). Third-party sounds keep their own licence (THIRD_PARTY.md)."
+    },
+    "notes": "Copy one block folder at a time. Blocks need framer-motion and lucide-react and read colours from their own tokens.css: map those to the project's tokens instead of adding a second token file."
+  },
+  {
+    "name": "Libraries.dev",
+    "kind": "interface effects",
+    "use": "border beams, thinking orbs, voice glow, liquid metal and gooey effects for AI interfaces",
+    "frameworks": [
+      "react"
+    ],
+    "source": "https://libraries.dev/",
+    "packages": [
+      "border-beam",
+      "thinking-orbs",
+      "bot-avatars",
+      "liquid-gooey",
+      "voice-glow",
+      "metal-fx",
+      "img-fx"
+    ],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT (effect libraries)",
+      "observed": "2026-12-20",
+      "source": "https://github.com/Jakubantalik/Libraries.dev/blob/HEAD/LICENSE",
+      "notes": "The npm effect libraries are MIT. Its on-device models and their kits are under a separate model licence (LICENSE-MODEL.md, not reviewed): per the repository, free for development and non-commercial apps, a paid plan for commercial ones. Use the MIT libraries unless the user has a plan."
+    },
+    "notes": "Each library is a small package with no runtime dependencies, except img-fx, which needs three.",
+    "registry": {
+      "border-beam": {
+        "version": "1.4.1",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      },
+      "thinking-orbs": {
+        "version": "0.3.2",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      },
+      "bot-avatars": {
+        "version": "0.2.2",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      },
+      "liquid-gooey": {
+        "version": "0.2.2",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      },
+      "voice-glow": {
+        "version": "0.5.0",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      },
+      "metal-fx": {
+        "version": "2.0.11",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      },
+      "img-fx": {
+        "version": "0.5.1",
+        "license": "MIT",
+        "checked": "2026-12-20"
+      }
+    }
+  },
+  {
     "name": "Swiper",
     "kind": "interaction components",
     "use": "touch carousels and sliders",
@@ -1326,6 +1554,29 @@
         "checked": "2026-12-10"
       }
     }
+  },
+  {
+    "name": "EvilCharts",
+    "kind": "charts and data",
+    "use": "animated, interactive chart components styled for shadcn/ui",
+    "frameworks": [
+      "react",
+      "tailwind"
+    ],
+    "source": "https://evilcharts.com/",
+    "packages": [],
+    "integration": "guided-manual",
+    "modes": [
+      "normal",
+      "epic"
+    ],
+    "rights": {
+      "license": "MIT",
+      "observed": "2026-12-20",
+      "source": "https://github.com/legions-developer/evilcharts/blob/HEAD/LICENSE",
+      "notes": "MIT: the copied chart keeps its licence notice."
+    },
+    "notes": "Copy-in charts built on Recharts or Apache ECharts: use the engine the project already has rather than adding the second."
   },
   {
     "name": "TanStack Table",
