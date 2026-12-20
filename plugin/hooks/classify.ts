@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { relativePath } from '../check/platform.ts';
 import { classifyCraft } from './craft.ts';
@@ -24,25 +25,150 @@ const verdict = (cls: ActionClass, detail: string): Verdict => ({
   reason: `Doyen: this ${WHAT[cls]} (${detail}), which needs the user's approval. ${INSTEAD}`,
 });
 
-const ENV_FILE = /^\.env(\.[A-Za-z0-9_.-]+)?$/;
-const ENV_EXAMPLE = /^\.env(\.[\w-]+)*\.(example|sample|template)$/;
+// Case-insensitive: on Windows and macOS `.ENV` and `Package.json` are the same files.
+const ENV_FILE = /^\.env(\.[A-Za-z0-9_.-]+)?$/i;
+const ENV_EXAMPLE = /^\.env(\.[\w-]+)*\.(example|sample|template)$/i;
+const isEnvFile = (file: string) => {
+  const base = path.basename(file.replace(/\\/g, '/'));
+  return ENV_FILE.test(base) && !ENV_EXAMPLE.test(base);
+};
 const PUBLIC_SECRET =
   /\b(?:VITE_|NEXT_PUBLIC_|PUBLIC_|REACT_APP_)[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PRIVATE|API_?KEY)[A-Z0-9_]*/;
 
 const PUBLISH: [RegExp, string][] = [
   [/\bgit\s+push\b/, 'git push'],
-  [/\bnpm\s+publish\b/, 'npm publish'],
+  [/\b(?:npm|pnpm|yarn|bun)\s+publish\b/, 'publish'],
   [/\bvercel\b.*--prod\b/, 'vercel --prod'],
+  [/\bvercel\s+deploy\b/, 'vercel deploy'],
   [/\bnetlify\s+deploy\b.*--prod\b/, 'netlify deploy --prod'],
   [/\b(?:wrangler|fly|flyctl|firebase)\s+(?:deploy|publish)\b/, 'deploy'],
+  [/\bwrangler\s+pages\s+deploy\b/, 'wrangler pages deploy'],
   [/\bgh\s+release\b/, 'gh release'],
 ];
 const MIGRATE: [RegExp, string][] = [
-  [/\bprisma\s+migrate\s+(?:deploy|reset)\b/, 'prisma migrate'],
+  [/\bprisma\s+migrate\s+(?:deploy|reset|dev)\b/, 'prisma migrate'],
+  [/\bdrizzle-kit\s+migrate\b/, 'drizzle-kit migrate'],
+  [/\bsupabase\s+migration\s+up\b/, 'supabase migration up'],
   [/\bprisma\s+db\s+push\b/, 'prisma db push'],
   [/\bdrizzle-kit\s+push\b/, 'drizzle-kit push'],
   [/\bsupabase\s+db\s+(?:push|reset)\b/, 'supabase db'],
 ];
+
+/** Programs that only run the command after them. */
+const WRAPPERS = /^(sudo|env|command|builtin|exec|time|nohup|nice|xargs|doas|stdbuf|timeout)$/;
+const SHELLS = /^(bash|sh|zsh|dash|ksh|fish|pwsh|powershell|cmd)$/;
+const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
+
+/**
+ * The simple commands inside a shell line: split at `&&`, `||`, `;`, `|`, `&` and newlines, and
+ * opened up where a command hides inside `$( )`, backticks, `( )` or `{ }`. Quotes are removed,
+ * so `bash -c "npm install x"` is seen as the npm call it runs.
+ */
+export function segments(command: string): string[] {
+  return command
+    .replace(/\$\(|[`(){}]/g, '\n')
+    .replace(/["']/g, ' ')
+    .split(/&&|\|\||(?<![>&<0-9])&(?![>&])|[;|\n]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** The program's name alone: /usr/bin/npm and C:\\nodejs\\npm.cmd are both npm. */
+const programName = (word: string) =>
+  (word.replace(/\\/g, '/').split('/').pop() ?? '')
+    .replace(/\.(exe|cmd|bat|ps1)$/i, '')
+    .toLowerCase();
+
+/** A wrapper's own flags and settings: `env -i X=1`, `timeout 30`, `sudo -u x`. */
+const wrapperOption = (word: string) =>
+  word.startsWith('-') || ASSIGNMENT.test(word) || /^\d+[smhd]?$/.test(word);
+
+/** A segment's words with environment assignments, wrappers and shells peeled off the front. */
+export function programWords(segment: string): string[] {
+  // PowerShell's call operator: `& npm install x` runs npm.
+  let words = segment.replace(/^&\s*/, '').split(/\s+/).filter(Boolean);
+  for (let turn = 0; turn < 10 && words.length; turn++) {
+    const first = programName(words[0] ?? '');
+    if (ASSIGNMENT.test(words[0] ?? '')) words = words.slice(1);
+    else if (WRAPPERS.test(first)) {
+      words = words.slice(1);
+      while (words[0] && wrapperOption(words[0])) {
+        const flag = words.shift();
+        if (flag === '-u' || flag === '-g') words.shift();
+      }
+    } else if (SHELLS.test(first)) {
+      words = words.slice(1);
+      while (words[0] && /^[-/]/.test(words[0])) words.shift();
+    } else {
+      words[0] = first;
+      break;
+    }
+  }
+  if (words[0] === 'git') {
+    // git's global options come before the subcommand: -C <dir>, -c <name=value>, --git-dir=…
+    const rest: string[] = [];
+    for (let i = 1; i < words.length; i++) {
+      const word = words[i] ?? '';
+      if (rest.length === 0 && (word === '-C' || word === '-c')) i++;
+      else if (rest.length > 0 || !word.startsWith('-')) rest.push(word);
+    }
+    words = ['git', ...rest];
+  }
+  return words;
+}
+
+const COPIES = /^(cp|mv|copy|move|copy-item|move-item|set-content|out-file|add-content|tee)$/;
+
+/** An env file written from the shell: `echo KEY=1 > .env`, `cp x .env.local`, `tee .env`. */
+function envFromShell(command: string): string | null {
+  const flat = command.replace(/["']/g, ' ');
+  for (const match of flat.matchAll(/(?:>>?|>\|)\s*([^\s;&|<>]+)/g)) {
+    if (isEnvFile(match[1] ?? '')) return match[1] ?? null;
+  }
+  for (const segment of segments(command)) {
+    const [tool, ...rest] = programWords(segment);
+    if (!tool || !COPIES.test(tool)) continue;
+    const found = rest.filter((word) => !word.startsWith('-')).find(isEnvFile);
+    if (found) return found;
+  }
+  return null;
+}
+
+/** Doyen's own records: consent, approvals, gate settings, lessons. The agent never writes them. */
+export function ownRecordDirs(env: NodeJS.ProcessEnv = process.env): string[] {
+  const home = os.homedir();
+  return [
+    path.join(env.XDG_STATE_HOME || path.join(home, '.local', 'state'), 'doyen'),
+    path.join(env.XDG_CONFIG_HOME || path.join(home, '.config'), 'doyen'),
+    path.join(env.XDG_DATA_HOME || path.join(home, '.local', 'share'), 'doyen'),
+  ].map((dir) => path.resolve(dir));
+}
+
+const OWN_RECORDS_TEXT =
+  /(?:\.local[\\/](?:state|share)|\.config|XDG_(?:STATE|CONFIG|DATA)_HOME\}?)[\\/]doyen\b/i;
+
+function touchesOwnRecords(command: string): boolean {
+  const flat = command.replace(/\\/g, '/');
+  return (
+    OWN_RECORDS_TEXT.test(command) ||
+    ownRecordDirs().some((dir) => flat.includes(dir.replace(/\\/g, '/')))
+  );
+}
+
+function insideOwnRecords(file: string, root: string): boolean {
+  const full = path.resolve(root, file).toLowerCase();
+  return ownRecordDirs().some((dir) => {
+    const d = dir.toLowerCase();
+    return full === d || full.startsWith(d + path.sep);
+  });
+}
+
+const ownRecords = (): Verdict => ({
+  cls: 'A',
+  reason:
+    "Doyen: these are Doyen's own records (consent, approvals, checks and settings). " +
+    'Only Doyen and the person change them; do not write them yourself.',
+});
 
 function bash(command: string, root: string): Verdict | null {
   // Approval comes from the person, in their own terminal. An agent recording one is forging it.
@@ -60,33 +186,44 @@ function bash(command: string, root: string): Verdict | null {
         'Doyen: only the person can approve, from their own terminal. Ask them in the chat and wait; do not run doyen approve yourself.',
     };
   }
-  for (const segment of command.split(/&&|\|\||[;|\n]/)) {
+  if (touchesOwnRecords(command)) return ownRecords();
+  const redirect = envFromShell(command);
+  if (redirect) return verdict('S', `writes ${redirect} from the shell`);
+  for (const segment of segments(command)) {
     if (/\bdoyen\b[^\n;&|]*\bdeps\s+(?:add|restore)\b/.test(segment)) {
       return verdict('D', "doyen deps changes the project's dependencies");
     }
     if (/\bdoyen\b[^\n;&|]*\brelease\b/.test(segment)) {
       return verdict('P', 'doyen release deploys the site');
     }
-    const words = segment
-      .trim()
-      // PowerShell's call operator: `& npm install x` runs npm.
-      .replace(/^&\s*/, '')
-      .split(/\s+/)
-      .filter((word) => !/^[A-Za-z_][A-Za-z0-9_]*=/.test(word));
-    // On Windows the same program answers to npm.cmd or git.exe.
-    words[0] = words[0]?.replace(/\.(exe|cmd|bat|ps1)$/i, '') ?? '';
-    const [tool, verb, ...rest] = words;
+    const words = programWords(segment);
+    const [tool] = words;
     if (!tool) continue;
-    const args = [verb, ...rest].filter((word): word is string => !!word && !word.startsWith('-'));
-    if (
-      /^(npm|pnpm|yarn|bun)$/.test(tool) &&
-      /^(install|i|add)$/.test(verb ?? '') &&
-      args.length > 1
-    ) {
-      return verdict('D', `${tool} ${verb} <package>`);
+    // The verb is the first word that is not a flag: `npm --save-dev install x`, `git -C . push`.
+    const args = words.slice(1).filter((word) => !word.startsWith('-'));
+    const verb = args[0];
+    if (/^(npm|pnpm|yarn|bun)$/.test(tool)) {
+      if (/^(install|i|add)$/.test(verb ?? '') && args.length > 1) {
+        return verdict('D', `${tool} ${verb} <package>`);
+      }
+      // Scaffolders install a whole project's worth of packages.
+      if (/^(create|init)$/.test(verb ?? '') && args.length > 1) {
+        return verdict('D', `${tool} ${verb} <starter>`);
+      }
+      const setsDependency = args
+        .slice(2)
+        .some((arg) => /^(dev|optional|peer)?dependencies\./i.test(arg));
+      if (verb === 'pkg' && args[1] === 'set' && setsDependency) {
+        return verdict('D', `${tool} pkg set dependencies`);
+      }
     }
-    if (/^(npx|bunx)$/.test(tool) || (tool === 'pnpm' && verb === 'dlx')) {
-      const name = (tool === 'pnpm' ? args[1] : args[0])?.replace(/(?!^)@[^/]*$/, '');
+    const runner = /^(npx|bunx|pnpx)$/.test(tool);
+    if (
+      runner ||
+      ((tool === 'pnpm' || tool === 'yarn') && verb === 'dlx') ||
+      (tool === 'npm' && (verb === 'exec' || verb === 'x'))
+    ) {
+      const name = (runner ? args[0] : args[1])?.replace(/(?!^)@[^/]*$/, '');
       if (name && /^[@a-z0-9][\w./@-]*$/i.test(name)) {
         const local =
           existsSync(path.join(root, 'node_modules', '.bin', name)) ||
@@ -94,9 +231,12 @@ function bash(command: string, root: string): Verdict | null {
         if (!local) return verdict('D', 'runs a package that is not installed in this project');
       }
     }
-    const line = words.join(' ');
-    for (const [pattern, label] of PUBLISH) if (pattern.test(line)) return verdict('P', label);
-    for (const [pattern, label] of MIGRATE) if (pattern.test(line)) return verdict('M', label);
+    // With and without flags, so `npm --registry=x publish` reads as `npm publish`.
+    const lines = [words.join(' '), [tool, ...args].join(' ')];
+    for (const [pattern, label] of PUBLISH)
+      if (lines.some((l) => pattern.test(l))) return verdict('P', label);
+    for (const [pattern, label] of MIGRATE)
+      if (lines.some((l) => pattern.test(l))) return verdict('M', label);
   }
   return null;
 }
@@ -117,18 +257,19 @@ const depNames = (text: string): string[] | null => {
 function fileWrite(input: Record<string, unknown>, root: string): Verdict | null {
   const file = typeof input.file_path === 'string' ? input.file_path : '';
   if (!file) return null;
-  const base = path.basename(file);
+  const base = path.basename(file.replace(/\\/g, '/'));
+  if (insideOwnRecords(file, root)) return ownRecords();
   const edits = Array.isArray(input.edits) ? (input.edits as Record<string, unknown>[]) : [input];
   const added = edits.map((edit) => String(edit.content ?? edit.new_string ?? '')).join('\n');
 
-  if (ENV_FILE.test(base) && !ENV_EXAMPLE.test(base)) return verdict('S', 'an env file');
+  if (isEnvFile(base)) return verdict('S', 'an env file');
   if (PUBLIC_SECRET.test(added)) {
     return verdict('S', 'a secret-looking name with a prefix that ships it to the browser');
   }
-  if (/(^|\/)migrations\//.test(relativePath(root, path.resolve(root, file)))) {
+  if (/(^|\/)migrations\//i.test(relativePath(root, path.resolve(root, file)))) {
     return verdict('M', 'a migration file');
   }
-  if (base === 'package.json') {
+  if (base.toLowerCase() === 'package.json') {
     let before = '';
     try {
       before = readFileSync(path.resolve(root, file), 'utf8');
@@ -185,7 +326,7 @@ const DEPENDENCY_LINE =
 
 function patch(text: string, root: string): Verdict | null {
   for (const { file, added } of patchFiles(text)) {
-    if (path.basename(file) === 'package.json') {
+    if (path.basename(file.replace(/\\/g, '/')).toLowerCase() === 'package.json') {
       if (DEPENDENCY_LINE.test(added)) return verdict('D', 'a new entry in package.json');
       continue;
     }
