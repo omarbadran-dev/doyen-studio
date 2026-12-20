@@ -2,13 +2,13 @@
   "name": "doyen-local",
   "owner": { "name": "Omar Badran" },
   "metadata": {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Doyen, installed from this folder by doyen install."
   },
   "plugins": [
     {
       "name": "doyen",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Senior web-engineering habits for coding agents: discover before building, ask before consequential changes, verify real outcomes on a phone.",
       "author": { "name": "Omar Badran" },
       "source": "./"

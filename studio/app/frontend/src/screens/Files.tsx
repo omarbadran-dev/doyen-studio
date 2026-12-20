@@ -18,13 +18,14 @@ const Model = lazy(() => import('./viewers/Model'))
 const Pieces = lazy(() => import('./Pieces'))
 const IconFinder = lazy(() => import('./IconFinder'))
 const ReactBits = lazy(() => import('./ReactBits'))
+const Libraries = lazy(() => import('./Libraries'))
 
 export default function Files({ onError }: { onError: (error: unknown) => void }) {
   const { t } = useSettings()
   const [entries, setEntries] = useState<Entry[]>([])
   const [preview, setPreview] = useState<Preview | null>(null)
-  // Instead of a file: the local site, the 3D pieces, drawing to find an icon, or React Bits.
-  const [other, setOther] = useState<'site' | 'pieces' | 'icons' | 'bits' | null>(null)
+  // Instead of a file: the local site, the 3D pieces, drawing to find an icon, React Bits or the other libraries.
+  const [other, setOther] = useState<'site' | 'pieces' | 'icons' | 'bits' | 'libraries' | null>(null)
 
   useEffect(() => {
     FileService.List().then((list) => setEntries(list ?? []), onError)
@@ -61,6 +62,10 @@ export default function Files({ onError }: { onError: (error: unknown) => void }
         <button className={`file site-button ${other === 'bits' ? 'viewing' : ''}`} onClick={() => setOther('bits')}>
           <Icon name="globe" size={15} />
           {t.reactbits.title}
+        </button>
+        <button className={`file site-button ${other === 'libraries' ? 'viewing' : ''}`} onClick={() => setOther('libraries')}>
+          <Icon name="globe" size={15} />
+          {t.libraries.title}
         </button>
         <ul dir="ltr">
           {entries.map((entry) => {
@@ -99,6 +104,10 @@ export default function Files({ onError }: { onError: (error: unknown) => void }
         ) : other === 'bits' ? (
           <Suspense fallback={<div className="viewer-loading" />}>
             <ReactBits />
+          </Suspense>
+        ) : other === 'libraries' ? (
+          <Suspense fallback={<div className="viewer-loading" />}>
+            <Libraries />
           </Suspense>
         ) : preview ? (
           <>

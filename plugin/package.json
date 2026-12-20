@@ -1,6 +1,6 @@
 {
   "name": "doyen-studio",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Senior web-engineering habits for coding agents: discover before building, ask before consequential changes, verify real outcomes on a phone.",
   "keywords": [
