@@ -26,6 +26,9 @@ type child struct {
 
 	writing sync.Mutex
 	closing sync.Once
+
+	endMu sync.Mutex
+	ended string // how it ended, once it has
 }
 
 // startChild runs program in dir. Everything it starts ends with it.
@@ -77,15 +80,22 @@ func (c *child) read(handle func([]byte)) {
 			break
 		}
 	}
-	c.cmd.Wait()
+	_ = c.cmd.Wait()
+	c.endMu.Lock()
+	if c.cmd.ProcessState != nil {
+		c.ended = c.cmd.ProcessState.String()
+	}
+	c.endMu.Unlock()
 	close(c.done)
 }
 
 // why explains how the program ended, from the last thing it complained about.
 func (c *child) why() string {
 	text := strings.TrimSpace(c.errs.String())
-	if text == "" && c.cmd.ProcessState != nil {
-		return c.cmd.ProcessState.String()
+	if text == "" {
+		c.endMu.Lock()
+		defer c.endMu.Unlock()
+		return c.ended
 	}
 	if lines := strings.Split(text, "\n"); len(lines) > 6 {
 		text = strings.Join(lines[len(lines)-6:], "\n")

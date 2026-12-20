@@ -56,6 +56,9 @@ func render(ctx context.Context, program, profile string, args []string, page st
 	var problems execx.Tail
 	cmd := execx.Command(ctx, program, args...)
 	cmd.Stderr = &problems
+	// The browser's helpers keep its error output open after it ends; without
+	// a limit, waiting for it would never return.
+	cmd.WaitDelay = 3 * time.Second
 	if err := cmd.Start(); err != nil {
 		return nil, err
 	}
