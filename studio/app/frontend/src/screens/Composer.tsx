@@ -1,6 +1,7 @@
 // The box a message is written in: files, the microphone, the model, and Run or Pause.
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ChatService, FileService, VoiceService, type Chat } from '../../bindings/github.com/omarbadran-dev/Doyen/studio/app'
+import { Browser } from '@wailsio/runtime'
+import { ChatService, FileService, VoiceService, type Chat, type VoiceStatus } from '../../bindings/github.com/omarbadran-dev/Doyen/studio/app'
 import { draftOf, setDraft, useDraft } from '../chats'
 import { record } from '../mic'
 import { useSettings } from '../settings'
@@ -12,6 +13,9 @@ export default function Composer({ chat, onError }: { chat: Chat; onError: (erro
   const [picking, setPicking] = useState(false)
   const [stopRecording, setStopRecording] = useState<{ stop: () => Promise<string> } | null>(null)
   const [writing, setWriting] = useState(false)
+  // What the microphone still needs, shown in the composer with a way to get it.
+  const [voice, setVoice] = useState<VoiceStatus | null>(null)
+  const [downloading, setDownloading] = useState(false)
   const box = useRef<HTMLTextAreaElement>(null)
   const busy = chat.state === 'working' || chat.state === 'waiting'
   const ready = chat.state === 'ready' && !chat.checking && (draft.text.trim() !== '' || draft.files.length > 0)
@@ -52,8 +56,12 @@ export default function Composer({ chat, onError }: { chat: Chat; onError: (erro
   async function talk() {
     try {
       if (!stopRecording) {
-        const voice = await VoiceService.Status()
-        if (!voice.program || !voice.model) throw new Error(t.chat.micMissing(voice.folder))
+        const status = await VoiceService.Status()
+        if (!status.program || !status.model) {
+          setVoice(status)
+          return
+        }
+        setVoice(null)
         setStopRecording({
           stop: await record().catch(() => {
             throw new Error(t.chat.micDenied)
@@ -74,6 +82,19 @@ export default function Composer({ chat, onError }: { chat: Chat; onError: (erro
     }
   }
 
+  async function downloadModel() {
+    setDownloading(true)
+    try {
+      await VoiceService.DownloadModel()
+      const status = await VoiceService.Status()
+      setVoice(status.program && status.model ? null : status)
+    } catch (error) {
+      onError(error)
+    } finally {
+      setDownloading(false)
+    }
+  }
+
   function pick(file: string) {
     const files = draftOf(chat.id).files
     setDraft(chat.id, { files: files.includes(file) ? files.filter((f) => f !== file) : [...files, file].slice(0, 10) })
@@ -82,6 +103,29 @@ export default function Composer({ chat, onError }: { chat: Chat; onError: (erro
   return (
     <form className="composer" onSubmit={send}>
       {picking && <FilePicker chosen={draft.files} onPick={pick} onClose={() => setPicking(false)} />}
+      {voice && (
+        <div className="voice-setup" role="status">
+          {!voice.model && (
+            <p className="small">
+              {t.chat.micModel(Math.round(voice.modelSize / 1e6))}{' '}
+              <button type="button" className="secondary small" disabled={downloading} onClick={downloadModel}>
+                {downloading ? t.chat.micDownloading : t.chat.micDownload(Math.round(voice.modelSize / 1e6))}
+              </button>
+            </p>
+          )}
+          {!voice.program && (
+            <p className="small">
+              {t.chat.micProgram(voice.folder)}{' '}
+              <button type="button" className="link small" onClick={() => Browser.OpenURL('https://github.com/ggml-org/whisper.cpp#quick-start')}>
+                {t.chat.micHow}
+              </button>
+            </p>
+          )}
+          <button type="button" className="link small" onClick={() => setVoice(null)}>
+            {t.chat.micLater}
+          </button>
+        </div>
+      )}
       <div className="composer-box">
         {draft.files.length > 0 && (
           <ul className="attached">
