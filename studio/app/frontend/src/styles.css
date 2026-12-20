@@ -1162,3 +1162,10 @@ summary.act-line:hover code { background: var(--line); }
 .link.danger, button.danger { color: var(--accent); font-weight: 600; }
 .update-notice { position: fixed; z-index: 35; bottom: 14px; inset-inline-end: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; padding-inline: 14px 8px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); font-size: 13px; }
 .update-notice .small-x { width: 26px; height: 26px; padding: 0; font-size: 12px; }
+
+/* The screen shown when another screen fails to draw. */
+.crash { max-width: 640px; margin: 10vh auto; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.crash h1 { font-size: 1.3rem; margin: 0; }
+.crash p { margin: 0; }
+.crash-actions { display: flex; gap: 8px; margin-block: 8px; }
+.crash pre { max-height: 30vh; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: pre-wrap; }
