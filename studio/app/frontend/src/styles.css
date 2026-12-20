@@ -401,6 +401,8 @@ summary.act-line:hover code { background: var(--line); }
 
 .composer { position: relative; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
 .composer-box { max-width: 800px; margin-inline: auto; display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--paper); transition: border-color var(--quick) var(--ease), box-shadow var(--quick) var(--ease); }
+.voice-setup { max-width: 800px; margin: 0 auto 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.voice-setup p { margin: 0; }
 .composer-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .composer textarea { width: 100%; min-height: 30px; max-height: 190px; field-sizing: content; resize: none; padding: 3px 8px; border: 0; background: none; font: inherit; color: inherit; }
 .composer textarea:focus-visible { outline: none; }
