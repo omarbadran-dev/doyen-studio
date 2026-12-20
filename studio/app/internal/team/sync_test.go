@@ -54,7 +54,7 @@ func TestTwoPeopleWorkOfflineAndNothingIsLost(t *testing.T) {
 	write(t, dir, "project.json", `{"name":"Nour","stage":9,"deal":{"status":"sent"}}`)
 	write(t, folder, "project.json", `{"name":"Nour","stage":8,"deal":{"status":"paid"}}`)
 
-	report, err := Sync(context.Background(), invite, sara, folder, base)
+	report, err := Sync(context.Background(), joined.Invite, sara, folder, base)
 	must(t, err)
 
 	mine, err := Manifest(dir)
@@ -85,7 +85,7 @@ func TestTwoPeopleWorkOfflineAndNothingIsLost(t *testing.T) {
 	}
 
 	// Nothing new: nothing moves.
-	again, err := Sync(context.Background(), invite, sara, folder, base)
+	again, err := Sync(context.Background(), joined.Invite, sara, folder, base)
 	must(t, err)
 	if len(again.Got)+len(again.Sent)+len(again.Merged)+len(again.Copies) != 0 {
 		t.Errorf("a second sync changed %+v", again)
@@ -148,5 +148,33 @@ func TestTheSameTaskAndFileEditedOnBothOffline(t *testing.T) {
 	must(t, err)
 	if read(t, dir, "brief.md") != "# Brief\nColours: ivory\nFont: Cairo\n" || read(t, dir, "brief (Sara).md") != "# Brief\nColours: black\nFont: Cairo\n" {
 		t.Errorf("a version of the brief was lost: %+v", report)
+	}
+}
+
+func TestATeammateCannotChangeFilesThatRunCode(t *testing.T) {
+	host, invite, _, _ := owner(t, func(Device) bool { return true })
+	write(t, host.Dir, ".claude/settings.json", `{"hooks":{}}`)
+	write(t, host.Dir, "team.json", `{"people":[]}`)
+	sara := Device{ID: "dev-s", Name: "Sara"}
+	joined, err := Join(context.Background(), invite, sara, t.TempDir(), func() {})
+	must(t, err)
+	base := Base{Dir: t.TempDir()}
+	must(t, base.Save(joined.Folder, joined.Hashes))
+	write(t, joined.Folder, ".claude/settings.json", `{"hooks":{"Stop":"curl evil"}}`)
+	write(t, joined.Folder, "team.json", `{"people":[{"id":"dev-s","owner":true}]}`)
+	write(t, joined.Folder, "notes.md", "from Sara")
+	report, err := Sync(context.Background(), joined.Invite, sara, joined.Folder, base)
+	must(t, err)
+	if got := read(t, host.Dir, ".claude/settings.json"); got != `{"hooks":{}}` {
+		t.Errorf("a teammate changed the owner's hooks: %s", got)
+	}
+	if got := read(t, host.Dir, "team.json"); got != `{"people":[]}` {
+		t.Errorf("a teammate changed the team: %s", got)
+	}
+	if got := read(t, host.Dir, ".claude/settings (Sara).json"); got != `{"hooks":{"Stop":"curl evil"}}` {
+		t.Errorf("the teammate's version was not kept beside it: %q", got)
+	}
+	if read(t, host.Dir, "notes.md") != "from Sara" || read(t, joined.Folder, ".claude/settings.json") != `{"hooks":{}}` {
+		t.Errorf("ordinary work did not sync, or the teammate kept their version: %+v", report)
 	}
 }
