@@ -117,6 +117,9 @@ jobs:
     name: Studio (Go tests, frontend type check and tests)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      # The runner's Chrome can start its sandbox; a bare Chromium binary on Ubuntu 24.04 cannot.
+      DOYEN_CHROME: /usr/bin/google-chrome
     defaults:
       run:
         working-directory: studio/app

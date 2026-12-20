@@ -62,8 +62,16 @@ func render(ctx context.Context, program, profile string, args []string, page st
 	if err := cmd.Start(); err != nil {
 		return nil, err
 	}
-	exited := make(chan error, 1)
-	go func() { exited <- cmd.Wait() }()
+	// exited is closed when the browser has ended, and waitErr says how. A
+	// closed channel can be read by both the wait below and the defer; a value
+	// sent once could not, and the defer then waited forever after a browser
+	// that failed to start.
+	exited := make(chan struct{})
+	var waitErr error
+	go func() {
+		waitErr = cmd.Wait()
+		close(exited)
+	}()
 	defer func() {
 		if cmd.Process != nil {
 			_ = cmd.Process.Kill()
@@ -77,7 +85,7 @@ func render(ctx context.Context, program, profile string, args []string, page st
 		return err
 	}
 
-	address, err := devToolsAddress(ctx, profile, exited)
+	address, err := devToolsAddress(ctx, profile, exited, func() error { return waitErr })
 	if err != nil {
 		return nil, why(err)
 	}
@@ -131,7 +139,7 @@ func render(ctx context.Context, program, profile string, args []string, page st
 }
 
 // devToolsAddress waits for the browser to write the port it listens on.
-func devToolsAddress(ctx context.Context, profile string, exited <-chan error) (string, error) {
+func devToolsAddress(ctx context.Context, profile string, exited <-chan struct{}, ended func() error) (string, error) {
 	file := filepath.Join(profile, "DevToolsActivePort")
 	tick := time.NewTicker(50 * time.Millisecond)
 	defer tick.Stop()
@@ -148,7 +156,8 @@ func devToolsAddress(ctx context.Context, profile string, exited <-chan error) (
 			}
 		}
 		select {
-		case err := <-exited:
+		case <-exited:
+			err := ended()
 			if err == nil {
 				err = errors.New("the browser closed before it opened the page")
 			}
