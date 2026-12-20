@@ -69,3 +69,12 @@ export function clash(keys: Record<Action, string>, action: Action, combo: strin
   if (combo === 'off') return null
   return ACTIONS.find((other) => other !== action && keys[other] === combo) ?? null
 }
+
+/**
+ * The key a shortcut means, whatever the keyboard layout. With an Arabic layout, the key marked C
+ * types "ؤ", so event.key is never "c": the physical key (event.code) is what counts for letters.
+ */
+export function shortcutKey(event: { key: string; code?: string }): string {
+  const letter = /^Key([A-Z])$/.exec(event.code ?? '')
+  return letter ? letter[1]!.toLowerCase() : event.key.toLowerCase()
+}
