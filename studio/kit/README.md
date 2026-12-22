@@ -20,15 +20,17 @@ That creates a Vite + React + TypeScript + Tailwind site, RTL and Arabic font se
 
 ## Not in the kit, on purpose
 
-Copy-in component sets (React Bits, Magic UI, Aceternity, Kokonut, Cult UI and the rest of the
-catalogue) are added one component at a time, into the site that uses it:
+Copy-in component sets (React Bits, Magic UI, Aceternity, Kokonut, Cult UI, beUI, Arc UI, BoardUI,
+Bencho, EvilCharts, Transitions.dev and the rest of the catalogue) are added one component at a
+time, into the site that uses it:
 
 ```powershell
 npx shadcn@latest add <component-or-registry-url>
 ```
 
 React Bits' licence (MIT + Commons Clause) does not allow shipping its components inside a kit or a
-harness, so they are never bundled here.
+harness, so they are never bundled here. The Transitions.dev licence forbids the same thing for its
+transitions, and the Pro tiers of the other sets are licensed to the person who pays for them.
 
 ## Licences to know about
 

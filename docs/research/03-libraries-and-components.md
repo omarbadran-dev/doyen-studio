@@ -11,7 +11,9 @@ together through the [site kit](../../studio/kit/README.md), except copy-in comp
 | Need | First pick | Also good |
 | --- | --- | --- |
 | Accessible base | shadcn/ui on Radix | Base UI, React Aria, HeroUI, Mantine |
-| Animated sections | Magic UI, React Bits | Kokonut UI, Cult UI, Eldora UI, SmoothUI, Fancy Components |
+| Animated sections | Magic UI, React Bits | Kokonut UI, Cult UI, Eldora UI, SmoothUI, Fancy Components, beUI, Arc UI |
+| Interface transitions | CSS view transitions, Transitions.dev | AutoAnimate, Bencho for gestures |
+| AI and agent screens | BoardUI | Libraries.dev effects |
 | Motion | Motion, GSAP | Anime.js, React Spring, AutoAnimate |
 | Smooth scrolling | Lenis | Locomotive Scroll |
 | 3D | Three.js + React Three Fiber + Drei | OGL, model-viewer, Spline |
@@ -26,6 +28,9 @@ together through the [site kit](../../studio/kit/README.md), except copy-in comp
 ## Licence traps
 
 - **React Bits** (MIT + Commons Clause): use in a site, never ship inside a kit or harness.
+- **Transitions.dev** (own licence): the same rule; the collection may not be passed on as a kit.
+- **Free sets with a Pro tier** (beUI, Arc UI, BoardUI, Bencho, Libraries.dev models): only the
+  free part is MIT. Pro items need the user's own plan.
 - **Agentation** (PolyForm Shield): development tool only.
 - **GSAP**: free under its own licence, which is not open source.
 - **Remotion**: paid above a small team size.
@@ -92,3 +97,25 @@ licence texts has been reviewed yet.
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | video | render promo videos from HTML and GSAP | Apache-2.0 | 98.4k |
 | [Remotion](https://github.com/remotion-dev/remotion) | video | render videos from React components | own licence | 78.8k |
 | [Agentation](https://github.com/benjitaylor/agentation) | visual feedback | click an element in the running page and send the note to the coding agent | PolyForm-Shield-1.0.0 | 5.6k |
+
+## Added on 2026-12-20
+
+Ten libraries from a list of tools "to kill AI slop", each checked on its own site and repository.
+The catalogue now holds 91 entries. Licence is the repository's LICENSE file, read on that date,
+except where it says otherwise.
+
+| Library | Kind | What for | Licence | Paid tier |
+| --- | --- | --- | --- | --- |
+| [MotionSites](https://motionsites.ai/) | templates and prompts | landing page templates written as prompts for an AI coding tool | terms not reviewed | yes, most of it |
+| [HorizonX](https://horizonx.so/) | ready-made components | React and Tailwind components matching Figma UI kits | commercial licence with a plan | subscription only |
+| [Libraries.dev](https://libraries.dev/) | interface effects | border beams, thinking orbs, voice glow, metal and gooey effects | MIT (libraries); models under their own licence | Pro for the Studio and commercial model use |
+| [Bencho](https://bencho.dev/) | interaction components | gesture-driven blocks and interface sounds | MIT (free set; name, logo and photos excluded) | Bencho Pro |
+| [BoardUI](https://www.boardui.com/) | ready-made components | agent chat, data tables and dashboard charts | MIT (free set) | Pro, one-off |
+| [beUI](https://beui.dev/) | ready-made components | animated components, plus a React Native set | MIT (free web set) | beUI Pro |
+| [Transitions.dev](https://transitions.dev/) | UI transitions | copy-ready CSS and React transitions with an agent skill | own licence: use freely, no redistribution as a kit; tooling MIT | Pro and Business |
+| [Arc UI](https://uiarc.dev/) (UIArc) | ready-made components | animated components and blocks on CSS modules | MIT (free set) | Arc Pro |
+| [Kobra](https://kobra.systems/) | ready-made components | motion components for shadcn/ui on Base UI | not stated on its site | Pro |
+| [EvilCharts](https://evilcharts.com/) | charts and data | animated chart components on Recharts or ECharts | MIT | none seen |
+
+MotionSites and HorizonX are listed as references only, because their content needs the user's own
+paid plan.

@@ -1083,6 +1083,7 @@ summary.act-line:hover code { background: var(--line); }
 
 .reactbits-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .reactbits-bar input { flex: 1 1 140px; min-width: 0; }
+.reactbits-bar select { flex: 0 1 auto; min-width: 0; }
 .reactbits-note { margin: 0; padding: 6px 12px; font-size: 13px; }
 
 /* Back and forward keep their places in both languages: back on the left, pointing left (#199). */

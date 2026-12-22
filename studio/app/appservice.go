@@ -3,7 +3,7 @@ package main
 import "runtime"
 
 // version is the version shown on the About page.
-const version = "0.1.0"
+const version = "0.1.1"
 
 // AppInfo is what the interface needs to know about the app itself.
 type AppInfo struct {

@@ -26,6 +26,31 @@ describe('the visual-library catalogue', () => {
     expect(bits?.rights?.license).toBe('MIT + Commons Clause');
   });
 
+  it('keeps the libraries added on 2026-12-20, with the licence limits that were read', () => {
+    const added = [
+      'MotionSites',
+      'HorizonX',
+      'Libraries.dev',
+      'Bencho',
+      'BoardUI',
+      'beUI',
+      'Transitions.dev',
+      'Arc UI',
+      'Kobra',
+      'EvilCharts',
+    ];
+    const byName = new Map(entries.map((e) => [e.name, e]));
+    for (const name of added) expect(byName.has(name), name).toBe(true);
+    expect(new Set(entries.map((e) => e.name)).size).toBe(entries.length);
+    // Paid-only libraries are listed as references, never as something to install.
+    for (const name of ['MotionSites', 'HorizonX'])
+      expect(byName.get(name)?.integration).toBe('reference-only');
+    // Terms not found: no licence is claimed.
+    expect(byName.get('Kobra')?.rights).toBeUndefined();
+    // Like React Bits, Transitions.dev must never ship inside a kit.
+    expect(byName.get('Transitions.dev')?.rights?.notes).toMatch(/never ship them inside/);
+  });
+
   it('dates every registry fact it holds', () => {
     for (const e of entries) {
       for (const r of Object.values(e.registry ?? {}))
